@@ -9,7 +9,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from packages.adapters.lceda.audit_tb2 import audit
-from packages.circuit_ir.tb2_sheet import build, validate
+from packages.circuit_ir.tb2_sheet import NOTES, build, validate
 
 ROOT = Path.home() / "Documents" / "LCEDA-Pro" / "projects"
 VERSION = "4.1.126.e878aa07"
@@ -107,7 +107,10 @@ CREATE = """
 ensure(eda.sys_Environment.isClient() && !await project.getCurrentProjectInfo(),'not empty');
 const id=ensure(await project.createProject(cfg.name,cfg.name,undefined,undefined,
     'Power Tree TB2 - DRAFT ONLY',undefined,'eprj3'),'create failed');
-ensure(await project.openProject(id),'open');
+if(!await project.openProject(id)){
+ // A slow client may already have selected the newly created project.
+ await check(id,cfg.name);
+}
 ensure(await project.waitForReady(id,30000),'project pending');
 await check(id,cfg.name);
 for(let n=0;n<100;n++){
@@ -171,7 +174,10 @@ return true;
 
 READ = """
 const {id,name}=cfg;
-ensure(await project.waitForReady(id,30000),'reopen');
+if(!await project.waitForReady(id,30000)){
+ if(!await project.getCurrentProjectInfo()) await project.openProject(id);
+ await check(id,name);
+}
 const page=await pageInfo(id,name);
 ensure(page.uuid===cfg.page,'page drift');
 await activate(page);
@@ -186,6 +192,10 @@ return {net,drc,svg:await svg.text()};
 
 def _deliver(project, work, result, geometry):
     report = audit(result)
+    for component in result["net"]["components"].values():
+        props = component["props"]
+        if props["Designator"] in NOTES:
+            require(props["Value"] == NOTES[props["Designator"]][2], "VALUE_LABEL")
     validate(build(), geometry["points"])
     (page,) = project.rglob("*.esch2")
     marks = []
@@ -251,6 +261,17 @@ def generate():
         require(
             _run(sid, WIRE, **dest, wires=sheet["wires"], texts=sheet["texts"], nc=geometry["nc"]), "WIRE"
         )
+    return _reopen(project, work, dest, geometry)
+
+
+def _reopen(project, work, dest, geometry):
+    manifest = project / (project.name + ".eprj3")
+    require(
+        manifest.is_file()
+        and project.name == dest["name"]
+        and project.resolve().parent == ROOT.resolve(),
+        "TARGET",
+    )
     with _session(manifest) as sid:
         result = _run(sid, READ, **dest)
         (work / "preview.svg").write_text(result.pop("svg"), encoding="utf8")
