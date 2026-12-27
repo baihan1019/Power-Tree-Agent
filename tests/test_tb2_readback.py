@@ -27,7 +27,8 @@ def snapshot():
 
 def test_draft_only():
     data = snapshot()
-    data["drc"].append({"type": "warn", "rule": "ATTRMATCHCODE"})
+    with pytest.raises(ValueError, match="DRC"):
+        audit(data | {"drc": [{"type": "warn", "rule": "ATTRMATCHCODE"}]})
     report = audit(data)
     assert not report["productionReady"]
     assert (report["components"], report["nets"], report["connectedPins"]) == (11, 7, 25)

@@ -63,7 +63,6 @@ GROUPS = [
 # Visible annotations for legacy symbols whose Value field is hidden.
 NOTES = {"C3": (486, 540, "100nF"), "R3": (756, 490, "3.4k\u03a9"), "R2": (756, 300, "14k\u03a9")}
 TEXTS = [
-    *NOTES.values(),
     (85, 755, "POWER TREE    /    TB2     +5 V   0.8 A     |     ENGINEERING DRAFT"),
     (85, 715, "01     9 - 16 V DC INPUT"),
     (410, 715, "02     TPS54202  /  BUCK"),

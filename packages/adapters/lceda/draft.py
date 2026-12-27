@@ -9,6 +9,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from packages.adapters.lceda.audit_tb2 import audit
+from packages.adapters.lceda.native_page import check_parent, finalize
 from packages.circuit_ir.tb2_sheet import NOTES, build, validate
 
 ROOT = Path.home() / "Documents" / "LCEDA-Pro" / "projects"
@@ -191,6 +192,7 @@ return {net,drc,svg:await svg.text()};
 
 
 def _deliver(project, work, result, geometry):
+    print(str(result["drc"])[:380])
     report = audit(result)
     for component in result["net"]["components"].values():
         props = component["props"]
@@ -205,12 +207,21 @@ def _deliver(project, work, result, geometry):
             if attr.get("key") == "NO_CONNECT" and attr.get("value") == "yes":
                 marks.append(attr["parentId"])
     require(marks == [geometry["nc"][1]], "NC_MARKER")
-    summary = _cli("format", "validate", "--file", page.as_posix(), "--max-problems", "5")["summary"]
+    _, _, parent = check_parent(page)
+    status = _cli("format", "validate", "--file", page.as_posix(), "--max-problems", "5")
+    summary = status["summary"]
     require(
-        summary["error"] == 0 and set(summary["byCode"]) <= {"COMPANION_MISSING", "REF_UNVERIFIABLE"},
+        all(
+            i["code"] == "REF_UNVERIFIABLE" and i["field"] == "schematic" and i["value"] == parent
+            for i in status["problems"]
+        ),
+        "REFERENCE",
+    )
+    require(
+        summary["error"] == 0 and summary["warning"] == 0,
         "FORMAT",
     )
-    report.update(formatSummary=summary, noConnect="U1.5", bridgeVersion=VERSION)
+    report.update(parentVerified=True, formatSummary=summary, noConnect="U1.5", bridgeVersion=VERSION)
     output = Path("outputs")
     output.mkdir(exist_ok=True)
     bundle = output / (project.name + ".zip")
@@ -261,6 +272,7 @@ def generate():
         require(
             _run(sid, WIRE, **dest, wires=sheet["wires"], texts=sheet["texts"], nc=geometry["nc"]), "WIRE"
         )
+    finalize(project, work, dest["page"])
     return _reopen(project, work, dest, geometry)
 
 
