@@ -1,0 +1,734 @@
+{
+  "selectionId": "sel_b6aefff37968955d87f1fe60d606df5b",
+  "template": "﻿selection,case,vin_V,ambient_C,load_A,mode,vavg_V,vmin_V,vmax_V,iin_A,tj_C,cin_uF,cin_esr_mOhm,cout_uF,cout_esr_mOhm,inductor_uH,step_min_V,step_max_V,recovery_us,source_sha256\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_01,9,0,0.8,full,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_02,9,0,0.1,light,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_03,9,0,0.8,step_up,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_04,9,0,0.1,step_down,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_05,9,25,0.8,full,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_06,9,25,0.1,light,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_07,9,25,0.8,step_up,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_08,9,25,0.1,step_down,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_09,9,50,0.8,full,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_10,9,50,0.1,light,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_11,9,50,0.8,step_up,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_12,9,50,0.1,step_down,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_13,12,0,0.8,full,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_14,12,0,0.1,light,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_15,12,0,0.8,step_up,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_16,12,0,0.1,step_down,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_17,12,25,0.8,full,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_18,12,25,0.1,light,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_19,12,25,0.8,step_up,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_20,12,25,0.1,step_down,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_21,12,50,0.8,full,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_22,12,50,0.1,light,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_23,12,50,0.8,step_up,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_24,12,50,0.1,step_down,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_25,16,0,0.8,full,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_26,16,0,0.1,light,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_27,16,0,0.8,step_up,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_28,16,0,0.1,step_down,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_29,16,25,0.8,full,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_30,16,25,0.1,light,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_31,16,25,0.8,step_up,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_32,16,25,0.1,step_down,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_33,16,50,0.8,full,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_34,16,50,0.1,light,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_35,16,50,0.8,step_up,,,,,,,,,,,,,,\r\nsel_b6aefff37968955d87f1fe60d606df5b,point_36,16,50,0.1,step_down,,,,,,,,,,,,,,\r\n",
+  "rows": [
+    {
+      "case": "point_01",
+      "vin": "9",
+      "ambient": "0",
+      "current": "0.8",
+      "mode": "满载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C",
+        "cin_uF",
+        "cin_esr_mOhm",
+        "cout_uF",
+        "cout_esr_mOhm",
+        "inductor_uH"
+      ],
+      "metrics": {
+        "maxLossEstimate_W": "1.053962900505902192242833052276560",
+        "lMin_uH": "23.87973265268147387404601168439335"
+      },
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_02",
+      "vin": "9",
+      "ambient": "0",
+      "current": "0.1",
+      "mode": "轻载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_03",
+      "vin": "9",
+      "ambient": "0",
+      "current": "0.8",
+      "mode": "阶跃上升",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_04",
+      "vin": "9",
+      "ambient": "0",
+      "current": "0.1",
+      "mode": "阶跃下降",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_05",
+      "vin": "9",
+      "ambient": "25",
+      "current": "0.8",
+      "mode": "满载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C",
+        "cin_uF",
+        "cin_esr_mOhm",
+        "cout_uF",
+        "cout_esr_mOhm",
+        "inductor_uH"
+      ],
+      "metrics": {
+        "maxLossEstimate_W": "0.8431703204047217537942664418212479",
+        "lMin_uH": "23.87973265268147387404601168439335"
+      },
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_06",
+      "vin": "9",
+      "ambient": "25",
+      "current": "0.1",
+      "mode": "轻载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_07",
+      "vin": "9",
+      "ambient": "25",
+      "current": "0.8",
+      "mode": "阶跃上升",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_08",
+      "vin": "9",
+      "ambient": "25",
+      "current": "0.1",
+      "mode": "阶跃下降",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_09",
+      "vin": "9",
+      "ambient": "50",
+      "current": "0.8",
+      "mode": "满载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C",
+        "cin_uF",
+        "cin_esr_mOhm",
+        "cout_uF",
+        "cout_esr_mOhm",
+        "inductor_uH"
+      ],
+      "metrics": {
+        "maxLossEstimate_W": "0.6323777403035413153456998313659359",
+        "lMin_uH": "23.87973265268147387404601168439335"
+      },
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_10",
+      "vin": "9",
+      "ambient": "50",
+      "current": "0.1",
+      "mode": "轻载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_11",
+      "vin": "9",
+      "ambient": "50",
+      "current": "0.8",
+      "mode": "阶跃上升",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_12",
+      "vin": "9",
+      "ambient": "50",
+      "current": "0.1",
+      "mode": "阶跃下降",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_13",
+      "vin": "12",
+      "ambient": "0",
+      "current": "0.8",
+      "mode": "满载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C",
+        "cin_uF",
+        "cin_esr_mOhm",
+        "cout_uF",
+        "cout_esr_mOhm",
+        "inductor_uH"
+      ],
+      "metrics": {
+        "maxLossEstimate_W": "1.053962900505902192242833052276560",
+        "lMin_uH": "31.37809383889116908061685106529571"
+      },
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_14",
+      "vin": "12",
+      "ambient": "0",
+      "current": "0.1",
+      "mode": "轻载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_15",
+      "vin": "12",
+      "ambient": "0",
+      "current": "0.8",
+      "mode": "阶跃上升",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_16",
+      "vin": "12",
+      "ambient": "0",
+      "current": "0.1",
+      "mode": "阶跃下降",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_17",
+      "vin": "12",
+      "ambient": "25",
+      "current": "0.8",
+      "mode": "满载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C",
+        "cin_uF",
+        "cin_esr_mOhm",
+        "cout_uF",
+        "cout_esr_mOhm",
+        "inductor_uH"
+      ],
+      "metrics": {
+        "maxLossEstimate_W": "0.8431703204047217537942664418212479",
+        "lMin_uH": "31.37809383889116908061685106529571"
+      },
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_18",
+      "vin": "12",
+      "ambient": "25",
+      "current": "0.1",
+      "mode": "轻载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_19",
+      "vin": "12",
+      "ambient": "25",
+      "current": "0.8",
+      "mode": "阶跃上升",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_20",
+      "vin": "12",
+      "ambient": "25",
+      "current": "0.1",
+      "mode": "阶跃下降",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_21",
+      "vin": "12",
+      "ambient": "50",
+      "current": "0.8",
+      "mode": "满载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C",
+        "cin_uF",
+        "cin_esr_mOhm",
+        "cout_uF",
+        "cout_esr_mOhm",
+        "inductor_uH"
+      ],
+      "metrics": {
+        "maxLossEstimate_W": "0.6323777403035413153456998313659359",
+        "lMin_uH": "31.37809383889116908061685106529571"
+      },
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_22",
+      "vin": "12",
+      "ambient": "50",
+      "current": "0.1",
+      "mode": "轻载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_23",
+      "vin": "12",
+      "ambient": "50",
+      "current": "0.8",
+      "mode": "阶跃上升",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_24",
+      "vin": "12",
+      "ambient": "50",
+      "current": "0.1",
+      "mode": "阶跃下降",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_25",
+      "vin": "16",
+      "ambient": "0",
+      "current": "0.8",
+      "mode": "满载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C",
+        "cin_uF",
+        "cin_esr_mOhm",
+        "cout_uF",
+        "cout_esr_mOhm",
+        "inductor_uH"
+      ],
+      "metrics": {
+        "maxLossEstimate_W": "1.053962900505902192242833052276560",
+        "lMin_uH": "37.23668340342069303175559214133769"
+      },
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_26",
+      "vin": "16",
+      "ambient": "0",
+      "current": "0.1",
+      "mode": "轻载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_27",
+      "vin": "16",
+      "ambient": "0",
+      "current": "0.8",
+      "mode": "阶跃上升",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_28",
+      "vin": "16",
+      "ambient": "0",
+      "current": "0.1",
+      "mode": "阶跃下降",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_29",
+      "vin": "16",
+      "ambient": "25",
+      "current": "0.8",
+      "mode": "满载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C",
+        "cin_uF",
+        "cin_esr_mOhm",
+        "cout_uF",
+        "cout_esr_mOhm",
+        "inductor_uH"
+      ],
+      "metrics": {
+        "maxLossEstimate_W": "0.8431703204047217537942664418212479",
+        "lMin_uH": "37.23668340342069303175559214133769"
+      },
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_30",
+      "vin": "16",
+      "ambient": "25",
+      "current": "0.1",
+      "mode": "轻载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_31",
+      "vin": "16",
+      "ambient": "25",
+      "current": "0.8",
+      "mode": "阶跃上升",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_32",
+      "vin": "16",
+      "ambient": "25",
+      "current": "0.1",
+      "mode": "阶跃下降",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_33",
+      "vin": "16",
+      "ambient": "50",
+      "current": "0.8",
+      "mode": "满载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C",
+        "cin_uF",
+        "cin_esr_mOhm",
+        "cout_uF",
+        "cout_esr_mOhm",
+        "inductor_uH"
+      ],
+      "metrics": {
+        "maxLossEstimate_W": "0.6323777403035413153456998313659359",
+        "lMin_uH": "37.23668340342069303175559214133769"
+      },
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_34",
+      "vin": "16",
+      "ambient": "50",
+      "current": "0.1",
+      "mode": "轻载",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "vavg_V",
+        "vmin_V",
+        "vmax_V",
+        "iin_A",
+        "tj_C"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_35",
+      "vin": "16",
+      "ambient": "50",
+      "current": "0.8",
+      "mode": "阶跃上升",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    },
+    {
+      "case": "point_36",
+      "vin": "16",
+      "ambient": "50",
+      "current": "0.1",
+      "mode": "阶跃下降",
+      "status": "UNKNOWN",
+      "failed": [],
+      "missing": [
+        "step_min_V",
+        "step_max_V",
+        "recovery_us"
+      ],
+      "metrics": {},
+      "source": "",
+      "measurements": {}
+    }
+  ],
+  "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "UNKNOWN": 36
+  },
+  "evidenceDigest": null,
+  "status": "UNKNOWN",
+  "release": false
+}

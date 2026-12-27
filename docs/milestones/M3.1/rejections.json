@@ -1,0 +1,188 @@
+[
+  {
+    "lcscId": "C3016341",
+    "reason": "UNMATCHED"
+  },
+  {
+    "lcscId": "C386099",
+    "reason": "UNMATCHED"
+  },
+  {
+    "lcscId": "C45986924",
+    "reason": "UNMATCHED"
+  },
+  {
+    "role": "Cin",
+    "lcscId": "C54157512",
+    "reason": "TOLERANCE_NOT_IN_SERIES_TABLE",
+    "evidence": "ev_torch_cc"
+  },
+  {
+    "role": "Cout",
+    "lcscId": "C54157512",
+    "reason": "TOLERANCE_NOT_IN_SERIES_TABLE",
+    "evidence": "ev_torch_cc"
+  },
+  {
+    "selectionId": "sel_4680beaab299d88247b17897c4d27a20",
+    "codes": [
+      "C191884",
+      "C329892",
+      "C53084530",
+      "C53084530",
+      "C14663",
+      "C1666",
+      "C861072",
+      "C667050"
+    ],
+    "feedback": {
+      "Rtop": "C861072",
+      "Rbottom": "C667050"
+    },
+    "template": {
+      "id": "template_tps54202",
+      "kind": "DeviceTemplate",
+      "hash": "63918346f1f16d5af9b51050e186fab813169edb5f0f296c87e228f2ee3e28b3"
+    },
+    "reasons": [
+      "PROFILE_UNREVIEWED",
+      "EVIDENCE_MISSING",
+      "EFFECTIVE_CAP_UNKNOWN",
+      "PART_DATA_UNKNOWN",
+      "RULE_OUT_OF_DOMAIN",
+      "FB_TOLERANCE",
+      "Cout_TOLERANCE_LIMIT",
+      "Rtop_TOLERANCE",
+      "Rtop_TCR",
+      "Rbottom_TOLERANCE",
+      "Rbottom_TCR",
+      "Rtop_voltage_UNKNOWN",
+      "MANUFACTURER_CURVES_REQUIRED",
+      "PACKAGE_REVIEW_REQUIRED",
+      "CFF_LOOP_UNKNOWN"
+    ],
+    "stress": {
+      "Rtop": {
+        "voltageV": "4.500968050354553422038084614771731",
+        "powerW": "0.0001926271084755127180174965927762353"
+      },
+      "Rbottom": {
+        "voltageV": "0.611",
+        "powerW": "0.00002614885552659435218593851372116052"
+      }
+    },
+    "fbError": "0.0333516725879885745104764198736494"
+  },
+  {
+    "selectionId": "sel_f383d255173680623f5c3e8ecbf562d6",
+    "codes": [
+      "C191884",
+      "C329892",
+      "C53084530",
+      "C53084530",
+      "C14663",
+      "C1666",
+      "C966681",
+      "C667050"
+    ],
+    "feedback": {
+      "Rtop": "C966681",
+      "Rbottom": "C667050"
+    },
+    "template": {
+      "id": "template_tps54202",
+      "kind": "DeviceTemplate",
+      "hash": "63918346f1f16d5af9b51050e186fab813169edb5f0f296c87e228f2ee3e28b3"
+    },
+    "reasons": [
+      "PROFILE_UNREVIEWED",
+      "EVIDENCE_MISSING",
+      "EFFECTIVE_CAP_UNKNOWN",
+      "PART_DATA_UNKNOWN",
+      "RULE_OUT_OF_DOMAIN",
+      "FB_TOLERANCE",
+      "Cout_TOLERANCE_LIMIT",
+      "Rtop_TOLERANCE",
+      "Rtop_TCR",
+      "Rbottom_TOLERANCE",
+      "Rbottom_TCR",
+      "MANUFACTURER_CURVES_REQUIRED",
+      "PACKAGE_REVIEW_REQUIRED",
+      "CFF_LOOP_UNKNOWN"
+    ],
+    "stress": {
+      "Rtop": {
+        "voltageV": "4.549836666401083578997689427137280",
+        "powerW": "0.0001947185297206605535931264696727201"
+      },
+      "Rbottom": {
+        "voltageV": "0.611",
+        "powerW": "0.00002614885552659435218593851372116052"
+      }
+    },
+    "fbError": "0.0426153516270326453778344455993278"
+  },
+  {
+    "selectionId": "sel_b6aefff37968955d87f1fe60d606df5b",
+    "codes": [
+      "C191884",
+      "C329892",
+      "C53084530",
+      "C53084530",
+      "C14663",
+      "C1666",
+      "C19679999",
+      "C1863104",
+      "C3936603",
+      "C53084530",
+      "C1666"
+    ],
+    "feedback": {
+      "Rtop": "C19679999",
+      "Rbottom": "C1863104",
+      "Rtrim": "C3936603"
+    },
+    "template": {
+      "id": "template_tps54202_trim",
+      "kind": "DeviceTemplate",
+      "hash": "17bee1def50f035c5be6ac0863da05c9a205adb38861cd09970cf0bebd5c38a5"
+    },
+    "reasons": [
+      "PROFILE_UNREVIEWED",
+      "EVIDENCE_MISSING",
+      "EFFECTIVE_CAP_UNKNOWN",
+      "PART_DATA_UNKNOWN",
+      "RULE_OUT_OF_DOMAIN",
+      "MANUFACTURER_CURVES_REQUIRED",
+      "PACKAGE_REVIEW_REQUIRED",
+      "CFF_LOOP_UNKNOWN",
+      "SERIES_TEMPLATE_REVIEW",
+      "RIPPLE_MARGIN_REVIEW"
+    ],
+    "stress": {
+      "Rtop": {
+        "voltageV": "4.370837056363701347439150791665178",
+        "powerW": "0.0001908989914892041547793217151225865"
+      },
+      "Rbottom": {
+        "voltageV": "0.611",
+        "powerW": "0.00002668580006433396475928374852567998"
+      },
+      "Rtrim": {
+        "voltageV": "0.1486084599163658458129311269166161",
+        "powerW": "0.000006490565710632941262496938314167943"
+      }
+    },
+    "fbError": "0.0268663652260804396702473145141144"
+  },
+  {
+    "reason": "NOMINAL_OUTSIDE_TARGET",
+    "lcscId": "C19679999",
+    "role": "Rbottom"
+  },
+  {
+    "reason": "NOMINAL_OUTSIDE_TARGET",
+    "lcscId": "C3936603",
+    "role": "Rbottom"
+  }
+]

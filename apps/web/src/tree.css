@@ -1,0 +1,33 @@
+.treeLab{position:fixed;inset:3vh 3vw;overflow:auto;background:var(--pt-background-panel);padding:24px;border-radius:10px;color:var(--pt-text-primary);font-size:14px}
+.treeLab h2,.treeLab h3,.treeLab h4{margin:0 0 12px}
+.treeLab p{color:var(--pt-text-secondary);line-height:1.65}
+.treeBody{display:grid;grid-template-columns:288px minmax(640px,1fr);gap:22px}
+.treeBody fieldset{margin:0;background:var(--pt-background-canvas);padding:16px;border:1px solid var(--pt-border-default);border-radius:7px;min-width:0}
+.treeBody textarea{width:100%;resize:vertical;min-height:64px;background:white;border:1px solid var(--pt-border-strong);padding:8px;font:inherit;line-height:1.6}
+.treeBody label{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:7px 0}
+.treeBody input,.treeBody select{width:122px;padding:6px;background:white;border:1px solid var(--pt-border-strong);border-radius:4px}
+.treeResults select{width:auto}
+.treeBody button{margin:4px 6px 5px 0}
+.treeBody h4{margin-top:14px}
+.treeBody [aria-pressed=true]{color:white;background:var(--pt-text-primary)}
+.treeBody .treeNotice{background:#fff0bd;color:#755000;padding:9px 14px}
+.treeDiff{line-height:1.7;padding:10px;background:#e7effd}
+.treeBody [role=alert]{color:#a72b28}
+.railMap{display:grid;align-items:center;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:9px}
+.railMap div{padding:14px;border-radius:6px;min-height:105px;font-size:13px}
+.railMap b{display:block;margin:8px 0;font:600 16px Consolas,monospace}
+.railSource{background:#fff0bd;color:#755000}
+.railLdo{background:#d4f6ee;color:#00635a}
+.railBuck{background:#ffe3d3;color:#983810}
+.railBoost{background:#dbebff;color:#184e97}
+.treeSplit{display:grid;grid-template-columns:220px 1fr;gap:12px}
+.treeTable{overflow:auto;max-height:39vh}
+.treeTable table{width:100%;border-collapse:collapse;font:13px Consolas,monospace;text-align:left}
+.treeTable th,.treeTable td{padding:7px;border-bottom:1px solid var(--pt-border-default)}
+.treeTable th{position:sticky;top:0;background:#f0f1ec}
+.treeTable .onNet{background:#e7effd}
+.treeResults svg{display:block;width:100%;margin-top:12px;background:#faf9f4;font:12px Consolas,monospace}
+
+.studyMap summary{cursor:pointer;font-weight:600;color:var(--pt-text-link);padding:10px 0}
+.studyMap img{display:block;width:100%;margin:10px 0}
+.treeResults>button{white-space:nowrap;max-width:none}

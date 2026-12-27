@@ -1,0 +1,47 @@
+# Power-Tree Agent · M6 离线研究版
+
+[开发记录与验收状态](CHANGELOG.md)
+
+从 Git 克隆后，在项目根目录先执行 `pnpm install --frozen-lockfile` 和 `pnpm --filter @power-tree/web build`。Git 不追踪 dist，离线 ZIP 已包含前端构建产物。
+
+双击 Start-M6.cmd 打开工作台，选择「多轨实验台」进行三轨计算、接线图预览和仿真回放。详见 [M4 至 M6 验收报告](docs/milestones/M4-M6.md)。未通过生产放行。
+
+单路 Buck 初筛、离线候选物料复算和 BOM 草稿。选择「载入示例」→「运行 Buck 初筛」→「查看物料复算」。TB2 原单对分压超限，新增串联上臂通过静态算式复核。实际偏压、全工况、封装排距和库存仍待核验。严禁把诊断 CSV 用作采购清单。没有开启 EDA 写入。
+
+验收与数据边界详见 [M3.2 核验报告](docs/milestones/M3.2.md)。运行 `uv run --frozen python -m scripts.verify --milestone M3 --mode offline` 执行全套验收。当前软件测试通过，工程放行条件未满足，返回 2。M2 基准详见 [M2](docs/milestones/M2.md)。开发时变更接口须先运行 `uv run --frozen python -m scripts.export_contracts` 再构建前端。查看 [PLAN](PLAN.md)、[SCHEMA](SCHEMA.md)、[UI_SPEC](UI_SPEC.md)。
+
+点击「引脚与网络」查看 TB2 离线端点并导出诊断 JSON，详见 [M3.3 说明](docs/milestones/M3.3.md)。点击「封装与工况核验」查看 U1 焊盘叠图与测量模板。当前 36 个点均无实测数据。输出电容被动网络试验可运行 `uv run --frozen python -m scripts.capacitor_bench`，须安装 ngspice。
+
+离线安全演练请运行 `Rehearse-M3.4.cmd`，详见 [M3.4 报告](docs/milestones/M3.4.md)。点击「引脚与网络 → 符号布局」查看[库符号几何预检](docs/milestones/M3.5.md)。
+
+## 使用
+
+Windows x64，Python 3.12.7～3.12.x、uv 0.13.x。源码包已包含前端构建产物。解压后进入包含本文件的目录，双击 `Start-M6.cmd` 或在 PowerShell 执行以下命令。首次同步需要联网获取依赖。
+
+```powershell
+uv sync --frozen
+uv run --frozen python -m scripts.start
+```
+
+打开 [本地工作台](http://127.0.0.1:8765)，保持终端运行，Ctrl+C 停止。新建设计 → 输入工程名称 → 填入最低、标称和最高输入电压、目标电压和连续电流 → 保存草稿 → 刷新后从工程列表重新选择。未填写完整时也可存草稿。示例不自动导入现有工程。草稿与工程版本分离，保存草稿不会提交设计修订。
+
+默认数据位置为 `%LOCALAPPDATA%/PowerTreeAgent/state.sqlite3`。可通过 PT_HOME 指定独立数据目录。关闭服务后备份该目录。服务仅供本机单用户使用，禁止暴露到公网。无需打开 EDA、连接模型或提供密钥。
+
+## 开发和验收
+
+前端开发另需 Node 24.16+（24.x）、pnpm 11.25.0。源码模式启动上述 API 后执行 `pnpm dev`，开发服务器将 API 代理到本机 8765。生成文件在 apps/web/src/generated。依赖与工具版本以两份锁文件为准。
+
+```powershell
+pnpm install --frozen-lockfile
+pnpm check
+uv run python -m scripts.verify --milestone M2 --mode offline
+pnpm e2e
+```
+
+浏览器测试使用本机 Chrome、临时数据库和 18765 端口。修改契约后先执行 `pnpm contracts`，审查导出差异。API 文档位于 /docs，修改请求需同源、会话令牌、幂等键和适用的版本前置条件。示例设计见 examples/tb2.json。
+
+独立运行 `uv run python -m scripts.doctor --test` 使用本机 ngspice_con 进行 RC 测试。TI 模型未随包分发。如需复现兼容性探测，从 [TI 官方模型包](https://www.ti.com/lit/zip/SLVMBJ5) 取得已获许可的原始压缩包，保存为 work/ti.zip，仅允许已审核 LIB 摘要。无文件时跳过 TI 探测，已有 ti-probe.json 仍为历史记录。
+
+`uv run python -m packages.adapters.lceda.probe` 需要嘉立创 EDA 专业版 4.1.126 且本地服务已连接，只查询 C191884 并关闭自建隐藏会话。不会打开已有工程。M1 offline 验收只重放历史 EDA 和物料快照。live 验收会重跑 EDA 和 RC，目前商城实时通道未授权，返回 2。测试可能更新 docs/milestones/M1 中的同名报告，归档前请区分本次运行和历史证据。
+
+详见 [M1 验收报告](docs/milestones/M1.md)。

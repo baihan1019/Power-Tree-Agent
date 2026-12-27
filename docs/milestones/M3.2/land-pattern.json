@@ -1,0 +1,51 @@
+{
+  "reference": "TI SLVSD26C PDF p29 DDC0006A example, 4214841/E",
+  "state": "REVIEW_REQUIRED",
+  "footprint": "3c60dc918974420eb4105dc403eb98d3",
+  "unit": "mm",
+  "dimensions": {
+    "pitch": {
+      "reference": "0.95",
+      "actual": [
+        "0.94996",
+        "0.94996",
+        "0.94996",
+        "0.94996"
+      ],
+      "maxAbsDelta": "0.00004"
+    },
+    "rowSpacing": {
+      "reference": "2.7",
+      "actual": [
+        "2.298192",
+        "2.298192",
+        "2.298192"
+      ],
+      "maxAbsDelta": "0.401808"
+    },
+    "padWidth": {
+      "reference": "0.6",
+      "actual": [
+        "0.5320030",
+        "0.5320030",
+        "0.5320030",
+        "0.5320030",
+        "0.5320030",
+        "0.5320030"
+      ],
+      "maxAbsDelta": "0.0679970"
+    },
+    "padLength": {
+      "reference": "1.1",
+      "actual": [
+        "1.0720070",
+        "1.0720070",
+        "1.0720070",
+        "1.0720070",
+        "1.0720070",
+        "1.0720070"
+      ],
+      "maxAbsDelta": "0.0279930"
+    }
+  }
+}

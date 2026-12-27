@@ -1,0 +1,405 @@
+{
+  "INDUCTANCE": {
+    "stop": "REGRESSION_FAILED",
+    "history": [
+      {
+        "round": 1,
+        "candidate": "M32_REFERENCE",
+        "errors": []
+      }
+    ],
+    "accepted": false,
+    "canWrite": false,
+    "injected": [
+      "L1",
+      "0.000001"
+    ],
+    "regression": [
+      {
+        "light": {
+          "meanV": 5.002688728477629,
+          "spanV": 0.002528019124458325,
+          "inside": true
+        },
+        "full": {
+          "meanV": 4.949984635745065,
+          "spanV": 0.025727823253073545,
+          "inside": true
+        },
+        "return": {
+          "meanV": 5.041281131953347,
+          "spanV": 0.023336870850718228,
+          "inside": true
+        },
+        "start": {
+          "deviationV": 5.000000110036811,
+          "recoverMs": 0.9894056709686728,
+          "maxV": 5.066135937494805
+        },
+        "rise": {
+          "deviationV": 0.42367373977449585,
+          "recoverMs": 0.6925000000000897,
+          "maxV": 5.001493861134806
+        },
+        "fall": {
+          "deviationV": 0.38920949650796643,
+          "recoverMs": 0.5645000000000736,
+          "maxV": 5.389209496507966
+        },
+        "withinStudyLimits": false
+      },
+      {
+        "light": {
+          "meanV": 5.002688728477629,
+          "spanV": 0.002528019124458325,
+          "inside": true
+        },
+        "full": {
+          "meanV": 4.949984635745065,
+          "spanV": 0.025727823253073545,
+          "inside": true
+        },
+        "return": {
+          "meanV": 5.041281131953347,
+          "spanV": 0.023336870850718228,
+          "inside": true
+        },
+        "start": {
+          "deviationV": 5.000000110036811,
+          "recoverMs": 0.9894056709686728,
+          "maxV": 5.066135937494805
+        },
+        "rise": {
+          "deviationV": 0.42367373977449585,
+          "recoverMs": 0.6925000000000897,
+          "maxV": 5.001493861134806
+        },
+        "fall": {
+          "deviationV": 0.38920949650796643,
+          "recoverMs": 0.5645000000000736,
+          "maxV": 5.389209496507966
+        },
+        "withinStudyLimits": false
+      },
+      {
+        "light": {
+          "meanV": 5.002688728477629,
+          "spanV": 0.002528019124458325,
+          "inside": true
+        },
+        "full": {
+          "meanV": 4.949984635745065,
+          "spanV": 0.025727823253073545,
+          "inside": true
+        },
+        "return": {
+          "meanV": 5.041281131953347,
+          "spanV": 0.023336870850718228,
+          "inside": true
+        },
+        "start": {
+          "deviationV": 5.000000110036811,
+          "recoverMs": 0.9894056709686728,
+          "maxV": 5.066135937494805
+        },
+        "rise": {
+          "deviationV": 0.42367373977449585,
+          "recoverMs": 0.6925000000000897,
+          "maxV": 5.001493861134806
+        },
+        "fall": {
+          "deviationV": 0.38920949650796643,
+          "recoverMs": 0.5645000000000736,
+          "maxV": 5.389209496507966
+        },
+        "withinStudyLimits": false
+      }
+    ]
+  },
+  "CAPACITY": {
+    "stop": "REGRESSION_FAILED",
+    "history": [
+      {
+        "round": 1,
+        "candidate": "M32_REFERENCE",
+        "errors": []
+      }
+    ],
+    "accepted": false,
+    "canWrite": false,
+    "injected": [
+      "C2",
+      "0.0000001"
+    ],
+    "regression": [
+      {
+        "light": {
+          "meanV": 5.002688728477629,
+          "spanV": 0.002528019124458325,
+          "inside": true
+        },
+        "full": {
+          "meanV": 4.949984635745065,
+          "spanV": 0.025727823253073545,
+          "inside": true
+        },
+        "return": {
+          "meanV": 5.041281131953347,
+          "spanV": 0.023336870850718228,
+          "inside": true
+        },
+        "start": {
+          "deviationV": 5.000000110036811,
+          "recoverMs": 0.9894056709686728,
+          "maxV": 5.066135937494805
+        },
+        "rise": {
+          "deviationV": 0.42367373977449585,
+          "recoverMs": 0.6925000000000897,
+          "maxV": 5.001493861134806
+        },
+        "fall": {
+          "deviationV": 0.38920949650796643,
+          "recoverMs": 0.5645000000000736,
+          "maxV": 5.389209496507966
+        },
+        "withinStudyLimits": false
+      },
+      {
+        "light": {
+          "meanV": 5.002688728477629,
+          "spanV": 0.002528019124458325,
+          "inside": true
+        },
+        "full": {
+          "meanV": 4.949984635745065,
+          "spanV": 0.025727823253073545,
+          "inside": true
+        },
+        "return": {
+          "meanV": 5.041281131953347,
+          "spanV": 0.023336870850718228,
+          "inside": true
+        },
+        "start": {
+          "deviationV": 5.000000110036811,
+          "recoverMs": 0.9894056709686728,
+          "maxV": 5.066135937494805
+        },
+        "rise": {
+          "deviationV": 0.42367373977449585,
+          "recoverMs": 0.6925000000000897,
+          "maxV": 5.001493861134806
+        },
+        "fall": {
+          "deviationV": 0.38920949650796643,
+          "recoverMs": 0.5645000000000736,
+          "maxV": 5.389209496507966
+        },
+        "withinStudyLimits": false
+      },
+      {
+        "light": {
+          "meanV": 5.002688728477629,
+          "spanV": 0.002528019124458325,
+          "inside": true
+        },
+        "full": {
+          "meanV": 4.949984635745065,
+          "spanV": 0.025727823253073545,
+          "inside": true
+        },
+        "return": {
+          "meanV": 5.041281131953347,
+          "spanV": 0.023336870850718228,
+          "inside": true
+        },
+        "start": {
+          "deviationV": 5.000000110036811,
+          "recoverMs": 0.9894056709686728,
+          "maxV": 5.066135937494805
+        },
+        "rise": {
+          "deviationV": 0.42367373977449585,
+          "recoverMs": 0.6925000000000897,
+          "maxV": 5.001493861134806
+        },
+        "fall": {
+          "deviationV": 0.38920949650796643,
+          "recoverMs": 0.5645000000000736,
+          "maxV": 5.389209496507966
+        },
+        "withinStudyLimits": false
+      }
+    ]
+  },
+  "DIVIDER": {
+    "stop": "REGRESSION_FAILED",
+    "history": [
+      {
+        "round": 1,
+        "candidate": "M32_REFERENCE",
+        "errors": []
+      }
+    ],
+    "accepted": false,
+    "canWrite": false,
+    "injected": [
+      "R1",
+      "130000"
+    ],
+    "regression": [
+      {
+        "light": {
+          "meanV": 5.002688728477629,
+          "spanV": 0.002528019124458325,
+          "inside": true
+        },
+        "full": {
+          "meanV": 4.949984635745065,
+          "spanV": 0.025727823253073545,
+          "inside": true
+        },
+        "return": {
+          "meanV": 5.041281131953347,
+          "spanV": 0.023336870850718228,
+          "inside": true
+        },
+        "start": {
+          "deviationV": 5.000000110036811,
+          "recoverMs": 0.9894056709686728,
+          "maxV": 5.066135937494805
+        },
+        "rise": {
+          "deviationV": 0.42367373977449585,
+          "recoverMs": 0.6925000000000897,
+          "maxV": 5.001493861134806
+        },
+        "fall": {
+          "deviationV": 0.38920949650796643,
+          "recoverMs": 0.5645000000000736,
+          "maxV": 5.389209496507966
+        },
+        "withinStudyLimits": false
+      },
+      {
+        "light": {
+          "meanV": 5.002688728477629,
+          "spanV": 0.002528019124458325,
+          "inside": true
+        },
+        "full": {
+          "meanV": 4.949984635745065,
+          "spanV": 0.025727823253073545,
+          "inside": true
+        },
+        "return": {
+          "meanV": 5.041281131953347,
+          "spanV": 0.023336870850718228,
+          "inside": true
+        },
+        "start": {
+          "deviationV": 5.000000110036811,
+          "recoverMs": 0.9894056709686728,
+          "maxV": 5.066135937494805
+        },
+        "rise": {
+          "deviationV": 0.42367373977449585,
+          "recoverMs": 0.6925000000000897,
+          "maxV": 5.001493861134806
+        },
+        "fall": {
+          "deviationV": 0.38920949650796643,
+          "recoverMs": 0.5645000000000736,
+          "maxV": 5.389209496507966
+        },
+        "withinStudyLimits": false
+      },
+      {
+        "light": {
+          "meanV": 5.002688728477629,
+          "spanV": 0.002528019124458325,
+          "inside": true
+        },
+        "full": {
+          "meanV": 4.949984635745065,
+          "spanV": 0.025727823253073545,
+          "inside": true
+        },
+        "return": {
+          "meanV": 5.041281131953347,
+          "spanV": 0.023336870850718228,
+          "inside": true
+        },
+        "start": {
+          "deviationV": 5.000000110036811,
+          "recoverMs": 0.9894056709686728,
+          "maxV": 5.066135937494805
+        },
+        "rise": {
+          "deviationV": 0.42367373977449585,
+          "recoverMs": 0.6925000000000897,
+          "maxV": 5.001493861134806
+        },
+        "fall": {
+          "deviationV": 0.38920949650796643,
+          "recoverMs": 0.5645000000000736,
+          "maxV": 5.389209496507966
+        },
+        "withinStudyLimits": false
+      }
+    ]
+  },
+  "EMPTY": {
+    "stop": "NO_ALTERNATIVE",
+    "history": [],
+    "accepted": false,
+    "canWrite": false
+  },
+  "LOCKED": {
+    "stop": "LOCKED",
+    "history": [],
+    "accepted": false,
+    "canWrite": false
+  },
+  "DIVERGED": {
+    "stop": "MODEL_UNKNOWN",
+    "history": [],
+    "accepted": false,
+    "canWrite": false
+  },
+  "LIMIT": {
+    "stop": "BUDGET",
+    "history": [
+      {
+        "round": 1,
+        "candidate": "0",
+        "errors": [
+          "still out of range"
+        ]
+      },
+      {
+        "round": 2,
+        "candidate": "1",
+        "errors": [
+          "still out of range"
+        ]
+      },
+      {
+        "round": 3,
+        "candidate": "2",
+        "errors": [
+          "still out of range"
+        ]
+      }
+    ],
+    "accepted": false,
+    "canWrite": false
+  },
+  "CYCLE": {
+    "stop": "REPEATED",
+    "history": [],
+    "accepted": false,
+    "canWrite": false
+  }
+}

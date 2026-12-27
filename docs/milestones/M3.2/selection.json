@@ -1,0 +1,519 @@
+{
+  "designId": "design_0dc24b3df116e5f8a98eea06d1481ee7",
+  "initialCalcId": "calc_80d4e7f7c581c11cd1ee21080f93b84c",
+  "snapshotId": "snap_a4273bf006450c35b4d65e7f238fa8be",
+  "items": [
+    {
+      "id": "item_u1",
+      "refdes": "U1",
+      "stageId": "n_buck",
+      "slot": 1,
+      "role": "IC",
+      "fit": "FIT",
+      "productId": "part_c191884",
+      "part": {
+        "manufacturer": "TI",
+        "mpn": "TPS54202DDCR",
+        "lcscId": "C191884",
+        "package": "SOT-23-6"
+      },
+      "binding": {
+        "state": "VERIFIED",
+        "pins": [
+          {
+            "number": "1",
+            "name": "GND",
+            "role": "GND",
+            "pad": "1",
+            "ncAllowed": false
+          },
+          {
+            "number": "2",
+            "name": "SW",
+            "role": "SW",
+            "pad": "2",
+            "ncAllowed": false
+          },
+          {
+            "number": "3",
+            "name": "VIN",
+            "role": "VIN",
+            "pad": "3",
+            "ncAllowed": false
+          },
+          {
+            "number": "4",
+            "name": "FB",
+            "role": "FB",
+            "pad": "4",
+            "ncAllowed": false
+          },
+          {
+            "number": "5",
+            "name": "EN",
+            "role": "EN",
+            "pad": "5",
+            "ncAllowed": true
+          },
+          {
+            "number": "6",
+            "name": "BOOT",
+            "role": "BOOT",
+            "pad": "6",
+            "ncAllowed": false
+          }
+        ],
+        "evidenceIds": [
+          "ev_c191884"
+        ],
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolUuid": "b165a9c6cae8402ba7229c917864be5a",
+        "footprintUuid": "3c60dc918974420eb4105dc403eb98d3",
+        "deviceUuid": "7d6616e0c7cc42638ea494f6b10e1b46",
+        "libraryVersion": "81c0c66539c39b6747cb2baafee341d34cb6c99290f2377ae6d446acafac4a78",
+        "geometryHash": "b81fa637eee7e161ea7b028fc41a5e5c12324b9673f8420551cd77d6a48ea417"
+      },
+      "locked": false
+    },
+    {
+      "id": "item_l1",
+      "refdes": "L1",
+      "stageId": "n_buck",
+      "slot": 1,
+      "role": "L",
+      "fit": "FIT",
+      "productId": "part_c329892",
+      "part": {
+        "manufacturer": "Chilisin",
+        "mpn": "SSL1306T-470M-N",
+        "lcscId": "C329892",
+        "package": "SMD"
+      },
+      "binding": {
+        "state": "VERIFIED",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1",
+            "role": "A",
+            "pad": "1",
+            "ncAllowed": false
+          },
+          {
+            "number": "2",
+            "name": "2",
+            "role": "B",
+            "pad": "2",
+            "ncAllowed": false
+          }
+        ],
+        "evidenceIds": [
+          "ev_c329892"
+        ],
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolUuid": "30ccf4c038be4e8a819aa3e046948995",
+        "footprintUuid": "265402eb44a24978ae8c29d055bc8bc5",
+        "deviceUuid": "803c9795b6b8476e99ac49ef04c88f76",
+        "libraryVersion": "f6a3fe87cff98f3d8f9253a425ac9b6782962a7e6531ce5bbf38771da8226263",
+        "geometryHash": "352fb6397eee8f3f4e7420c6a795f0d0473bec24612876240f66ca80e7fcdec4"
+      },
+      "locked": false
+    },
+    {
+      "id": "item_c1",
+      "refdes": "C1",
+      "stageId": "n_buck",
+      "slot": 1,
+      "role": "Cin",
+      "fit": "FIT",
+      "productId": "part_c53084530",
+      "part": {
+        "manufacturer": "TORCH",
+        "mpn": "CC1210X7R25V226MN",
+        "lcscId": "C53084530",
+        "package": "1210"
+      },
+      "binding": {
+        "state": "VERIFIED",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1",
+            "role": "A",
+            "pad": "1",
+            "ncAllowed": false
+          },
+          {
+            "number": "2",
+            "name": "2",
+            "role": "B",
+            "pad": "2",
+            "ncAllowed": false
+          }
+        ],
+        "evidenceIds": [
+          "ev_c53084530"
+        ],
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolUuid": "2752cf2870b14e1083cf221f3e54f2ff",
+        "footprintUuid": "d98380dbde964cff944f829800b236c1",
+        "deviceUuid": "5d8afe76fe6b4f6d89e4cfad21e265f3",
+        "libraryVersion": "2d17dde3f11922564bdae70b46685e1967bfe708ec607fa8e15dddb8203bd15f",
+        "geometryHash": "779d54c9f1e5f2103a504940172385a32b31a958f7f21b28068a0db437a88fd7"
+      },
+      "locked": false
+    },
+    {
+      "id": "item_c2",
+      "refdes": "C2",
+      "stageId": "n_buck",
+      "slot": 1,
+      "role": "Cout",
+      "fit": "FIT",
+      "productId": "part_c53084530",
+      "part": {
+        "manufacturer": "TORCH",
+        "mpn": "CC1210X7R25V226MN",
+        "lcscId": "C53084530",
+        "package": "1210"
+      },
+      "binding": {
+        "state": "VERIFIED",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1",
+            "role": "A",
+            "pad": "1",
+            "ncAllowed": false
+          },
+          {
+            "number": "2",
+            "name": "2",
+            "role": "B",
+            "pad": "2",
+            "ncAllowed": false
+          }
+        ],
+        "evidenceIds": [
+          "ev_c53084530"
+        ],
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolUuid": "2752cf2870b14e1083cf221f3e54f2ff",
+        "footprintUuid": "d98380dbde964cff944f829800b236c1",
+        "deviceUuid": "5d8afe76fe6b4f6d89e4cfad21e265f3",
+        "libraryVersion": "2d17dde3f11922564bdae70b46685e1967bfe708ec607fa8e15dddb8203bd15f",
+        "geometryHash": "779d54c9f1e5f2103a504940172385a32b31a958f7f21b28068a0db437a88fd7"
+      },
+      "locked": false
+    },
+    {
+      "id": "item_c3",
+      "refdes": "C3",
+      "stageId": "n_buck",
+      "slot": 1,
+      "role": "Cboot",
+      "fit": "FIT",
+      "productId": "part_c14663",
+      "part": {
+        "manufacturer": "YAGEO",
+        "mpn": "CC0603KRX7R9BB104",
+        "lcscId": "C14663",
+        "package": "0603"
+      },
+      "binding": {
+        "state": "VERIFIED",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1",
+            "role": "A",
+            "pad": "1",
+            "ncAllowed": false
+          },
+          {
+            "number": "2",
+            "name": "2",
+            "role": "B",
+            "pad": "2",
+            "ncAllowed": false
+          }
+        ],
+        "evidenceIds": [
+          "ev_c14663"
+        ],
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolUuid": "061a2c804ac94030b09af596bddca03c",
+        "footprintUuid": "76d6c29a47804db487f8a92b2621751b",
+        "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "libraryVersion": "9fa566ddb5ea6bd6f2f83ed7a8870fcaab960e0b1b1f165871b9e725ea63cf43",
+        "geometryHash": "32ed912cfd2e3a777e85c6903a14f645215632a25ed4459bbd3a543379de2ba5"
+      },
+      "locked": false
+    },
+    {
+      "id": "item_c4",
+      "refdes": "C4",
+      "stageId": "n_buck",
+      "slot": 1,
+      "role": "Cff",
+      "fit": "FIT",
+      "productId": "part_c1666",
+      "part": {
+        "manufacturer": "FH",
+        "mpn": "0603CG390J500NT",
+        "lcscId": "C1666",
+        "package": "0603"
+      },
+      "binding": {
+        "state": "VERIFIED",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1",
+            "role": "A",
+            "pad": "1",
+            "ncAllowed": false
+          },
+          {
+            "number": "2",
+            "name": "2",
+            "role": "B",
+            "pad": "2",
+            "ncAllowed": false
+          }
+        ],
+        "evidenceIds": [
+          "ev_c1666"
+        ],
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolUuid": "cb32b6eb785a463080aff40dd8bcb301",
+        "footprintUuid": "76d6c29a47804db487f8a92b2621751b",
+        "deviceUuid": "5a65d09fd1dc407483d25f893ca20811",
+        "libraryVersion": "63cf9f444dd4b46e9fd2e78a00dcc1b45e214329db680d2f69082d947a1868a5",
+        "geometryHash": "32ed912cfd2e3a777e85c6903a14f645215632a25ed4459bbd3a543379de2ba5"
+      },
+      "locked": false
+    },
+    {
+      "id": "item_r1",
+      "refdes": "R1",
+      "stageId": "n_buck",
+      "slot": 1,
+      "role": "Rtop",
+      "fit": "FIT",
+      "productId": "part_c19679999",
+      "part": {
+        "manufacturer": "RESI",
+        "mpn": "PTFR0805A100KN9",
+        "lcscId": "C19679999",
+        "package": "0805"
+      },
+      "binding": {
+        "state": "VERIFIED",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1",
+            "role": "A",
+            "pad": "1",
+            "ncAllowed": false
+          },
+          {
+            "number": "2",
+            "name": "2",
+            "role": "B",
+            "pad": "2",
+            "ncAllowed": false
+          }
+        ],
+        "evidenceIds": [
+          "ev_c19679999"
+        ],
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolUuid": "3bfe7e45e3864f9383f9059d632dc3cd",
+        "footprintUuid": "6cfdf2d0c1ca4752bd1a0125f55b71e9",
+        "deviceUuid": "9d34fb0d0add47869fc9f497ee8432ea",
+        "libraryVersion": "5d7865ef83c8ca288876e8265bc9fe90c5586e59030c62d8343b4710690aa916",
+        "geometryHash": "ef1ced31d6286e8df5061f1907bc80dc80bc81b68c4107f41d64f085dbe54ff5"
+      },
+      "locked": false
+    },
+    {
+      "id": "item_r2",
+      "refdes": "R2",
+      "stageId": "n_buck",
+      "slot": 1,
+      "role": "Rbottom",
+      "fit": "FIT",
+      "productId": "part_c1863104",
+      "part": {
+        "manufacturer": "PANASONIC",
+        "mpn": "ERA-3VRW1402V",
+        "lcscId": "C1863104",
+        "package": "0603"
+      },
+      "binding": {
+        "state": "VERIFIED",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1",
+            "role": "A",
+            "pad": "1",
+            "ncAllowed": false
+          },
+          {
+            "number": "2",
+            "name": "2",
+            "role": "B",
+            "pad": "2",
+            "ncAllowed": false
+          }
+        ],
+        "evidenceIds": [
+          "ev_c1863104"
+        ],
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolUuid": "d0cf65aaa155418eb910da31c2ea7b9f",
+        "footprintUuid": "50b4943912284dab97752312e589e9e2",
+        "deviceUuid": "1e551b26bcb549279411bd8264330f5a",
+        "libraryVersion": "907eb24f61f231aecb98c4368db0661075e7b6c22bdacd8f84af45ff54254124",
+        "geometryHash": "bb80ff0c51dc5bc0a20dc74a6437c32c18757f682fd06b3d748dc6ea8331fa45"
+      },
+      "locked": false
+    },
+    {
+      "id": "item_r3",
+      "refdes": "R3",
+      "stageId": "n_buck",
+      "slot": 1,
+      "role": "Rtrim",
+      "fit": "FIT",
+      "productId": "part_c3936603",
+      "part": {
+        "manufacturer": "YAGEO",
+        "mpn": "RT0805WRB073K4L",
+        "lcscId": "C3936603",
+        "package": "0805"
+      },
+      "binding": {
+        "state": "VERIFIED",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1",
+            "role": "A",
+            "pad": "1",
+            "ncAllowed": false
+          },
+          {
+            "number": "2",
+            "name": "2",
+            "role": "B",
+            "pad": "2",
+            "ncAllowed": false
+          }
+        ],
+        "evidenceIds": [
+          "ev_c3936603"
+        ],
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolUuid": "a59cac53d1924ae58f14ea83cab1bd83",
+        "footprintUuid": "6cfdf2d0c1ca4752bd1a0125f55b71e9",
+        "deviceUuid": "883972968dae4aeaaff98234afe30e8e",
+        "libraryVersion": "8a5333913de4a59b6490e0f4dd15d6d0729a5287f210c2fd39f2b13af7f96c8e",
+        "geometryHash": "ef1ced31d6286e8df5061f1907bc80dc80bc81b68c4107f41d64f085dbe54ff5"
+      },
+      "locked": false
+    },
+    {
+      "id": "item_c5",
+      "refdes": "C5",
+      "stageId": "n_buck",
+      "slot": 2,
+      "role": "Cout",
+      "fit": "FIT",
+      "productId": "part_c53084530",
+      "part": {
+        "manufacturer": "TORCH",
+        "mpn": "CC1210X7R25V226MN",
+        "lcscId": "C53084530",
+        "package": "1210"
+      },
+      "binding": {
+        "state": "VERIFIED",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1",
+            "role": "A",
+            "pad": "1",
+            "ncAllowed": false
+          },
+          {
+            "number": "2",
+            "name": "2",
+            "role": "B",
+            "pad": "2",
+            "ncAllowed": false
+          }
+        ],
+        "evidenceIds": [
+          "ev_c53084530"
+        ],
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolUuid": "2752cf2870b14e1083cf221f3e54f2ff",
+        "footprintUuid": "d98380dbde964cff944f829800b236c1",
+        "deviceUuid": "5d8afe76fe6b4f6d89e4cfad21e265f3",
+        "libraryVersion": "2d17dde3f11922564bdae70b46685e1967bfe708ec607fa8e15dddb8203bd15f",
+        "geometryHash": "779d54c9f1e5f2103a504940172385a32b31a958f7f21b28068a0db437a88fd7"
+      },
+      "locked": false
+    },
+    {
+      "id": "item_c6",
+      "refdes": "C6",
+      "stageId": "n_buck",
+      "slot": 2,
+      "role": "Cff",
+      "fit": "FIT",
+      "productId": "part_c1666",
+      "part": {
+        "manufacturer": "FH",
+        "mpn": "0603CG390J500NT",
+        "lcscId": "C1666",
+        "package": "0603"
+      },
+      "binding": {
+        "state": "VERIFIED",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1",
+            "role": "A",
+            "pad": "1",
+            "ncAllowed": false
+          },
+          {
+            "number": "2",
+            "name": "2",
+            "role": "B",
+            "pad": "2",
+            "ncAllowed": false
+          }
+        ],
+        "evidenceIds": [
+          "ev_c1666"
+        ],
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolUuid": "cb32b6eb785a463080aff40dd8bcb301",
+        "footprintUuid": "76d6c29a47804db487f8a92b2621751b",
+        "deviceUuid": "5a65d09fd1dc407483d25f893ca20811",
+        "libraryVersion": "63cf9f444dd4b46e9fd2e78a00dcc1b45e214329db680d2f69082d947a1868a5",
+        "geometryHash": "32ed912cfd2e3a777e85c6903a14f645215632a25ed4459bbd3a543379de2ba5"
+      },
+      "locked": false
+    }
+  ]
+}

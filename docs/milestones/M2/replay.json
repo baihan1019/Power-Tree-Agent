@@ -1,0 +1,16 @@
+{
+  "hashes": [
+    "1f26da2ffefaa37d98ed6ba3e66b58a19284c56fb51b8e5591f57cefeb8ab279",
+    "1f26da2ffefaa37d98ed6ba3e66b58a19284c56fb51b8e5591f57cefeb8ab279",
+    "1f26da2ffefaa37d98ed6ba3e66b58a19284c56fb51b8e5591f57cefeb8ab279"
+  ],
+  "profile": "19fe52698de4cbe3381b879c56b74a701a076550193bafdb1b302bce6ceca028",
+  "plan": "b174f65744b72847076820435def63711e9c7a98c108df59eefa23a22e70c19e",
+  "design": "0dc24b3df116e5f8a98eea06d1481ee7b5f0b6ba3e73c9b5c911dfc3e84d25cd",
+  "models": [],
+  "audit": {
+    "checkedCCM": 72,
+    "feedbackExtremes": 8,
+    "corners": 144
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "source": "https://www.ti.com/lit/zip/SLVMBJ5",
+  "sha256": "2410b7f6f64162ffe6c3ca94565396870aa55e4cafbeccd2382bc2471d933d3d",
+  "netlist": "TI datasheet example compatibility only\n.include chip.lib\nV1 vin 0 12\nX1 0 sw vin fb en boot TPS54202_TRANS\nRen vin en 100k\nRdown en 0 33k\nCb boot sw 100n\nL1 sw out 15u\nCo out 0 44u\nRt out fb 100k\nRb fb 0 13.3k\nCf out fb 75p\nRl out 0 2.5\n.tran 1u 8m\n.meas tran finalv find v(out) at=8m\n.end\n",
+  "measured": false,
+  "log": "5b494c15cfe7a' from line\r\n    [model data omitted]\r\nwarning, can't find model '[model data omitted]' from line\r\n    [model data omitted]\r\nwarning, can't find model '[model data omitted]' from line\r\n    [model data omitted]\r\nError: bad syntax of line\r\n   [model data omitted]\r\n    line no 61, file chip.lib\r\nNo circuit loaded!\r\nError: incomplete or empty netlist\r\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\r\nno simulations run!\r\n"
+}

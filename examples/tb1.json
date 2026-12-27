@@ -1,0 +1,36 @@
+{
+  "reference": "TI SLVSD26C Tables 7-1,7-2 pp13–17",
+  "vin": [
+    "8",
+    "28"
+  ],
+  "vo": "5",
+  "io": "2",
+  "fs": "500000",
+  "kind": "0.3",
+  "step": "1.5",
+  "deviation": "0.05",
+  "ripple": "0.03",
+  "inputRipple": "0.4",
+  "template": {
+    "L_uH": "15",
+    "C_uF": "44",
+    "top": "100000",
+    "bottom": "13300",
+    "cff_pF": "75"
+  },
+  "expected": {
+    "L_uH": [
+      "13.7",
+      "0.1"
+    ],
+    "Cstep_uF": [
+      "24",
+      "1"
+    ],
+    "Cripple_uF": [
+      "4.56",
+      "0.01"
+    ]
+  }
+}

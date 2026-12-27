@@ -1,0 +1,18 @@
+{
+  "name": "power-tree-agent",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.16 <25"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @power-tree/web dev",
+    "contracts": "uv run python -m scripts.export_contracts",
+    "check": "uv run ruff check apps packages tests scripts && uv run python -m scripts.export_contracts --check && uv run pytest -m \"not live and not eda_write\" && pnpm --filter @power-tree/web check",
+    "start": "uv run python -m scripts.start",
+    "e2e": "uv run python -m scripts.browser_test"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.10.1"
+  }
+}

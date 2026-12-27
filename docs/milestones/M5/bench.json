@@ -1,0 +1,32 @@
+{
+  "vin": [
+    9,
+    12,
+    16
+  ],
+  "loadA": [
+    0.1,
+    0.8,
+    0.1
+  ],
+  "edgeUs": 10,
+  "plateauMs": 2,
+  "stepV": 0.25,
+  "recoveryMs": 1,
+  "windowV": 0.15,
+  "replayToleranceV": 1e-06,
+  "steadyMs": [
+    [
+      2.5,
+      2.99
+    ],
+    [
+      4.5,
+      5
+    ],
+    [
+      6.5,
+      7
+    ]
+  ]
+}

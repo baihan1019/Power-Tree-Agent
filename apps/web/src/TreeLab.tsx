@@ -1,0 +1,105 @@
+import {useState} from "react";
+import {Dialog} from "radix-ui";
+import "./tree.css";
+
+type Fields=Record<string,string>;
+type Candidate={id:string;schematic:string;buckRecheck:{initialRejection?:string;status:string};busA:string;sourceA:string;marginA:string;errors:string[];ldo:{inputA:string;junctionEstimateC:string};boost:{inputA:string;nominalFeedbackV:string};bom:{ref:string;code:string;mpn:string;package:string}[];netlist:Record<string,string[]>;noConnects:string[]};
+type Study={fields:Fields;candidates:Candidate[];revision:string};
+type Trace={vin:number;fault:string|null;points:number;wave:number[][];metrics:{rise:{deviationV:number;recoverMs:number|null};fall:{deviationV:number;recoverMs:number|null};withinStudyLimits:boolean}};
+const initial={minV:"9",maxV:"16",directMA:"800",ldoMA:"120",boostMA:"20"};
+const labels:Fields={minV:"输入下限 V",maxV:"输入上限 V",directMA:"5 V 负载 mA",ldoMA:"3.3 V 负载 mA",boostMA:"12 V 负载 mA"};
+const names:Fields={parallel:"5 V 并联供电",cascade:"3.3 V 级联升压"};
+const fault:Fields={reference:"基准",DIVIDER:"分压偏差",CAPACITY:"输出容量不足",INDUCTANCE:"感量不足"};
+const fmt=(n:string|number)=>Number(n).toFixed(4);
+
+async function post(path:string,body:unknown){
+ const {token}=await (await fetch("/api/v1/session")).json();
+ const r=await fetch("/api/v1/tree/"+path,{method:"POST",headers:{"content-type":"application/json","x-pt-token":token,"idempotency-key":crypto.randomUUID()},body:JSON.stringify(body)});
+ const data=await r.json();
+ if(!r.ok)throw Error(data.code||data.message||"请核对输入和量纲");
+ return data;
+}
+function download(data:Study){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+ a.download="DRAFT-tree-"+data.revision.slice(0,8)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function Wave({traces}:{traces:Trace[]}){
+ const [index,pick]=useState(0);
+ const t=traces[index]; if(!t)return null;
+ const y=(v:number)=>235-v*34;
+ return <div>
+ <h3>TB2 · 平均模型回放</h3>
+ <p>固定单路基准，独立于多轨输入。未验证芯片动态、开关纹波或保护行为。原始采样 {t.points} 点，绘图每 10 点取 1 点。</p>
+ <select aria-label="工况回放" value={index} onChange={e=>pick(Number(e.target.value))}>{traces.map((x,i)=><option key={i} value={i}>{x.vin} V · {fault[x.fault||"reference"]}</option>)}</select>
+ <svg viewBox="0 0 820 270" role="img" aria-label="启动和负载阶跃电压波形">
+ <rect x="47" width="749" y={y(5.25)} height="17" fill="#d4f6ee"/>
+ {[0,1,2,3,4,5,6,7].map(i=><g key={i}><path d={`M${47+107*i} 10V235`} stroke="#dddcd3"/><text x={47+107*i} y="255" textAnchor="middle">{i} ms</text></g>)}
+ {[0,1,2,3,4,5,6].map(i=><g key={i}><path d={`M47 ${y(i)}H796`} stroke="#dddcd3"/><text x="12" y={y(i)+4}>{i} V</text></g>)}
+ <polyline fill="none" stroke="#174db1" strokeWidth="2" points={t.wave.map(([a,b])=>(47+a*107)+","+y(b)).join(" ")}/>
+ </svg>
+ <p>绿色窗口 4.75–5.25 V　·　上跳偏差 {fmt(t.metrics.rise.deviationV)} V　·　下跳偏差 {fmt(t.metrics.fall.deviationV)} V</p>
+ <p>上跳恢复 {t.metrics.rise.recoverMs?.toFixed(3)??"未恢复"} ms　·　下跳恢复 {t.metrics.fall.recoverMs?.toFixed(3)??"未恢复"} ms　·　{t.metrics.withinStudyLimits?"模型窗口内":"模型超限"}，禁止自动放行。</p>
+ </div>
+}
+function Circuit({c}:{c:Candidate}){
+ const [selected,pick]=useState("rail_5");
+ const pins=c.netlist[selected]||[];
+ const cascade=c.id==="cascade";
+ return <>
+ <div className="railMap">
+ <div className="railSource">直流输入<b>{fmt(c.sourceA)} A</b></div><span>→</span>
+ <div className="railBuck">Buck · 5 V<b>{fmt(c.busA)} A</b>TPS54202</div><span>→</span>
+ <div className="railLdo">LDO · 3.3 V<b>{fmt(c.ldo.inputA)} A 输入</b>TLV75533P</div><span>{cascade?"→":"＋"}</span>
+ <div className="railBoost">Boost · 12 V<b>{fmt(c.boost.inputA)} A 输入</b>来自 {cascade?"3.3":"5"} V</div>
+ </div>
+ <p>5 V 直接负载另计入母线。预留 20% 后 Buck 余量 {fmt(c.marginA)} A，LDO 估算结温 {fmt(c.ldo.junctionEstimateC)} °C，Boost 标称反馈 {fmt(c.boost.nominalFeedbackV)} V。</p>
+ {c.buckRecheck.initialRejection==="NO_CANDIDATE_L"&&c.buckRecheck.status==="DRAFT"&&<p>首选电感未匹配，已按库内电感重新计算。当前结果仍为草稿。</p>}
+ <details className="studyMap"><summary>展开三模块接线图</summary>
+ <a download={c.id+"-draft.svg"} href={"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(c.schematic)}>下载 SVG 草稿</a>
+ <img alt="三模块接线图草稿" src={"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(c.schematic)}/>
+ </details>
+ <div className="treeSplit"><div><h4>网络追踪</h4>
+ {Object.keys(c.netlist).map(n=><button key={n} aria-pressed={n===selected} onClick={()=>pick(n)}>{n}</button>)}
+ <p>{pins.join(" · ")}</p><p>留空　{c.noConnects.join(" · ")}</p></div>
+ <div className="treeTable"><table><thead><tr><th>位号</th><th>候选型号</th><th>立创编号</th><th>封装</th></tr></thead>
+ <tbody>{c.bom.map(b=><tr key={b.ref} className={pins.some(p=>p.startsWith(b.ref+"."))?"onNet":""}><td>{b.ref}</td><td>{b.mpn}</td><td>{b.code}</td><td>{b.package}</td></tr>)}</tbody></table></div></div>
+ </>
+}
+export function TreeLab(){
+ const [fields,edit]=useState<Fields>(initial),[text,type]=useState("输入 9-16V，5V 800mA，3.3V 120mA，12V 20mA");
+ const [pending,review]=useState<Fields>(),[lock,fix]=useState("auto"),[result,set]=useState<Study>(),[err,warn]=useState("");
+ const [busy,wait]=useState(false),[idx,choose]=useState(0),[waves,display]=useState<Trace[]>([]);
+ async function run(mode:string){
+ wait(true);warn("");try{
+ if(mode==="parse"){review((await post("extract",{text})).fields)}
+ if(mode==="calc"){set(undefined);display([]);choose(0);set(await post("study",{fields,lock}))}
+ if(mode==="wave"){const res=await fetch("/api/v1/tree/waves");if(!res.ok)throw Error("未生成仿真数据");display(await res.json())}
+ }catch(e){warn(String(e))}finally{wait(false)}
+ }
+ return <Dialog.Root><Dialog.Trigger>多轨实验台</Dialog.Trigger><Dialog.Portal><Dialog.Overlay className="overlay"/><Dialog.Content className="treeLab">
+ <Dialog.Close style={{float:"right"}}>关闭</Dialog.Close>
+ <Dialog.Title>多轨实验台　/　工程草稿</Dialog.Title>
+ <Dialog.Description>本地规则解析 · 未连接外部模型 · 独立于当前项目 · 无写图权限</Dialog.Description>
+ <div className="treeBody"><fieldset disabled={busy}>
+ <h4>需求摘录</h4><textarea aria-label="多轨需求" value={text} onChange={e=>{type(e.target.value);review(undefined)}}/>
+ <button onClick={()=>run("parse")}>解析并核对</button>
+ {pending&&<div className="treeDiff">{Object.keys(pending).map(k=><div key={k}>{labels[k]}　{fields[k]} → {pending[k]}</div>)}<button onClick={()=>{edit(pending);review(undefined);set(undefined)}}>确认填入</button></div>}
+ <h4>输入与负载</h4>
+ {Object.keys(fields).map(k=><label key={k}>{labels[k]}<input value={fields[k]} onChange={e=>{edit({...fields,[k]:e.target.value});set(undefined);review(undefined)}}/></label>)}
+ <label>架构锁定<select value={lock} onChange={e=>{fix(e.target.value);set(undefined)}}><option value="auto">自动比较</option>{Object.keys(names).map(k=><option key={k} value={k}>{names[k]}</option>)}</select></label>
+ <button className="primary" disabled={!!pending} onClick={()=>run("calc")}>计算多轨预算</button>
+ <button onClick={()=>run("wave")}>仿真回放</button>
+ <p>假设 Buck 效率 85%，Boost 80%，5 V 母线 ±3%，源上限 2 A，环境 50 °C。地电流按 40 µA 估算。</p>
+ {err&&<p role="alert">{err}</p>}
+ </fieldset>
+ <div className="treeResults">
+ {waves.length?<><button disabled={busy} onClick={()=>display([])}>返回多轨预算</button><Wave traces={waves}/></>:result?<>
+ <button style={{float:"right"}} onClick={()=>download(result)}>导出候选 JSON</button>
+ {result.candidates.map((c,i)=><button key={c.id} aria-pressed={i===idx} onClick={()=>choose(i)}>{names[c.id]} · {fmt(c.sourceA)} A</button>)}
+ <p className="treeNotice">{result.candidates[idx].errors.join(" · ")||"初筛待复核"}　·　候选物料仅供诊断。需复核母线选料、偏压、峰值、热条件及仿真。</p>
+ <Circuit c={result.candidates[idx]}/>
+ </>:<><h3>5 V 母线与两条支路</h3><p>确认左侧电压与负载，计算母线预算，比较并联及级联供电。也可单独回放 TB2 的启动和负载阶跃波形。</p></>}
+ </div></div>
+ </Dialog.Content></Dialog.Portal></Dialog.Root>
+}

@@ -1,0 +1,8 @@
+{
+  "selection": "sel_b6aefff37968955d87f1fe60d606df5b",
+  "runs": 18,
+  "maxIdealRelativeError": "3.726625253015452493456742683E-7",
+  "relativeTolerance": "0.001",
+  "model": "triangular-current capacitor only",
+  "fullConverter": "UNKNOWN"
+}

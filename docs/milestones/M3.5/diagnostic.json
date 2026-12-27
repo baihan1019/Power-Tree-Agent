@@ -1,0 +1,197 @@
+{
+  "kind": "TB2_DIAGNOSTIC_ONLY",
+  "selectionId": "sel_b6aefff37968955d87f1fe60d606df5b",
+  "recheckCalcId": "calc_5f0f7def9282113e227ab067a267c522",
+  "templateHash": "17bee1def50f035c5be6ac0863da05c9a205adb38861cd09970cf0bebd5c38a5",
+  "instances": [
+    {
+      "refdes": "C1",
+      "role": "Cin",
+      "itemId": "item_c1",
+      "bindingHash": "fbf59c6bde4273c0b3852d34cbd09b93049ec06a23640f67a70959f2fb74cbc3",
+      "manufacturer": "TORCH",
+      "mpn": "CC1210X7R25V226MN",
+      "lcscId": "C53084530",
+      "package": "1210"
+    },
+    {
+      "refdes": "C2",
+      "role": "Cout",
+      "itemId": "item_c2",
+      "bindingHash": "fbf59c6bde4273c0b3852d34cbd09b93049ec06a23640f67a70959f2fb74cbc3",
+      "manufacturer": "TORCH",
+      "mpn": "CC1210X7R25V226MN",
+      "lcscId": "C53084530",
+      "package": "1210"
+    },
+    {
+      "refdes": "C3",
+      "role": "Cboot",
+      "itemId": "item_c3",
+      "bindingHash": "ddf676a4de942a7980d928047070916914d77e6555ef9063887985de4f4fbe3a",
+      "manufacturer": "YAGEO",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcscId": "C14663",
+      "package": "0603"
+    },
+    {
+      "refdes": "C4",
+      "role": "Cff",
+      "itemId": "item_c4",
+      "bindingHash": "21103435b1a1eceae3789efd86f88f2edf385494711855d553cd1ea69903a8cd",
+      "manufacturer": "FH",
+      "mpn": "0603CG390J500NT",
+      "lcscId": "C1666",
+      "package": "0603"
+    },
+    {
+      "refdes": "C5",
+      "role": "Cout",
+      "itemId": "item_c5",
+      "bindingHash": "fbf59c6bde4273c0b3852d34cbd09b93049ec06a23640f67a70959f2fb74cbc3",
+      "manufacturer": "TORCH",
+      "mpn": "CC1210X7R25V226MN",
+      "lcscId": "C53084530",
+      "package": "1210"
+    },
+    {
+      "refdes": "C6",
+      "role": "Cff",
+      "itemId": "item_c6",
+      "bindingHash": "21103435b1a1eceae3789efd86f88f2edf385494711855d553cd1ea69903a8cd",
+      "manufacturer": "FH",
+      "mpn": "0603CG390J500NT",
+      "lcscId": "C1666",
+      "package": "0603"
+    },
+    {
+      "refdes": "L1",
+      "role": "L",
+      "itemId": "item_l1",
+      "bindingHash": "1b4616dcaca3eb85342e1de5af3d246cafa171213239b23faa45d557f361f7a2",
+      "manufacturer": "Chilisin",
+      "mpn": "SSL1306T-470M-N",
+      "lcscId": "C329892",
+      "package": "SMD"
+    },
+    {
+      "refdes": "R1",
+      "role": "Rtop",
+      "itemId": "item_r1",
+      "bindingHash": "67b09879e836b442b84b2813b95462e8d3439edf43651439aa77e6ca2f9da959",
+      "manufacturer": "RESI",
+      "mpn": "PTFR0805A100KN9",
+      "lcscId": "C19679999",
+      "package": "0805"
+    },
+    {
+      "refdes": "R2",
+      "role": "Rbottom",
+      "itemId": "item_r2",
+      "bindingHash": "4e02ad4a38494fc8e5f427eef8a2964837e751fa4f324145e5f013957b8f53aa",
+      "manufacturer": "PANASONIC",
+      "mpn": "ERA-3VRW1402V",
+      "lcscId": "C1863104",
+      "package": "0603"
+    },
+    {
+      "refdes": "R3",
+      "role": "Rtrim",
+      "itemId": "item_r3",
+      "bindingHash": "fef7c09e0436b00391246d88ee3d906408c22cac779ffd98b26520a4324d8547",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0805WRB073K4L",
+      "lcscId": "C3936603",
+      "package": "0805"
+    },
+    {
+      "refdes": "U1",
+      "role": "IC",
+      "itemId": "item_u1",
+      "bindingHash": "793e542c83ea1b4f927c8179e1c3bbcb4e2d356577cc733891417e040bfcef6f",
+      "manufacturer": "TI",
+      "mpn": "TPS54202DDCR",
+      "lcscId": "C191884",
+      "package": "SOT-23-6"
+    }
+  ],
+  "nets": [
+    {
+      "name": "VIN",
+      "scope": "INPUT",
+      "class": "POWER",
+      "endpoints": [
+        "C1.1",
+        "U1.3"
+      ]
+    },
+    {
+      "name": "VOUT",
+      "scope": "OUTPUT",
+      "class": "POWER",
+      "endpoints": [
+        "C2.1",
+        "C4.1",
+        "C5.1",
+        "C6.1",
+        "L1.2",
+        "R1.1"
+      ]
+    },
+    {
+      "name": "GND",
+      "scope": "RETURN",
+      "class": "GROUND",
+      "endpoints": [
+        "C1.2",
+        "C2.2",
+        "C5.2",
+        "R2.2",
+        "U1.1"
+      ]
+    },
+    {
+      "name": "N_BUCK_SW",
+      "scope": "LOCAL",
+      "class": "SWITCH",
+      "endpoints": [
+        "C3.2",
+        "L1.1",
+        "U1.2"
+      ]
+    },
+    {
+      "name": "N_BUCK_BOOT",
+      "scope": "LOCAL",
+      "class": "CONTROL",
+      "endpoints": [
+        "C3.1",
+        "U1.6"
+      ]
+    },
+    {
+      "name": "N_BUCK_FB",
+      "scope": "LOCAL",
+      "class": "FEEDBACK",
+      "endpoints": [
+        "C4.2",
+        "C6.2",
+        "R2.1",
+        "R3.2",
+        "U1.4"
+      ]
+    },
+    {
+      "name": "N_BUCK_FB_MID",
+      "scope": "LOCAL",
+      "class": "FEEDBACK",
+      "endpoints": [
+        "R1.2",
+        "R3.1"
+      ]
+    }
+  ],
+  "nc": [
+    "U1.5"
+  ]
+}

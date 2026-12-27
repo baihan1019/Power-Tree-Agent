@@ -1,0 +1,219 @@
+{
+  "id": "template_tps54202",
+  "version": "0.2.0",
+  "supportedMpns": [
+    "TPS54202DDCR"
+  ],
+  "gridMil": 50,
+  "slots": [
+    {
+      "role": "IC",
+      "category": "REGULATOR",
+      "minCount": 1,
+      "maxCount": 1,
+      "refPrefix": "U",
+      "anchor": {
+        "x": 1600,
+        "y": 1200
+      },
+      "repeat": {
+        "dx": 0,
+        "dy": 400
+      },
+      "rotation": 0,
+      "whenRuleId": null,
+      "pinRoles": {
+        "GND": "GND",
+        "SW": "SW",
+        "VIN": "VIN",
+        "FB": "FB",
+        "EN": "NC",
+        "BOOT": "BOOT"
+      }
+    },
+    {
+      "role": "Cin",
+      "category": "CAPACITOR",
+      "minCount": 1,
+      "maxCount": 4,
+      "refPrefix": "C",
+      "anchor": {
+        "x": 400,
+        "y": 1200
+      },
+      "repeat": {
+        "dx": 0,
+        "dy": 400
+      },
+      "rotation": 0,
+      "whenRuleId": null,
+      "pinRoles": {
+        "A": "VIN",
+        "B": "GND"
+      }
+    },
+    {
+      "role": "Cboot",
+      "category": "CAPACITOR",
+      "minCount": 1,
+      "maxCount": 1,
+      "refPrefix": "C",
+      "anchor": {
+        "x": 2200,
+        "y": 400
+      },
+      "repeat": {
+        "dx": 0,
+        "dy": 400
+      },
+      "rotation": 0,
+      "whenRuleId": null,
+      "pinRoles": {
+        "A": "BOOT",
+        "B": "SW"
+      }
+    },
+    {
+      "role": "L",
+      "category": "INDUCTOR",
+      "minCount": 1,
+      "maxCount": 1,
+      "refPrefix": "L",
+      "anchor": {
+        "x": 2600,
+        "y": 1200
+      },
+      "repeat": {
+        "dx": 0,
+        "dy": 400
+      },
+      "rotation": 0,
+      "whenRuleId": null,
+      "pinRoles": {
+        "A": "SW",
+        "B": "VOUT"
+      }
+    },
+    {
+      "role": "Cout",
+      "category": "CAPACITOR",
+      "minCount": 1,
+      "maxCount": 4,
+      "refPrefix": "C",
+      "anchor": {
+        "x": 4200,
+        "y": 1200
+      },
+      "repeat": {
+        "dx": 0,
+        "dy": 400
+      },
+      "rotation": 0,
+      "whenRuleId": null,
+      "pinRoles": {
+        "A": "VOUT",
+        "B": "GND"
+      }
+    },
+    {
+      "role": "Rtop",
+      "category": "RESISTOR",
+      "minCount": 1,
+      "maxCount": 1,
+      "refPrefix": "R",
+      "anchor": {
+        "x": 3200,
+        "y": 1800
+      },
+      "repeat": {
+        "dx": 0,
+        "dy": 400
+      },
+      "rotation": 0,
+      "whenRuleId": null,
+      "pinRoles": {
+        "A": "VOUT",
+        "B": "FB"
+      }
+    },
+    {
+      "role": "Rbottom",
+      "category": "RESISTOR",
+      "minCount": 1,
+      "maxCount": 1,
+      "refPrefix": "R",
+      "anchor": {
+        "x": 3200,
+        "y": 2600
+      },
+      "repeat": {
+        "dx": 0,
+        "dy": 400
+      },
+      "rotation": 0,
+      "whenRuleId": null,
+      "pinRoles": {
+        "A": "FB",
+        "B": "GND"
+      }
+    },
+    {
+      "role": "Cff",
+      "category": "CAPACITOR",
+      "minCount": 0,
+      "maxCount": 1,
+      "refPrefix": "C",
+      "anchor": {
+        "x": 3800,
+        "y": 1800
+      },
+      "repeat": {
+        "dx": 0,
+        "dy": 400
+      },
+      "rotation": 0,
+      "whenRuleId": "tps54202_eq16",
+      "pinRoles": {
+        "A": "VOUT",
+        "B": "FB"
+      }
+    }
+  ],
+  "nets": [
+    {
+      "name": "VIN",
+      "scope": "INPUT",
+      "class": "POWER"
+    },
+    {
+      "name": "VOUT",
+      "scope": "OUTPUT",
+      "class": "POWER"
+    },
+    {
+      "name": "GND",
+      "scope": "RETURN",
+      "class": "GROUND"
+    },
+    {
+      "name": "SW",
+      "scope": "LOCAL",
+      "class": "SWITCH"
+    },
+    {
+      "name": "BOOT",
+      "scope": "LOCAL",
+      "class": "CONTROL"
+    },
+    {
+      "name": "FB",
+      "scope": "LOCAL",
+      "class": "FEEDBACK"
+    }
+  ],
+  "checkRuleIds": [
+    "ti_boot",
+    "tps54202_eq7",
+    "tps54202_eq16"
+  ]
+}

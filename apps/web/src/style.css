@@ -1,0 +1,246 @@
+@import "./styles/tokens.css";
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    14px "Microsoft YaHei",
+    sans-serif;
+  color: var(--pt-text-primary);
+}
+#root {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: 52px minmax(0, 1fr) 26px;
+}
+header,
+h3,
+footer,
+label,
+.row,
+form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0 16px;
+}
+header,
+h3 {
+  border-bottom: 1px solid var(--pt-border-default);
+}
+h3 {
+  height: 40px;
+  font-size: 14px;
+}
+footer {
+  background: var(--pt-background-app);
+  font-size: 12px;
+}
+button,
+select,
+input {
+  font: inherit;
+  border: 1px solid var(--pt-border-control);
+  border-radius: 6px;
+  background: var(--pt-background-panel);
+  color: inherit;
+  padding: 6px 10px;
+  max-width: 180px;
+}
+button {
+  cursor: pointer;
+}
+button:hover {
+  background: var(--pt-background-subtle);
+}
+button:disabled {
+  background: var(--pt-background-disabled);
+  color: var(--pt-text-disabled);
+  border-color: var(--pt-border-default);
+  cursor: default;
+}
+.primary {
+  background: var(--pt-action-primary);
+  border-color: var(--pt-action-primary);
+  color: var(--pt-text-inverse);
+}
+.primary:hover:enabled {
+  background: var(--pt-action-hover);
+}
+svg {
+  vertical-align: middle;
+  margin-right: 3px;
+}
+.spacer {
+  flex: 1;
+}
+aside {
+  height: 100%;
+  overflow: auto;
+}
+h4,
+p {
+  margin: 18px 16px;
+}
+p,
+small {
+  color: var(--pt-text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+label,
+.row {
+  justify-content: space-between;
+  height: 40px;
+}
+label input {
+  width: 40%;
+  margin-left: auto;
+  text-align: right;
+  font: 14px Consolas;
+}
+.row {
+  border-bottom: 1px solid var(--pt-border-default);
+  font-size: 13px;
+}
+.row span {
+  color: var(--pt-text-secondary);
+}
+[role="separator"] {
+  background: var(--pt-border-default);
+  padding: 0.5px;
+}
+[role="separator"]:hover {
+  background: var(--pt-text-link);
+}
+main {
+  height: 100%;
+  display: grid;
+  grid-template-rows: 40px 1fr;
+}
+section {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(var(--pt-canvas-dot) 1px, transparent 1px) 0
+    0/16px 16px var(--pt-background-canvas);
+  overflow: auto;
+}
+.welcome {
+  text-align: center;
+}
+.tree {
+  display: flex;
+  gap: 32px;
+  background: linear-gradient(var(--pt-canvas-edge), var(--pt-canvas-edge))
+    center/100% 2px no-repeat;
+}
+.tree button {
+  padding: 0;
+  min-width: 112px;
+  overflow: hidden;
+}
+.tree b,
+.tree strong {
+  display: block;
+  padding: 10px;
+  font-family: Consolas;
+}
+.tree strong {
+  font-size: 22px;
+}
+.tree b {
+  background: var(--pt-topology-source-surface);
+  color: var(--pt-topology-source-ink);
+}
+.tree button:nth-child(2) b {
+  background: var(--pt-topology-buck-surface);
+  color: var(--pt-topology-buck-ink);
+}
+.tree button:last-child b {
+  background: var(--pt-topology-load-surface);
+  color: var(--pt-topology-load-ink);
+}
+.tree button[aria-pressed="true"] {
+  outline: 2px solid var(--pt-text-primary);
+  outline-offset: 3px;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--pt-background-scrim);
+}
+.dialog {
+  position: fixed;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--pt-background-panel);
+  border-radius: 10px;
+  padding: 24px;
+}
+.dialog form {
+  padding: 0;
+}
+.dialog p {
+  margin-left: 0;
+}
+header strong {
+  font: 700 16px Consolas;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pt-focus-ring);
+  outline-offset: 2px;
+}
+header {
+  background: var(--pt-background-sidebar);
+}
+button {
+  font-weight: 500;
+}
+label input,
+.tree strong {
+  font-variant-numeric: tabular-nums;
+}
+.tree button {
+  min-width: 130px;
+  border-radius: 8px;
+}
+.tree b {
+  text-align: left;
+  font-size: 12px;
+}
+.tree strong {
+  text-align: left;
+  padding: 14px 12px;
+}
+.row span svg {
+  color: var(--pt-status-pass-mark);
+}
+aside small {
+  margin: 0 16px;
+  color: var(--pt-status-fail-ink);
+}
+.details {
+  padding: 0 16px;
+  margin: 0;
+}
+.details div {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--pt-border-default);
+}
+dd {
+  margin: 0;
+  font: 14px Consolas;
+}
+@media (max-width: 1050px) {
+  .tree {
+    flex-direction: column;
+    background-size: 2px 100%;
+    gap: 20px;
+    padding: 12px;
+  }
+}

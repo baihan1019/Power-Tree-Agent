@@ -1,0 +1,949 @@
+{
+  "bridge": "4.1.126.e878aa07",
+  "capturedAt": "2026-12-27T03:33:36.605Z",
+  "sessionClosed": true,
+  "rows": [
+    {
+      "id": "C191884",
+      "list": [
+        {
+          "uuid": "7d6616e0c7cc42638ea494f6b10e1b46",
+          "library": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "TPS54202DDCR",
+          "mpn": "TPS54202DDCR",
+          "brand": "TI(德州仪器)",
+          "code": "C191884",
+          "package": "SOT-23-6",
+          "datasheet": "https://www.ti.com/cn/lit/ds/symlink/tps54202.pdf",
+          "symbol": {
+            "name": "",
+            "uuid": "b165a9c6cae8402ba7229c917864be5a",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "footprint": {
+            "name": "",
+            "uuid": "3c60dc918974420eb4105dc403eb98d3",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "pins": [
+            [
+              "1",
+              "GND"
+            ],
+            [
+              "2",
+              "SW"
+            ],
+            [
+              "3",
+              "VIN"
+            ],
+            [
+              "4",
+              "FB"
+            ],
+            [
+              "5",
+              "EN"
+            ],
+            [
+              "6",
+              "BOOT"
+            ]
+          ],
+          "pads": [
+            {
+              "padNumber": "1",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": -37.4,
+              "y": -45.24,
+              "rotation": 0,
+              "width": 20.945,
+              "height": 42.205,
+              "layerIds": [
+                1
+              ]
+            },
+            {
+              "padNumber": "2",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": 0,
+              "y": -45.24,
+              "rotation": 0,
+              "width": 20.945,
+              "height": 42.205,
+              "layerIds": [
+                1
+              ]
+            },
+            {
+              "padNumber": "3",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": 37.4,
+              "y": -45.24,
+              "rotation": 0,
+              "width": 20.945,
+              "height": 42.205,
+              "layerIds": [
+                1
+              ]
+            },
+            {
+              "padNumber": "4",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": 37.4,
+              "y": 45.24,
+              "rotation": 0,
+              "width": 20.945,
+              "height": 42.205,
+              "layerIds": [
+                1
+              ]
+            },
+            {
+              "padNumber": "5",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": 0,
+              "y": 45.24,
+              "rotation": 0,
+              "width": 20.945,
+              "height": 42.205,
+              "layerIds": [
+                1
+              ]
+            },
+            {
+              "padNumber": "6",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": -37.4,
+              "y": 45.24,
+              "rotation": 0,
+              "width": 20.945,
+              "height": 42.205,
+              "layerIds": [
+                1
+              ]
+            }
+          ],
+          "box": {
+            "minX": -77.4955,
+            "minY": -74.017,
+            "maxX": 63.598,
+            "maxY": 55.218
+          }
+        }
+      ]
+    },
+    {
+      "id": "C329892",
+      "list": [
+        {
+          "uuid": "803c9795b6b8476e99ac49ef04c88f76",
+          "library": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "SSL1306T-470M-N",
+          "mpn": "SSL1306T-470M-N",
+          "brand": "Chilisin(奇力新)",
+          "code": "C329892",
+          "package": "SMD",
+          "datasheet": "https://item.szlcsc.com/datasheet/SSL1306T-470M-N/309590.html",
+          "symbol": {
+            "name": "",
+            "uuid": "30ccf4c038be4e8a819aa3e046948995",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "footprint": {
+            "name": "",
+            "uuid": "265402eb44a24978ae8c29d055bc8bc5",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "pins": [
+            [
+              "2",
+              "2"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "pads": [
+            {
+              "padNumber": "1",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": 329.84,
+              "y": 0,
+              "rotation": 0,
+              "width": 136.378,
+              "height": 116.535,
+              "layerIds": [
+                1
+              ]
+            },
+            {
+              "padNumber": "2",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": -329.84,
+              "y": 0,
+              "rotation": 0,
+              "width": 136.378,
+              "height": 116.535,
+              "layerIds": [
+                1
+              ]
+            }
+          ],
+          "box": {
+            "minX": -370.95300000000003,
+            "minY": -305.992,
+            "maxX": 370.95300000000003,
+            "maxY": 305.992
+          }
+        }
+      ]
+    },
+    {
+      "id": "C54157512",
+      "list": [
+        {
+          "uuid": "49b3f85977e9450e8d112587af144863",
+          "library": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC1210X7R25V226KN",
+          "mpn": "CC1210X7R25V226KN",
+          "brand": "TORCH(火炬)",
+          "code": "C54157512",
+          "package": "1210",
+          "datasheet": "https://item.szlcsc.com/datasheet/CC1210X7R25V226KN/57394893.html",
+          "symbol": {
+            "name": "",
+            "uuid": "167497f69f3b49deaedb5b8329745d34",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "footprint": {
+            "name": "",
+            "uuid": "d98380dbde964cff944f829800b236c1",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "pins": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "2"
+            ]
+          ],
+          "pads": [
+            {
+              "padNumber": "2",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": 59.74,
+              "y": 0,
+              "rotation": 0,
+              "width": 64.37,
+              "height": 106.299,
+              "layerIds": [
+                1
+              ]
+            },
+            {
+              "padNumber": "1",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": -59.74,
+              "y": 0,
+              "rotation": 0,
+              "width": 64.37,
+              "height": 106.299,
+              "layerIds": [
+                1
+              ]
+            }
+          ],
+          "box": {
+            "minX": -103.929,
+            "minY": -65.15,
+            "maxX": 103.929,
+            "maxY": 65.15
+          }
+        }
+      ]
+    },
+    {
+      "id": "C14663",
+      "list": [
+        {
+          "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+          "library": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0603KRX7R9BB104",
+          "mpn": "CC0603KRX7R9BB104",
+          "brand": "YAGEO(国巨)",
+          "code": "C14663",
+          "package": "0603",
+          "datasheet": "https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html",
+          "symbol": {
+            "name": "",
+            "uuid": "061a2c804ac94030b09af596bddca03c",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "footprint": {
+            "name": "",
+            "uuid": "76d6c29a47804db487f8a92b2621751b",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "pins": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "2"
+            ]
+          ],
+          "pads": [
+            {
+              "padNumber": "2",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": 27.56,
+              "y": 0,
+              "rotation": 0,
+              "width": 31.496,
+              "height": 35.433,
+              "layerIds": [
+                1
+              ]
+            },
+            {
+              "padNumber": "1",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": -27.56,
+              "y": 0,
+              "rotation": 0,
+              "width": 31.496,
+              "height": 35.433,
+              "layerIds": [
+                1
+              ]
+            }
+          ],
+          "box": {
+            "minX": -59.721,
+            "minY": -32.954,
+            "maxX": 59.725,
+            "maxY": 32.957
+          }
+        }
+      ]
+    },
+    {
+      "id": "C1666",
+      "list": [
+        {
+          "uuid": "5a65d09fd1dc407483d25f893ca20811",
+          "library": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "0603CG390J500NT",
+          "mpn": "0603CG390J500NT",
+          "brand": "FH(风华)",
+          "code": "C1666",
+          "package": "0603",
+          "datasheet": "https://item.szlcsc.com/datasheet/0603CG390J500NT/2018.html",
+          "symbol": {
+            "name": "",
+            "uuid": "cb32b6eb785a463080aff40dd8bcb301",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "footprint": {
+            "name": "",
+            "uuid": "76d6c29a47804db487f8a92b2621751b",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "pins": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "2"
+            ]
+          ],
+          "pads": [
+            {
+              "padNumber": "2",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": 27.56,
+              "y": 0,
+              "rotation": 0,
+              "width": 31.496,
+              "height": 35.433,
+              "layerIds": [
+                1
+              ]
+            },
+            {
+              "padNumber": "1",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": -27.56,
+              "y": 0,
+              "rotation": 0,
+              "width": 31.496,
+              "height": 35.433,
+              "layerIds": [
+                1
+              ]
+            }
+          ],
+          "box": {
+            "minX": -59.721,
+            "minY": -32.954,
+            "maxX": 59.725,
+            "maxY": 32.957
+          }
+        }
+      ]
+    },
+    {
+      "id": "C861072",
+      "list": [
+        {
+          "uuid": "4d7a583733e74210ae1993be23d76266",
+          "library": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RT0603BRD07105KL",
+          "mpn": "RT0603BRD07105KL",
+          "brand": "YAGEO(国巨)",
+          "code": "C861072",
+          "package": "0603",
+          "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200610/C326738_5639A9F1B6EB6E4AE2197577D3456E7F.pdf",
+          "symbol": {
+            "name": "",
+            "uuid": "f43c7fb0f1b44d969d30582a2bb3ff4c",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "footprint": {
+            "name": "",
+            "uuid": "50b4943912284dab97752312e589e9e2",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "pins": [
+            [
+              "2",
+              "2"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "pads": [
+            {
+              "padNumber": "2",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": 29.66,
+              "y": 0,
+              "rotation": 0,
+              "width": 31.751,
+              "height": 34.016,
+              "layerIds": [
+                1
+              ]
+            },
+            {
+              "padNumber": "1",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": -29.66,
+              "y": 0,
+              "rotation": 0,
+              "width": 31.751,
+              "height": 34.016,
+              "layerIds": [
+                1
+              ]
+            }
+          ],
+          "box": {
+            "minX": -57.531,
+            "minY": -29.008,
+            "maxX": 57.531,
+            "maxY": 29.008
+          }
+        }
+      ]
+    },
+    {
+      "id": "C667050",
+      "list": [
+        {
+          "uuid": "f8e476cb7d1544a59e2607b490f778eb",
+          "library": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "TD03G1432BT",
+          "mpn": "TD03G1432BT",
+          "brand": "FH(风华)",
+          "code": "C667050",
+          "package": "0603",
+          "datasheet": "https://item.szlcsc.com/datasheet/TD03G1432BT/696350.html",
+          "symbol": {
+            "name": "",
+            "uuid": "c81ae348c81e43e8b111d30af3ff1f53",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "footprint": {
+            "name": "",
+            "uuid": "50b4943912284dab97752312e589e9e2",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "pins": [
+            [
+              "2",
+              "2"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "pads": [
+            {
+              "padNumber": "2",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": 29.66,
+              "y": 0,
+              "rotation": 0,
+              "width": 31.751,
+              "height": 34.016,
+              "layerIds": [
+                1
+              ]
+            },
+            {
+              "padNumber": "1",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": -29.66,
+              "y": 0,
+              "rotation": 0,
+              "width": 31.751,
+              "height": 34.016,
+              "layerIds": [
+                1
+              ]
+            }
+          ],
+          "box": {
+            "minX": -57.531,
+            "minY": -29.008,
+            "maxX": 57.531,
+            "maxY": 29.008
+          }
+        }
+      ]
+    },
+    {
+      "id": "C966681",
+      "list": [
+        {
+          "uuid": "0201fe17a60b4ce6a014280cad51901e",
+          "library": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CQ03WAF1053T5E",
+          "mpn": "CQ03WAF1053T5E",
+          "brand": "UNI-ROYAL(厚声)",
+          "code": "C966681",
+          "package": "0603",
+          "datasheet": "https://item.szlcsc.com/datasheet/CQ03WAF1053T5E/1052549.html",
+          "symbol": {
+            "name": "",
+            "uuid": "485c0aff8bbb4c70872e7204dfa2abb7",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "footprint": {
+            "name": "",
+            "uuid": "50b4943912284dab97752312e589e9e2",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "pins": [
+            [
+              "2",
+              "2"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "pads": [
+            {
+              "padNumber": "2",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": 29.66,
+              "y": 0,
+              "rotation": 0,
+              "width": 31.751,
+              "height": 34.016,
+              "layerIds": [
+                1
+              ]
+            },
+            {
+              "padNumber": "1",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": -29.66,
+              "y": 0,
+              "rotation": 0,
+              "width": 31.751,
+              "height": 34.016,
+              "layerIds": [
+                1
+              ]
+            }
+          ],
+          "box": {
+            "minX": -57.531,
+            "minY": -29.008,
+            "maxX": 57.531,
+            "maxY": 29.008
+          }
+        }
+      ]
+    },
+    {
+      "id": "C3016341",
+      "list": []
+    },
+    {
+      "id": "C386099",
+      "list": []
+    },
+    {
+      "id": "C45986924",
+      "list": []
+    },
+    {
+      "id": "C1863104",
+      "list": [
+        {
+          "uuid": "1e551b26bcb549279411bd8264330f5a",
+          "library": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "ERA-3VRW1402V",
+          "mpn": "ERA-3VRW1402V",
+          "brand": "PANASONIC(松下)",
+          "code": "C1863104",
+          "package": "0603",
+          "datasheet": "https://item.szlcsc.com/datasheet/ERA-3VRW1402V/1953918.html",
+          "desc": "电阻类型:薄膜电阻;阻值:14kΩ;精度:±0.05%;功率:125mW;工作电压:100V;温度系数:±10ppm/℃;",
+          "symbol": {
+            "name": "",
+            "uuid": "d0cf65aaa155418eb910da31c2ea7b9f",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "footprint": {
+            "name": "",
+            "uuid": "50b4943912284dab97752312e589e9e2",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "pins": [
+            [
+              "2",
+              "2"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "pads": [
+            {
+              "padNumber": "2",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": 29.66,
+              "y": 0,
+              "rotation": 0,
+              "width": 31.751,
+              "height": 34.016,
+              "layerIds": [
+                1
+              ]
+            },
+            {
+              "padNumber": "1",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": -29.66,
+              "y": 0,
+              "rotation": 0,
+              "width": 31.751,
+              "height": 34.016,
+              "layerIds": [
+                1
+              ]
+            }
+          ],
+          "box": {
+            "minX": -57.531,
+            "minY": -29.008,
+            "maxX": 57.531,
+            "maxY": 29.008
+          }
+        }
+      ]
+    },
+    {
+      "id": "C3936603",
+      "list": [
+        {
+          "uuid": "883972968dae4aeaaff98234afe30e8e",
+          "library": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "RT0805WRB073K4L",
+          "mpn": "RT0805WRB073K4L",
+          "brand": "YAGEO(国巨)",
+          "code": "C3936603",
+          "package": "0805",
+          "datasheet": "https://item.szlcsc.com/datasheet/RT0805WRB073K4L/4505159.html",
+          "desc": "电阻类型:薄膜电阻;阻值:3.4kΩ;精度:±0.05%;功率:125mW;温度系数:±10ppm/℃;",
+          "symbol": {
+            "name": "",
+            "uuid": "a59cac53d1924ae58f14ea83cab1bd83",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "footprint": {
+            "name": "",
+            "uuid": "6cfdf2d0c1ca4752bd1a0125f55b71e9",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "pins": [
+            [
+              "2",
+              "2"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "pads": [
+            {
+              "padNumber": "2",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": 39.37,
+              "y": 0,
+              "rotation": 0,
+              "width": 44.588,
+              "height": 54.213,
+              "layerIds": [
+                1
+              ]
+            },
+            {
+              "padNumber": "1",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": -39.37,
+              "y": 0,
+              "rotation": 0,
+              "width": 44.588,
+              "height": 54.213,
+              "layerIds": [
+                1
+              ]
+            }
+          ],
+          "box": {
+            "minX": -72.336,
+            "minY": -39.106,
+            "maxX": 72.336,
+            "maxY": 39.106
+          }
+        }
+      ]
+    },
+    {
+      "id": "C19679999",
+      "list": [
+        {
+          "uuid": "9d34fb0d0add47869fc9f497ee8432ea",
+          "library": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "PTFR0805A100KN9",
+          "mpn": "PTFR0805A100KN9",
+          "brand": "RESI(开步睿思)",
+          "code": "C19679999",
+          "package": "0805",
+          "datasheet": "https://item.szlcsc.com/datasheet/PTFR0805A100KN9/20987476.html",
+          "desc": "电阻类型:薄膜电阻;阻值:100kΩ;精度:±0.05%;功率:130mW;工作电压:150V;温度系数:±10ppm/℃;",
+          "symbol": {
+            "name": "",
+            "uuid": "3bfe7e45e3864f9383f9059d632dc3cd",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "footprint": {
+            "name": "",
+            "uuid": "6cfdf2d0c1ca4752bd1a0125f55b71e9",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "pins": [
+            [
+              "2",
+              "2"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "pads": [
+            {
+              "padNumber": "2",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": 39.37,
+              "y": 0,
+              "rotation": 0,
+              "width": 44.588,
+              "height": 54.213,
+              "layerIds": [
+                1
+              ]
+            },
+            {
+              "padNumber": "1",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": -39.37,
+              "y": 0,
+              "rotation": 0,
+              "width": 44.588,
+              "height": 54.213,
+              "layerIds": [
+                1
+              ]
+            }
+          ],
+          "box": {
+            "minX": -72.336,
+            "minY": -39.106,
+            "maxX": 72.336,
+            "maxY": 39.106
+          }
+        }
+      ]
+    },
+    {
+      "id": "C53084530",
+      "list": [
+        {
+          "uuid": "5d8afe76fe6b4f6d89e4cfad21e265f3",
+          "library": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC1210X7R25V226MN",
+          "mpn": "CC1210X7R25V226MN",
+          "brand": "TORCH(火炬)",
+          "code": "C53084530",
+          "package": "1210",
+          "datasheet": "https://item.szlcsc.com/datasheet/CC1210X7R25V226MN/56048995.html",
+          "desc": "容值:22uF;精度:±20%;额定电压:25V;温度系数:X7R;",
+          "symbol": {
+            "name": "",
+            "uuid": "2752cf2870b14e1083cf221f3e54f2ff",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "footprint": {
+            "name": "",
+            "uuid": "d98380dbde964cff944f829800b236c1",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+          },
+          "pins": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "2"
+            ]
+          ],
+          "pads": [
+            {
+              "padNumber": "2",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": 59.74,
+              "y": 0,
+              "rotation": 0,
+              "width": 64.37,
+              "height": 106.299,
+              "layerIds": [
+                1
+              ]
+            },
+            {
+              "padNumber": "1",
+              "shape": "RECT",
+              "type": "NORMAL",
+              "plated": true,
+              "x": -59.74,
+              "y": 0,
+              "rotation": 0,
+              "width": 64.37,
+              "height": 106.299,
+              "layerIds": [
+                1
+              ]
+            }
+          ],
+          "box": {
+            "minX": -103.929,
+            "minY": -65.15,
+            "maxX": 103.929,
+            "maxY": 65.15
+          }
+        }
+      ]
+    }
+  ],
+  "previousReadback": "examples/eda-m3.json",
+  "trimCapturedAt": "2026-12-27T03:30:36.398Z"
+}

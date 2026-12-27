@@ -1,0 +1,1406 @@
+{
+  "fields": {
+    "minV": "9",
+    "maxV": "16",
+    "directMA": "800",
+    "ldoMA": "120",
+    "boostMA": "20"
+  },
+  "lock": "auto",
+  "candidates": [
+    {
+      "id": "parallel",
+      "order": [
+        "source",
+        "buck",
+        "ldo",
+        "boost",
+        "load_5",
+        "load_33",
+        "load_12"
+      ],
+      "iterations": [
+        {
+          "minV": "4.85",
+          "maxV": "5.15",
+          "busA": "0.9818956701030927835051546391752577",
+          "status": "DRAFT"
+        }
+      ],
+      "edges": [
+        [
+          "source",
+          "buck"
+        ],
+        [
+          "buck",
+          "ldo"
+        ],
+        [
+          "buck",
+          "boost"
+        ],
+        [
+          "buck",
+          "load_5"
+        ],
+        [
+          "ldo",
+          "load_33"
+        ],
+        [
+          "boost",
+          "load_12"
+        ]
+      ],
+      "busA": "0.9818956701030927835051546391752577",
+      "sourceA": "0.6610147321609055993531433191833434",
+      "marginA": "0.821725195876288659793814432989691",
+      "ldo": {
+        "inputA": "0.12004",
+        "loadLossW": "0.222",
+        "junctionEstimateC": "101.3518066",
+        "headroomV": "1.312",
+        "errors": [],
+        "thermalVerified": false,
+        "device": "TLV75533PDBVR"
+      },
+      "boost": {
+        "inputA": "0.06185567010309278350515463917525773",
+        "mode": "PFM",
+        "errors": [],
+        "corners": [
+          {
+            "vinV": "4.85",
+            "pfmBoundaryHz": "825654.7619047619047619047619047619",
+            "estimatedPulseHz": "243265.3061224489795918367346938776",
+            "estimatedMaxA": "0.05658333333333333333333333333333334"
+          },
+          {
+            "vinV": "5.15",
+            "pfmBoundaryHz": "839940.4761904761904761904761904762",
+            "estimatedPulseHz": "233469.3877551020408163265306122449",
+            "estimatedMaxA": "0.06008333333333333333333333333333334"
+          }
+        ],
+        "diodeReverseMinV": "12",
+        "diodePeakFloorA": "0.45",
+        "turnOnUs": "0.927835051546391752577319587628866",
+        "nominalFeedbackV": "11.95473913043478260869565217391304",
+        "peakVerified": false,
+        "device": "TPS61040DBVR"
+      },
+      "bom": [
+        {
+          "ref": "C1",
+          "mpn": "CC1210X7R25V226MN",
+          "code": "C53084530",
+          "package": "1210",
+          "binding": "fbf59c6bde4273c0b3852d34cbd09b93049ec06a23640f67a70959f2fb74cbc3"
+        },
+        {
+          "ref": "C2",
+          "mpn": "CC1210X7R25V226MN",
+          "code": "C53084530",
+          "package": "1210",
+          "binding": "fbf59c6bde4273c0b3852d34cbd09b93049ec06a23640f67a70959f2fb74cbc3"
+        },
+        {
+          "ref": "C3",
+          "mpn": "CC0603KRX7R9BB104",
+          "code": "C14663",
+          "package": "0603",
+          "binding": "ddf676a4de942a7980d928047070916914d77e6555ef9063887985de4f4fbe3a"
+        },
+        {
+          "ref": "C4",
+          "mpn": "0603CG390J500NT",
+          "code": "C1666",
+          "package": "0603",
+          "binding": "21103435b1a1eceae3789efd86f88f2edf385494711855d553cd1ea69903a8cd"
+        },
+        {
+          "ref": "C5",
+          "mpn": "CC1210X7R25V226MN",
+          "code": "C53084530",
+          "package": "1210",
+          "binding": "fbf59c6bde4273c0b3852d34cbd09b93049ec06a23640f67a70959f2fb74cbc3"
+        },
+        {
+          "ref": "C6",
+          "mpn": "0603CG390J500NT",
+          "code": "C1666",
+          "package": "0603",
+          "binding": "21103435b1a1eceae3789efd86f88f2edf385494711855d553cd1ea69903a8cd"
+        },
+        {
+          "ref": "L1",
+          "mpn": "SSL1306T-470M-N",
+          "code": "C329892",
+          "package": "SMD",
+          "binding": "1b4616dcaca3eb85342e1de5af3d246cafa171213239b23faa45d557f361f7a2"
+        },
+        {
+          "ref": "R1",
+          "mpn": "PTFR0805A100KN9",
+          "code": "C19679999",
+          "package": "0805",
+          "binding": "67b09879e836b442b84b2813b95462e8d3439edf43651439aa77e6ca2f9da959"
+        },
+        {
+          "ref": "R2",
+          "mpn": "ERA-3VRW1402V",
+          "code": "C1863104",
+          "package": "0603",
+          "binding": "4e02ad4a38494fc8e5f427eef8a2964837e751fa4f324145e5f013957b8f53aa"
+        },
+        {
+          "ref": "R3",
+          "mpn": "RT0805WRB073K4L",
+          "code": "C3936603",
+          "package": "0805",
+          "binding": "fef7c09e0436b00391246d88ee3d906408c22cac779ffd98b26520a4324d8547"
+        },
+        {
+          "ref": "U1",
+          "mpn": "TPS54202DDCR",
+          "code": "C191884",
+          "package": "SOT-23-6",
+          "binding": "793e542c83ea1b4f927c8179e1c3bbcb4e2d356577cc733891417e040bfcef6f"
+        },
+        {
+          "ref": "U2",
+          "code": "C404027",
+          "mpn": "TLV75533PDBVR",
+          "package": "SOT-23-5",
+          "binding": "6bed23c3a67940fc295ac505b774f149cdd771585a9a7ca1872bface6c544e64"
+        },
+        {
+          "ref": "C7",
+          "code": "C15849",
+          "mpn": "CL10A105KB8NNNC",
+          "package": "0603",
+          "binding": "d04c5e12a7cbc44d11dc6910027396b823ab639fb2e154b9970282102ca4ad16"
+        },
+        {
+          "ref": "C8",
+          "code": "C15849",
+          "mpn": "CL10A105KB8NNNC",
+          "package": "0603",
+          "binding": "d04c5e12a7cbc44d11dc6910027396b823ab639fb2e154b9970282102ca4ad16"
+        },
+        {
+          "ref": "U3",
+          "code": "C7722",
+          "mpn": "TPS61040DBVR",
+          "package": "SOT-23-5",
+          "binding": "1d5669f094fd1f8cbb21ddbc76d48f415aac9b97885c38d3f8bd013622767741"
+        },
+        {
+          "ref": "L2",
+          "code": "C167879",
+          "mpn": "FNR4030S100MT",
+          "package": "SMD,4x4mm",
+          "binding": "7fd40c96b9201a56a6f4651b73ce4c6daf0304a20dce6dd960967c3065e86d48"
+        },
+        {
+          "ref": "D1",
+          "code": "C2480",
+          "mpn": "SS14",
+          "package": "SMA(DO-214AC)",
+          "binding": "acd2962230988803211958d6f9ac7eeadf431c103de8c8050da1e6f680f24658"
+        },
+        {
+          "ref": "C9",
+          "code": "C19666",
+          "mpn": "CL10A475KO8NNNC",
+          "package": "0603",
+          "binding": "25a06b641f4be63e2c6f806ff878ed66bde53dc5639e9f14d429a4026fca0230"
+        },
+        {
+          "ref": "C10",
+          "code": "C13585",
+          "mpn": "CL31A106KBHNNNE",
+          "package": "1206",
+          "binding": "49f53c97e47a968c9097edc4fc9dec090270318af800c69ac5bbc54c0b74f99a"
+        },
+        {
+          "ref": "R4",
+          "code": "C19679999",
+          "mpn": "PTFR0805A100KN9",
+          "package": "0805",
+          "binding": "5e11c9bcde6b676278ba55d4689054b755cf41a6818a09cfc36fb457877a9527"
+        },
+        {
+          "ref": "R5",
+          "code": "C25949",
+          "mpn": "0603WAF1152T5E",
+          "package": "0603",
+          "binding": "e0dc545adaa5b5a90e2f70f0720a35ef6a4aac49ad609c03bc023a68d1a157f7"
+        },
+        {
+          "ref": "C11",
+          "code": "C91367",
+          "mpn": "0603CG100J500NT",
+          "package": "0603",
+          "binding": "c50cf70bd9ca43b56d89445c0b54e1f75c7647b1d94f11294c38e8e22ff9eeeb"
+        }
+      ],
+      "netlist": {
+        "rail_in": [
+          "C1.1",
+          "U1.3"
+        ],
+        "rail_5": [
+          "C2.1",
+          "C4.1",
+          "C5.1",
+          "C6.1",
+          "L1.2",
+          "R1.1",
+          "U2.1",
+          "U2.3",
+          "C7.1",
+          "U3.4",
+          "U3.5",
+          "L2.1",
+          "C9.1"
+        ],
+        "GND": [
+          "C1.2",
+          "C2.2",
+          "C5.2",
+          "R2.2",
+          "U1.1",
+          "U2.2",
+          "C7.2",
+          "C8.2",
+          "U3.2",
+          "C9.2",
+          "C10.2",
+          "R5.2"
+        ],
+        "buck_SW": [
+          "C3.2",
+          "L1.1",
+          "U1.2"
+        ],
+        "buck_BOOT": [
+          "C3.1",
+          "U1.6"
+        ],
+        "buck_FB": [
+          "C4.2",
+          "C6.2",
+          "R2.1",
+          "R3.2",
+          "U1.4"
+        ],
+        "buck_FB_MID": [
+          "R1.2",
+          "R3.1"
+        ],
+        "rail_33": [
+          "U2.5",
+          "C8.1"
+        ],
+        "boost_SW": [
+          "U3.1",
+          "L2.2",
+          "D1.2"
+        ],
+        "boost_FB": [
+          "U3.3",
+          "R4.2",
+          "R5.1",
+          "C11.2"
+        ],
+        "rail_12": [
+          "D1.1",
+          "C10.1",
+          "R4.1",
+          "C11.1"
+        ]
+      },
+      "errors": [],
+      "noConnects": [
+        "U1.5",
+        "U2.4"
+      ],
+      "nets": {
+        "source": "rail_in",
+        "boost": "rail_12"
+      },
+      "buckRecheck": {
+        "busCeilingA": "0.981896",
+        "choices": [
+          {
+            "stageId": "n_buck",
+            "role": "Rtop",
+            "theoretical": null,
+            "nominal": {
+              "value": "105000",
+              "unit": "Ohm"
+            },
+            "effective": null,
+            "series": "E96",
+            "itemIds": [],
+            "stepIds": [
+              "s_936",
+              "s_937",
+              "s_938",
+              "s_939"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Rbottom",
+            "theoretical": {
+              "value": "14209.80926430517711171662125340599",
+              "unit": "Ohm"
+            },
+            "nominal": {
+              "value": "14300",
+              "unit": "Ohm"
+            },
+            "effective": null,
+            "series": "E96",
+            "itemIds": [],
+            "stepIds": [
+              "s_936",
+              "s_937",
+              "s_938",
+              "s_939",
+              "s_940"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "L",
+            "theoretical": {
+              "value": "0.00003025595517712496224985264645987021",
+              "unit": "H"
+            },
+            "nominal": {
+              "value": "0.000039",
+              "unit": "H"
+            },
+            "effective": {
+              "value": "0.0000312",
+              "unit": "H"
+            },
+            "series": "preferred",
+            "itemIds": [],
+            "stepIds": [
+              "s_941",
+              "s_942"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Cin",
+            "theoretical": {
+              "value": "0.00001",
+              "unit": "F"
+            },
+            "nominal": {
+              "value": "0.000011",
+              "unit": "F"
+            },
+            "effective": null,
+            "series": "bank",
+            "itemIds": [],
+            "stepIds": [
+              "s_943",
+              "s_944"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Cout",
+            "theoretical": {
+              "value": "0.00002039998604464726427133530587072985",
+              "unit": "F"
+            },
+            "nominal": {
+              "value": "0.000022",
+              "unit": "F"
+            },
+            "effective": null,
+            "series": "bank",
+            "itemIds": [],
+            "stepIds": [
+              "s_945",
+              "s_946",
+              "s_947",
+              "s_948"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Cff",
+            "theoretical": {
+              "value": "0.00000000004086614312894205301342419245011917",
+              "unit": "F"
+            },
+            "nominal": null,
+            "effective": null,
+            "series": null,
+            "itemIds": [],
+            "stepIds": [
+              "s_949"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Cboot",
+            "theoretical": {
+              "value": "0.0000001",
+              "unit": "F"
+            },
+            "nominal": {
+              "value": "0.0000001",
+              "unit": "F"
+            },
+            "effective": null,
+            "series": "ceramic",
+            "itemIds": [],
+            "stepIds": [
+              "s_950"
+            ]
+          }
+        ],
+        "issues": [
+          "PROFILE_UNREVIEWED",
+          "EVIDENCE_MISSING",
+          "EFFECTIVE_CAP_UNKNOWN",
+          "PART_DATA_UNKNOWN",
+          "RULE_OUT_OF_DOMAIN",
+          "FB_TOLERANCE"
+        ],
+        "initialRejection": "NO_CANDIDATE_L",
+        "resolvedChoices": [
+          {
+            "stageId": "n_buck",
+            "role": "Rtop",
+            "theoretical": null,
+            "nominal": {
+              "value": "100000",
+              "unit": "Ohm"
+            },
+            "effective": null,
+            "series": "E96",
+            "itemIds": [
+              "item_r1"
+            ],
+            "stepIds": [
+              "s_1080",
+              "s_1081",
+              "s_1082",
+              "s_1083"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Rtrim",
+            "theoretical": null,
+            "nominal": {
+              "value": "3400",
+              "unit": "Ohm"
+            },
+            "effective": null,
+            "series": "E96",
+            "itemIds": [
+              "item_r3"
+            ],
+            "stepIds": [
+              "s_1080",
+              "s_1081",
+              "s_1082",
+              "s_1083"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Rbottom",
+            "theoretical": {
+              "value": "13993.27883742052679382379654859219",
+              "unit": "Ohm"
+            },
+            "nominal": {
+              "value": "14000",
+              "unit": "Ohm"
+            },
+            "effective": null,
+            "series": "E96",
+            "itemIds": [
+              "item_r2"
+            ],
+            "stepIds": [
+              "s_1080",
+              "s_1081",
+              "s_1082",
+              "s_1083",
+              "s_1084"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "L",
+            "theoretical": {
+              "value": "0.00003033859667697653766326013520074443",
+              "unit": "H"
+            },
+            "nominal": {
+              "value": "0.000047",
+              "unit": "H"
+            },
+            "effective": {
+              "value": "0.0000376",
+              "unit": "H"
+            },
+            "series": "preferred",
+            "itemIds": [
+              "item_l1"
+            ],
+            "stepIds": [
+              "s_1085",
+              "s_1086"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Cin",
+            "theoretical": {
+              "value": "0.00001",
+              "unit": "F"
+            },
+            "nominal": {
+              "value": "0.000022",
+              "unit": "F"
+            },
+            "effective": null,
+            "series": "bank",
+            "itemIds": [
+              "item_c1"
+            ],
+            "stepIds": [
+              "s_1087",
+              "s_1088"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Cout",
+            "theoretical": {
+              "value": "0.00002029525986386069295944492671886142",
+              "unit": "F"
+            },
+            "nominal": {
+              "value": "0.000044",
+              "unit": "F"
+            },
+            "effective": null,
+            "series": "bank",
+            "itemIds": [
+              "item_c2",
+              "item_c5"
+            ],
+            "stepIds": [
+              "s_1089",
+              "s_1090",
+              "s_1091",
+              "s_1092"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Cff",
+            "theoretical": {
+              "value": "0.00000000008342527781484105985801803850875494",
+              "unit": "F"
+            },
+            "nominal": {
+              "value": "0.000000000078",
+              "unit": "F"
+            },
+            "effective": null,
+            "series": null,
+            "itemIds": [
+              "item_c4",
+              "item_c6"
+            ],
+            "stepIds": [
+              "s_1093"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Cboot",
+            "theoretical": {
+              "value": "0.0000001",
+              "unit": "F"
+            },
+            "nominal": {
+              "value": "0.0000001",
+              "unit": "F"
+            },
+            "effective": null,
+            "series": "ceramic",
+            "itemIds": [
+              "item_c3"
+            ],
+            "stepIds": [
+              "s_1094"
+            ]
+          }
+        ],
+        "resolvedIssues": [
+          "PROFILE_UNREVIEWED",
+          "EVIDENCE_MISSING",
+          "EFFECTIVE_CAP_UNKNOWN",
+          "PART_DATA_UNKNOWN",
+          "RULE_OUT_OF_DOMAIN",
+          "MANUFACTURER_CURVES_REQUIRED",
+          "PACKAGE_REVIEW_REQUIRED",
+          "CFF_LOOP_UNKNOWN",
+          "SERIES_TEMPLATE_REVIEW",
+          "RIPPLE_MARGIN_REVIEW",
+          "STOCK_UNKNOWN"
+        ],
+        "electrical": "UNKNOWN",
+        "parts": {
+          "U1": "C191884",
+          "L1": "C329892",
+          "C1": "C53084530",
+          "C2": "C53084530",
+          "C3": "C14663",
+          "C4": "C1666",
+          "R1": "C19679999",
+          "R2": "C1863104",
+          "R3": "C3936603",
+          "C5": "C53084530",
+          "C6": "C1666"
+        },
+        "status": "DRAFT",
+        "selectionId": "sel_2bb52fe2947c21f103e53a608cb38238",
+        "staticEnvelope": [
+          "4.865668173869597801648763427429428",
+          "5.130445516280067193252081918581793"
+        ]
+      },
+      "referenceOnly": true,
+      "canWrite": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "id": "cascade",
+      "order": [
+        "source",
+        "buck",
+        "ldo",
+        "load_5",
+        "boost",
+        "load_33",
+        "load_12"
+      ],
+      "iterations": [
+        {
+          "minV": "4.85",
+          "maxV": "5.15",
+          "busA": "1.015733779904306220095693779904306",
+          "status": "DRAFT"
+        }
+      ],
+      "edges": [
+        [
+          "source",
+          "buck"
+        ],
+        [
+          "buck",
+          "ldo"
+        ],
+        [
+          "ldo",
+          "boost"
+        ],
+        [
+          "buck",
+          "load_5"
+        ],
+        [
+          "ldo",
+          "load_33"
+        ],
+        [
+          "boost",
+          "load_12"
+        ]
+      ],
+      "busA": "1.015733779904306220095693779904306",
+      "sourceA": "0.6837946361447290239859899302623759",
+      "marginA": "0.781119464114832535885167464114833",
+      "ldo": {
+        "inputA": "0.2157337799043062200956937799043062",
+        "loadLossW": "0.3990334928229665071770334928229665",
+        "junctionEstimateC": "142.2642467913875598086124401913876",
+        "headroomV": "1.312",
+        "errors": [
+          "THERMAL"
+        ],
+        "thermalVerified": false,
+        "device": "TLV75533PDBVR"
+      },
+      "boost": {
+        "inputA": "0.09569377990430622009569377990430622",
+        "mode": "PFM",
+        "errors": [],
+        "corners": [
+          {
+            "vinV": "3.135",
+            "pfmBoundaryHz": "661708.9285714285714285714285714286",
+            "estimatedPulseHz": "299265.3061224489795918367346938776",
+            "estimatedMaxA": "0.036575"
+          },
+          {
+            "vinV": "3.465",
+            "pfmBoundaryHz": "704137.5",
+            "estimatedPulseHz": "288489.7959183673469387755102040816",
+            "estimatedMaxA": "0.040425"
+          }
+        ],
+        "diodeReverseMinV": "12",
+        "diodePeakFloorA": "0.45",
+        "turnOnUs": "1.435406698564593301435406698564593",
+        "nominalFeedbackV": "11.95473913043478260869565217391304",
+        "peakVerified": false,
+        "device": "TPS61040DBVR"
+      },
+      "bom": [
+        {
+          "ref": "C1",
+          "mpn": "CC1210X7R25V226MN",
+          "code": "C53084530",
+          "package": "1210",
+          "binding": "fbf59c6bde4273c0b3852d34cbd09b93049ec06a23640f67a70959f2fb74cbc3"
+        },
+        {
+          "ref": "C2",
+          "mpn": "CC1210X7R25V226MN",
+          "code": "C53084530",
+          "package": "1210",
+          "binding": "fbf59c6bde4273c0b3852d34cbd09b93049ec06a23640f67a70959f2fb74cbc3"
+        },
+        {
+          "ref": "C3",
+          "mpn": "CC0603KRX7R9BB104",
+          "code": "C14663",
+          "package": "0603",
+          "binding": "ddf676a4de942a7980d928047070916914d77e6555ef9063887985de4f4fbe3a"
+        },
+        {
+          "ref": "C4",
+          "mpn": "0603CG390J500NT",
+          "code": "C1666",
+          "package": "0603",
+          "binding": "21103435b1a1eceae3789efd86f88f2edf385494711855d553cd1ea69903a8cd"
+        },
+        {
+          "ref": "C5",
+          "mpn": "CC1210X7R25V226MN",
+          "code": "C53084530",
+          "package": "1210",
+          "binding": "fbf59c6bde4273c0b3852d34cbd09b93049ec06a23640f67a70959f2fb74cbc3"
+        },
+        {
+          "ref": "C6",
+          "mpn": "0603CG390J500NT",
+          "code": "C1666",
+          "package": "0603",
+          "binding": "21103435b1a1eceae3789efd86f88f2edf385494711855d553cd1ea69903a8cd"
+        },
+        {
+          "ref": "L1",
+          "mpn": "SSL1306T-470M-N",
+          "code": "C329892",
+          "package": "SMD",
+          "binding": "1b4616dcaca3eb85342e1de5af3d246cafa171213239b23faa45d557f361f7a2"
+        },
+        {
+          "ref": "R1",
+          "mpn": "PTFR0805A100KN9",
+          "code": "C19679999",
+          "package": "0805",
+          "binding": "67b09879e836b442b84b2813b95462e8d3439edf43651439aa77e6ca2f9da959"
+        },
+        {
+          "ref": "R2",
+          "mpn": "ERA-3VRW1402V",
+          "code": "C1863104",
+          "package": "0603",
+          "binding": "4e02ad4a38494fc8e5f427eef8a2964837e751fa4f324145e5f013957b8f53aa"
+        },
+        {
+          "ref": "R3",
+          "mpn": "RT0805WRB073K4L",
+          "code": "C3936603",
+          "package": "0805",
+          "binding": "fef7c09e0436b00391246d88ee3d906408c22cac779ffd98b26520a4324d8547"
+        },
+        {
+          "ref": "U1",
+          "mpn": "TPS54202DDCR",
+          "code": "C191884",
+          "package": "SOT-23-6",
+          "binding": "793e542c83ea1b4f927c8179e1c3bbcb4e2d356577cc733891417e040bfcef6f"
+        },
+        {
+          "ref": "U2",
+          "code": "C404027",
+          "mpn": "TLV75533PDBVR",
+          "package": "SOT-23-5",
+          "binding": "6bed23c3a67940fc295ac505b774f149cdd771585a9a7ca1872bface6c544e64"
+        },
+        {
+          "ref": "C7",
+          "code": "C15849",
+          "mpn": "CL10A105KB8NNNC",
+          "package": "0603",
+          "binding": "d04c5e12a7cbc44d11dc6910027396b823ab639fb2e154b9970282102ca4ad16"
+        },
+        {
+          "ref": "C8",
+          "code": "C15849",
+          "mpn": "CL10A105KB8NNNC",
+          "package": "0603",
+          "binding": "d04c5e12a7cbc44d11dc6910027396b823ab639fb2e154b9970282102ca4ad16"
+        },
+        {
+          "ref": "U3",
+          "code": "C7722",
+          "mpn": "TPS61040DBVR",
+          "package": "SOT-23-5",
+          "binding": "1d5669f094fd1f8cbb21ddbc76d48f415aac9b97885c38d3f8bd013622767741"
+        },
+        {
+          "ref": "L2",
+          "code": "C167879",
+          "mpn": "FNR4030S100MT",
+          "package": "SMD,4x4mm",
+          "binding": "7fd40c96b9201a56a6f4651b73ce4c6daf0304a20dce6dd960967c3065e86d48"
+        },
+        {
+          "ref": "D1",
+          "code": "C2480",
+          "mpn": "SS14",
+          "package": "SMA(DO-214AC)",
+          "binding": "acd2962230988803211958d6f9ac7eeadf431c103de8c8050da1e6f680f24658"
+        },
+        {
+          "ref": "C9",
+          "code": "C19666",
+          "mpn": "CL10A475KO8NNNC",
+          "package": "0603",
+          "binding": "25a06b641f4be63e2c6f806ff878ed66bde53dc5639e9f14d429a4026fca0230"
+        },
+        {
+          "ref": "C10",
+          "code": "C13585",
+          "mpn": "CL31A106KBHNNNE",
+          "package": "1206",
+          "binding": "49f53c97e47a968c9097edc4fc9dec090270318af800c69ac5bbc54c0b74f99a"
+        },
+        {
+          "ref": "R4",
+          "code": "C19679999",
+          "mpn": "PTFR0805A100KN9",
+          "package": "0805",
+          "binding": "5e11c9bcde6b676278ba55d4689054b755cf41a6818a09cfc36fb457877a9527"
+        },
+        {
+          "ref": "R5",
+          "code": "C25949",
+          "mpn": "0603WAF1152T5E",
+          "package": "0603",
+          "binding": "e0dc545adaa5b5a90e2f70f0720a35ef6a4aac49ad609c03bc023a68d1a157f7"
+        },
+        {
+          "ref": "C11",
+          "code": "C91367",
+          "mpn": "0603CG100J500NT",
+          "package": "0603",
+          "binding": "c50cf70bd9ca43b56d89445c0b54e1f75c7647b1d94f11294c38e8e22ff9eeeb"
+        }
+      ],
+      "netlist": {
+        "rail_in": [
+          "C1.1",
+          "U1.3"
+        ],
+        "rail_5": [
+          "C2.1",
+          "C4.1",
+          "C5.1",
+          "C6.1",
+          "L1.2",
+          "R1.1",
+          "U2.1",
+          "U2.3",
+          "C7.1"
+        ],
+        "GND": [
+          "C1.2",
+          "C2.2",
+          "C5.2",
+          "R2.2",
+          "U1.1",
+          "U2.2",
+          "C7.2",
+          "C8.2",
+          "U3.2",
+          "C9.2",
+          "C10.2",
+          "R5.2"
+        ],
+        "buck_SW": [
+          "C3.2",
+          "L1.1",
+          "U1.2"
+        ],
+        "buck_BOOT": [
+          "C3.1",
+          "U1.6"
+        ],
+        "buck_FB": [
+          "C4.2",
+          "C6.2",
+          "R2.1",
+          "R3.2",
+          "U1.4"
+        ],
+        "buck_FB_MID": [
+          "R1.2",
+          "R3.1"
+        ],
+        "rail_33": [
+          "U2.5",
+          "C8.1",
+          "U3.4",
+          "U3.5",
+          "L2.1",
+          "C9.1"
+        ],
+        "boost_SW": [
+          "U3.1",
+          "L2.2",
+          "D1.2"
+        ],
+        "boost_FB": [
+          "U3.3",
+          "R4.2",
+          "R5.1",
+          "C11.2"
+        ],
+        "rail_12": [
+          "D1.1",
+          "C10.1",
+          "R4.1",
+          "C11.1"
+        ]
+      },
+      "errors": [
+        "THERMAL"
+      ],
+      "noConnects": [
+        "U1.5",
+        "U2.4"
+      ],
+      "nets": {
+        "source": "rail_in",
+        "boost": "rail_12"
+      },
+      "buckRecheck": {
+        "busCeilingA": "1.015734",
+        "choices": [
+          {
+            "stageId": "n_buck",
+            "role": "Rtop",
+            "theoretical": null,
+            "nominal": {
+              "value": "105000",
+              "unit": "Ohm"
+            },
+            "effective": null,
+            "series": "E96",
+            "itemIds": [],
+            "stepIds": [
+              "s_936",
+              "s_937",
+              "s_938",
+              "s_939"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Rbottom",
+            "theoretical": {
+              "value": "14209.80926430517711171662125340599",
+              "unit": "Ohm"
+            },
+            "nominal": {
+              "value": "14300",
+              "unit": "Ohm"
+            },
+            "effective": null,
+            "series": "E96",
+            "itemIds": [],
+            "stepIds": [
+              "s_936",
+              "s_937",
+              "s_938",
+              "s_939",
+              "s_940"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "L",
+            "theoretical": {
+              "value": "0.00002924801312607266462802398477195872",
+              "unit": "H"
+            },
+            "nominal": {
+              "value": "0.000039",
+              "unit": "H"
+            },
+            "effective": {
+              "value": "0.0000312",
+              "unit": "H"
+            },
+            "series": "preferred",
+            "itemIds": [],
+            "stepIds": [
+              "s_941",
+              "s_942"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Cin",
+            "theoretical": {
+              "value": "0.00001",
+              "unit": "F"
+            },
+            "nominal": {
+              "value": "0.000011",
+              "unit": "F"
+            },
+            "effective": null,
+            "series": "bank",
+            "itemIds": [],
+            "stepIds": [
+              "s_943",
+              "s_944"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Cout",
+            "theoretical": {
+              "value": "0.00002039998604464726427133530587072985",
+              "unit": "F"
+            },
+            "nominal": {
+              "value": "0.000022",
+              "unit": "F"
+            },
+            "effective": null,
+            "series": "bank",
+            "itemIds": [],
+            "stepIds": [
+              "s_945",
+              "s_946",
+              "s_947",
+              "s_948"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Cff",
+            "theoretical": {
+              "value": "0.00000000004086614312894205301342419245011917",
+              "unit": "F"
+            },
+            "nominal": null,
+            "effective": null,
+            "series": null,
+            "itemIds": [],
+            "stepIds": [
+              "s_949"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Cboot",
+            "theoretical": {
+              "value": "0.0000001",
+              "unit": "F"
+            },
+            "nominal": {
+              "value": "0.0000001",
+              "unit": "F"
+            },
+            "effective": null,
+            "series": "ceramic",
+            "itemIds": [],
+            "stepIds": [
+              "s_950"
+            ]
+          }
+        ],
+        "issues": [
+          "PROFILE_UNREVIEWED",
+          "EVIDENCE_MISSING",
+          "EFFECTIVE_CAP_UNKNOWN",
+          "PART_DATA_UNKNOWN",
+          "RULE_OUT_OF_DOMAIN",
+          "FB_TOLERANCE"
+        ],
+        "initialRejection": "NO_CANDIDATE_L",
+        "resolvedChoices": [
+          {
+            "stageId": "n_buck",
+            "role": "Rtop",
+            "theoretical": null,
+            "nominal": {
+              "value": "100000",
+              "unit": "Ohm"
+            },
+            "effective": null,
+            "series": "E96",
+            "itemIds": [
+              "item_r1"
+            ],
+            "stepIds": [
+              "s_1080",
+              "s_1081",
+              "s_1082",
+              "s_1083"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Rtrim",
+            "theoretical": null,
+            "nominal": {
+              "value": "3400",
+              "unit": "Ohm"
+            },
+            "effective": null,
+            "series": "E96",
+            "itemIds": [
+              "item_r3"
+            ],
+            "stepIds": [
+              "s_1080",
+              "s_1081",
+              "s_1082",
+              "s_1083"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Rbottom",
+            "theoretical": {
+              "value": "13993.27883742052679382379654859219",
+              "unit": "Ohm"
+            },
+            "nominal": {
+              "value": "14000",
+              "unit": "Ohm"
+            },
+            "effective": null,
+            "series": "E96",
+            "itemIds": [
+              "item_r2"
+            ],
+            "stepIds": [
+              "s_1080",
+              "s_1081",
+              "s_1082",
+              "s_1083",
+              "s_1084"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "L",
+            "theoretical": {
+              "value": "0.00002932790152021745301959417890222258",
+              "unit": "H"
+            },
+            "nominal": {
+              "value": "0.000047",
+              "unit": "H"
+            },
+            "effective": {
+              "value": "0.0000376",
+              "unit": "H"
+            },
+            "series": "preferred",
+            "itemIds": [
+              "item_l1"
+            ],
+            "stepIds": [
+              "s_1085",
+              "s_1086"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Cin",
+            "theoretical": {
+              "value": "0.00001",
+              "unit": "F"
+            },
+            "nominal": {
+              "value": "0.000022",
+              "unit": "F"
+            },
+            "effective": null,
+            "series": "bank",
+            "itemIds": [
+              "item_c1"
+            ],
+            "stepIds": [
+              "s_1087",
+              "s_1088"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Cout",
+            "theoretical": {
+              "value": "0.00002029525986386069295944492671886142",
+              "unit": "F"
+            },
+            "nominal": {
+              "value": "0.000044",
+              "unit": "F"
+            },
+            "effective": null,
+            "series": "bank",
+            "itemIds": [
+              "item_c2",
+              "item_c5"
+            ],
+            "stepIds": [
+              "s_1089",
+              "s_1090",
+              "s_1091",
+              "s_1092"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Cff",
+            "theoretical": {
+              "value": "0.00000000008342527781484105985801803850875494",
+              "unit": "F"
+            },
+            "nominal": {
+              "value": "0.000000000078",
+              "unit": "F"
+            },
+            "effective": null,
+            "series": null,
+            "itemIds": [
+              "item_c4",
+              "item_c6"
+            ],
+            "stepIds": [
+              "s_1093"
+            ]
+          },
+          {
+            "stageId": "n_buck",
+            "role": "Cboot",
+            "theoretical": {
+              "value": "0.0000001",
+              "unit": "F"
+            },
+            "nominal": {
+              "value": "0.0000001",
+              "unit": "F"
+            },
+            "effective": null,
+            "series": "ceramic",
+            "itemIds": [
+              "item_c3"
+            ],
+            "stepIds": [
+              "s_1094"
+            ]
+          }
+        ],
+        "resolvedIssues": [
+          "PROFILE_UNREVIEWED",
+          "EVIDENCE_MISSING",
+          "EFFECTIVE_CAP_UNKNOWN",
+          "PART_DATA_UNKNOWN",
+          "RULE_OUT_OF_DOMAIN",
+          "MANUFACTURER_CURVES_REQUIRED",
+          "PACKAGE_REVIEW_REQUIRED",
+          "CFF_LOOP_UNKNOWN",
+          "SERIES_TEMPLATE_REVIEW",
+          "RIPPLE_MARGIN_REVIEW",
+          "STOCK_UNKNOWN"
+        ],
+        "electrical": "UNKNOWN",
+        "parts": {
+          "U1": "C191884",
+          "L1": "C329892",
+          "C1": "C53084530",
+          "C2": "C53084530",
+          "C3": "C14663",
+          "C4": "C1666",
+          "R1": "C19679999",
+          "R2": "C1863104",
+          "R3": "C3936603",
+          "C5": "C53084530",
+          "C6": "C1666"
+        },
+        "status": "DRAFT",
+        "selectionId": "sel_8d3c627e2e009d4767db5430b7ed35eb",
+        "staticEnvelope": [
+          "4.865668173869597801648763427429428",
+          "5.130445516280067193252081918581793"
+        ]
+      },
+      "referenceOnly": true,
+      "canWrite": false,
+      "verdict": "FAIL"
+    }
+  ],
+  "revision": "7816086ac7d3c06f71d36be74b44340c47f54625f4da7cf7a406247daefd3f2d",
+  "assumptions": {
+    "buckEfficiency": "0.85",
+    "boostEfficiency": "0.80",
+    "groundCurrentA": "0.000040",
+    "busEnvelopeV": [
+      "4.85",
+      "5.15"
+    ],
+    "sourceLimitA": "2",
+    "ambientC": "50"
+  },
+  "unresolved": [
+    "BUCK_RESIZE",
+    "CAP_BIAS",
+    "PFM_PEAK",
+    "THERMAL_BOARD",
+    "DYNAMIC_MODEL",
+    "EDA_READBACK"
+  ]
+}

@@ -1,0 +1,15 @@
+.inspector{margin:16px;font-size:13px}
+.inspector p,.evidence p{margin:9px 0}
+.summary,.finding{background:var(--pt-status-unknown-surface);color:var(--pt-status-unknown-ink);padding:9px;border-radius:5px;margin-top:10px}
+.finding{display:block;text-align:left;border:none;max-width:none;width:100%;margin-top:5px}
+[data-fail=true]{background:var(--pt-status-fail-surface);color:var(--pt-status-fail-ink)}
+.inspector table{width:100%;border-collapse:collapse;margin-top:8px;text-align:right;font:13px Consolas}
+.inspector th{font:12px "Microsoft YaHei";color:var(--pt-text-secondary)}
+.inspector td,.inspector th{border-bottom:1px solid var(--pt-border-default);padding:6px 0}
+.inspector td:first-child,.inspector th:first-child{text-align:left}
+.inspector td button{background:none;padding:0;color:var(--pt-text-link);border:none;font:13px "Microsoft YaHei"}
+.evidence{position:fixed;inset:0 0 0 auto;width:min(480px,100vw);background:var(--pt-background-panel);overflow:auto;padding:24px;box-shadow:-6px 0 24px var(--pt-shadow-popup)}
+.evidence h2{margin:0;font-size:18px}
+.evidence .row{padding:0}
+.evidence a{color:var(--pt-text-link)}
+.evidence select{max-width:100%}

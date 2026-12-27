@@ -1,0 +1,434 @@
+{
+  "source": "IMPORT",
+  "region": "CN",
+  "capturedAt": "2026-12-27T02:54:40.643Z",
+  "products": [
+    {
+      "id": "part_c191884",
+      "part": {
+        "manufacturer": "TI",
+        "mpn": "TPS54202DDCR",
+        "lcscId": "C191884",
+        "package": "SOT-23-6"
+      },
+      "category": "IC",
+      "nominal": null,
+      "tolerance": null,
+      "specs": [
+        {
+          "key": "current",
+          "min": null,
+          "typ": {
+            "value": "2",
+            "unit": "A"
+          },
+          "max": null,
+          "condition": "JLCEDA device catalog only; verify manufacturer conditions",
+          "evidenceId": "ev_c191884",
+          "basis": "TYPICAL",
+          "curve": null
+        }
+      ],
+      "datasheetId": "ev_c191884",
+      "offers": []
+    },
+    {
+      "id": "part_c329892",
+      "part": {
+        "manufacturer": "Chilisin",
+        "mpn": "SSL1306T-470M-N",
+        "lcscId": "C329892",
+        "package": "SMD"
+      },
+      "category": "INDUCTOR",
+      "nominal": {
+        "value": "0.000047",
+        "unit": "H"
+      },
+      "tolerance": "0.2",
+      "specs": [
+        {
+          "key": "isat",
+          "min": null,
+          "typ": {
+            "value": "4.5",
+            "unit": "A"
+          },
+          "max": null,
+          "condition": "20% inductance drop, not a guaranteed hot limit",
+          "evidenceId": "ev_ssl1306",
+          "basis": "TYPICAL",
+          "curve": null
+        },
+        {
+          "key": "ratedRms",
+          "min": null,
+          "typ": {
+            "value": "2.6",
+            "unit": "A"
+          },
+          "max": null,
+          "condition": "40 C rise at 25 C ambient",
+          "evidenceId": "ev_ssl1306",
+          "basis": "TYPICAL",
+          "curve": null
+        },
+        {
+          "key": "dcr",
+          "min": null,
+          "typ": null,
+          "max": {
+            "value": "0.087",
+            "unit": "Ohm"
+          },
+          "condition": "SSL1306T-470M-N RDC max, no hot correction",
+          "evidenceId": "ev_ssl1306",
+          "basis": "GUARANTEED",
+          "curve": null
+        }
+      ],
+      "datasheetId": "ev_c329892",
+      "offers": []
+    },
+    {
+      "id": "part_c54157512",
+      "part": {
+        "manufacturer": "TORCH",
+        "mpn": "CC1210X7R25V226KN",
+        "lcscId": "C54157512",
+        "package": "1210"
+      },
+      "category": "CAPACITOR",
+      "nominal": {
+        "value": "0.000022",
+        "unit": "F"
+      },
+      "tolerance": "0.1",
+      "specs": [
+        {
+          "key": "voltage",
+          "min": null,
+          "typ": {
+            "value": "25",
+            "unit": "V"
+          },
+          "max": null,
+          "condition": "JLCEDA device catalog only; verify manufacturer conditions",
+          "evidenceId": "ev_c54157512",
+          "basis": "TYPICAL",
+          "curve": null
+        }
+      ],
+      "datasheetId": "ev_c54157512",
+      "offers": []
+    },
+    {
+      "id": "part_c14663",
+      "part": {
+        "manufacturer": "YAGEO",
+        "mpn": "CC0603KRX7R9BB104",
+        "lcscId": "C14663",
+        "package": "0603"
+      },
+      "category": "CAPACITOR",
+      "nominal": {
+        "value": "0.0000001",
+        "unit": "F"
+      },
+      "tolerance": "0.1",
+      "specs": [
+        {
+          "key": "voltage",
+          "min": null,
+          "typ": {
+            "value": "50",
+            "unit": "V"
+          },
+          "max": null,
+          "condition": "JLCEDA device catalog only; verify manufacturer conditions",
+          "evidenceId": "ev_c14663",
+          "basis": "TYPICAL",
+          "curve": null
+        }
+      ],
+      "datasheetId": "ev_c14663",
+      "offers": []
+    },
+    {
+      "id": "part_c1666",
+      "part": {
+        "manufacturer": "FH",
+        "mpn": "0603CG390J500NT",
+        "lcscId": "C1666",
+        "package": "0603"
+      },
+      "category": "CAPACITOR",
+      "nominal": {
+        "value": "0.000000000039",
+        "unit": "F"
+      },
+      "tolerance": "0.05",
+      "specs": [
+        {
+          "key": "voltage",
+          "min": null,
+          "typ": {
+            "value": "50",
+            "unit": "V"
+          },
+          "max": null,
+          "condition": "JLCEDA device catalog only; verify manufacturer conditions",
+          "evidenceId": "ev_c1666",
+          "basis": "TYPICAL",
+          "curve": null
+        }
+      ],
+      "datasheetId": "ev_c1666",
+      "offers": []
+    },
+    {
+      "id": "part_c861072",
+      "part": {
+        "manufacturer": "YAGEO",
+        "mpn": "RT0603BRD07105KL",
+        "lcscId": "C861072",
+        "package": "0603"
+      },
+      "category": "RESISTOR",
+      "nominal": {
+        "value": "105000",
+        "unit": "Ohm"
+      },
+      "tolerance": "0.001",
+      "specs": [
+        {
+          "key": "power",
+          "min": null,
+          "typ": {
+            "value": "0.1",
+            "unit": "W"
+          },
+          "max": null,
+          "condition": "JLCEDA device catalog only; verify manufacturer conditions",
+          "evidenceId": "ev_c861072",
+          "basis": "TYPICAL",
+          "curve": null
+        },
+        {
+          "key": "tempco",
+          "min": null,
+          "typ": {
+            "value": "25",
+            "unit": "ppm/K"
+          },
+          "max": null,
+          "condition": "JLCEDA device catalog only; verify manufacturer conditions",
+          "evidenceId": "ev_c861072",
+          "basis": "TYPICAL",
+          "curve": null
+        }
+      ],
+      "datasheetId": "ev_c861072",
+      "offers": []
+    },
+    {
+      "id": "part_c667050",
+      "part": {
+        "manufacturer": "FH",
+        "mpn": "TD03G1432BT",
+        "lcscId": "C667050",
+        "package": "0603"
+      },
+      "category": "RESISTOR",
+      "nominal": {
+        "value": "14300",
+        "unit": "Ohm"
+      },
+      "tolerance": "0.001",
+      "specs": [
+        {
+          "key": "power",
+          "min": null,
+          "typ": {
+            "value": "0.1",
+            "unit": "W"
+          },
+          "max": null,
+          "condition": "JLCEDA device catalog only; verify manufacturer conditions",
+          "evidenceId": "ev_c667050",
+          "basis": "TYPICAL",
+          "curve": null
+        },
+        {
+          "key": "tempco",
+          "min": null,
+          "typ": {
+            "value": "25",
+            "unit": "ppm/K"
+          },
+          "max": null,
+          "condition": "JLCEDA device catalog only; verify manufacturer conditions",
+          "evidenceId": "ev_c667050",
+          "basis": "TYPICAL",
+          "curve": null
+        },
+        {
+          "key": "voltage",
+          "min": null,
+          "typ": {
+            "value": "50",
+            "unit": "V"
+          },
+          "max": null,
+          "condition": "JLCEDA device catalog only; verify manufacturer conditions",
+          "evidenceId": "ev_c667050",
+          "basis": "TYPICAL",
+          "curve": null
+        }
+      ],
+      "datasheetId": "ev_c667050",
+      "offers": []
+    },
+    {
+      "id": "part_c966681",
+      "part": {
+        "manufacturer": "UNI-ROYAL",
+        "mpn": "CQ03WAF1053T5E",
+        "lcscId": "C966681",
+        "package": "0603"
+      },
+      "category": "RESISTOR",
+      "nominal": {
+        "value": "105000",
+        "unit": "Ohm"
+      },
+      "tolerance": "0.01",
+      "specs": [
+        {
+          "key": "power",
+          "min": null,
+          "typ": {
+            "value": "0.1",
+            "unit": "W"
+          },
+          "max": null,
+          "condition": "JLCEDA device catalog only; verify manufacturer conditions",
+          "evidenceId": "ev_c966681",
+          "basis": "TYPICAL",
+          "curve": null
+        },
+        {
+          "key": "tempco",
+          "min": null,
+          "typ": {
+            "value": "100",
+            "unit": "ppm/K"
+          },
+          "max": null,
+          "condition": "JLCEDA device catalog only; verify manufacturer conditions",
+          "evidenceId": "ev_c966681",
+          "basis": "TYPICAL",
+          "curve": null
+        },
+        {
+          "key": "voltage",
+          "min": null,
+          "typ": {
+            "value": "75",
+            "unit": "V"
+          },
+          "max": null,
+          "condition": "JLCEDA device catalog only; verify manufacturer conditions",
+          "evidenceId": "ev_c966681",
+          "basis": "TYPICAL",
+          "curve": null
+        }
+      ],
+      "datasheetId": "ev_c966681",
+      "offers": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_c191884",
+      "kind": "CATALOG",
+      "locator": "https://www.ti.com/cn/lit/ds/symlink/tps54202.pdf",
+      "revision": "4.1.126.e878aa07",
+      "section": "Device attributes, datasheet link only",
+      "hash": "6e4d60c12d1b56606555d0556ff6ee57a3410855d5fe19feefbe098df830a26a",
+      "capturedAt": "2026-12-27T02:54:40.643Z"
+    },
+    {
+      "id": "ev_c329892",
+      "kind": "CATALOG",
+      "locator": "https://item.szlcsc.com/datasheet/SSL1306T-470M-N/309590.html",
+      "revision": "4.1.126.e878aa07",
+      "section": "Device attributes, datasheet link only",
+      "hash": "9399ce6dd4c4f0abca70e7b294a091e6861e53bb21eda2581936e05e5be51cfb",
+      "capturedAt": "2026-12-27T02:54:40.643Z"
+    },
+    {
+      "id": "ev_c54157512",
+      "kind": "CATALOG",
+      "locator": "https://item.szlcsc.com/datasheet/CC1210X7R25V226KN/57394893.html",
+      "revision": "4.1.126.e878aa07",
+      "section": "Device attributes, datasheet link only",
+      "hash": "14428ff635ab2e72de5bc3ad6d25872cd22bda98bd1096ffe9f4f573a4df42d5",
+      "capturedAt": "2026-12-27T02:54:40.643Z"
+    },
+    {
+      "id": "ev_c14663",
+      "kind": "CATALOG",
+      "locator": "https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html",
+      "revision": "4.1.126.e878aa07",
+      "section": "Device attributes, datasheet link only",
+      "hash": "5972ea4cadf93ec8e5f6b3ee7146da0cbffb145b8bba9bdd1e93029517e5f71b",
+      "capturedAt": "2026-12-27T02:54:40.643Z"
+    },
+    {
+      "id": "ev_c1666",
+      "kind": "CATALOG",
+      "locator": "https://item.szlcsc.com/datasheet/0603CG390J500NT/2018.html",
+      "revision": "4.1.126.e878aa07",
+      "section": "Device attributes, datasheet link only",
+      "hash": "8dec430792c12bad2bb42f257834648f13d4dc13c3af6878424269fe122047a7",
+      "capturedAt": "2026-12-27T02:54:40.643Z"
+    },
+    {
+      "id": "ev_c861072",
+      "kind": "CATALOG",
+      "locator": "https://atta.szlcsc.com/upload/public/pdf/source/20200610/C326738_5639A9F1B6EB6E4AE2197577D3456E7F.pdf",
+      "revision": "4.1.126.e878aa07",
+      "section": "Device attributes, datasheet link only",
+      "hash": "171052292140408eddbf708157b77cc4cc0198c5b2f8b055af575f80bfd9c8eb",
+      "capturedAt": "2026-12-27T02:54:40.643Z"
+    },
+    {
+      "id": "ev_c667050",
+      "kind": "CATALOG",
+      "locator": "https://item.szlcsc.com/datasheet/TD03G1432BT/696350.html",
+      "revision": "4.1.126.e878aa07",
+      "section": "Device attributes, datasheet link only",
+      "hash": "0669ad0ea214e1fae3e14460278d6d29c2cc6698c4272c6b113461cb9a71e8c2",
+      "capturedAt": "2026-12-27T02:54:40.643Z"
+    },
+    {
+      "id": "ev_c966681",
+      "kind": "CATALOG",
+      "locator": "https://item.szlcsc.com/datasheet/CQ03WAF1053T5E/1052549.html",
+      "revision": "4.1.126.e878aa07",
+      "section": "Device attributes, datasheet link only",
+      "hash": "f0cdd68729a0ab08cc394ad1197a8c3094f91e7a4c56318d2e1fee6f6e9e06dd",
+      "capturedAt": "2026-12-27T02:54:40.643Z"
+    },
+    {
+      "id": "ev_ssl1306",
+      "kind": "MANUAL",
+      "locator": "https://datasheet.lcsc.com/datasheet/pdf/237f009069e7319cb030dc604cb8c611.pdf",
+      "revision": "SSL Series",
+      "section": "SSL1306T-470M-N electrical characteristics, hash of extracted specs",
+      "hash": "26e4c43e3c16de5d514b2e37831fdca04960d71e4a86ac9b11be5c4d821da18f",
+      "capturedAt": "2026-12-27T02:54:40.643Z"
+    }
+  ]
+}

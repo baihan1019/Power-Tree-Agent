@@ -1,0 +1,72 @@
+{
+  "id": "sc_sweep",
+  "version": "0.2.0",
+  "kind": "0.3",
+  "inputRipple": "0.4",
+  "top": [
+    91000,
+    110000
+  ],
+  "bottom": [
+    1000,
+    1000000
+  ],
+  "rTol": "0.0005",
+  "ppm": 10,
+  "dividerMaxA": "0.00025",
+  "resistorMaxW": "0.0625",
+  "resistorMaxV": "50",
+  "lTolerance": "0.2",
+  "inductors_uH": [
+    "1",
+    "1.5",
+    "2.2",
+    "3.3",
+    "4.7",
+    "5.6",
+    "6.8",
+    "8.2",
+    "10",
+    "12",
+    "15",
+    "18",
+    "22",
+    "27",
+    "33",
+    "39",
+    "47",
+    "56",
+    "68",
+    "82",
+    "100"
+  ],
+  "banks_uF": [
+    "11",
+    "15",
+    "22",
+    "33",
+    "44",
+    "66",
+    "88",
+    "100",
+    "132",
+    "176",
+    "220"
+  ],
+  "effectiveRatio": null,
+  "esrIn": null,
+  "esrOut": null,
+  "isat": null,
+  "ratedRms": null,
+  "dcr": null,
+  "missing": [
+    "fbBias",
+    "toffMin",
+    "efficiencyCurve",
+    "delayOvershoot",
+    "thermalBoard",
+    "startup",
+    "inductanceBias",
+    "loopVerification"
+  ]
+}

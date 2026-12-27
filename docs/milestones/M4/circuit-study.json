@@ -1,0 +1,1835 @@
+{
+  "kind": "UNRELEASED_STUDY",
+  "ir": {
+    "designId": "design_0dc24b3df116e5f8a98eea06d1481ee7",
+    "bomId": "draft_sel_b6aefff37968955d87f1fe60d606df5b",
+    "templates": [
+      {
+        "id": "template_tps54202_trim",
+        "kind": "DeviceTemplate",
+        "hash": "17bee1def50f035c5be6ac0863da05c9a205adb38861cd09970cf0bebd5c38a5"
+      }
+    ],
+    "instances": [
+      {
+        "id": "inst_u1",
+        "stageId": "n_buck",
+        "itemId": "item_u1",
+        "refdes": "U1",
+        "role": "IC",
+        "fit": "FIT",
+        "bindingHash": "793e542c83ea1b4f927c8179e1c3bbcb4e2d356577cc733891417e040bfcef6f",
+        "value": null,
+        "pinNumbers": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      {
+        "id": "inst_l1",
+        "stageId": "n_buck",
+        "itemId": "item_l1",
+        "refdes": "L1",
+        "role": "L",
+        "fit": "FIT",
+        "bindingHash": "1b4616dcaca3eb85342e1de5af3d246cafa171213239b23faa45d557f361f7a2",
+        "value": {
+          "value": "0.000047",
+          "unit": "H"
+        },
+        "pinNumbers": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "id": "inst_c1",
+        "stageId": "n_buck",
+        "itemId": "item_c1",
+        "refdes": "C1",
+        "role": "Cin",
+        "fit": "FIT",
+        "bindingHash": "fbf59c6bde4273c0b3852d34cbd09b93049ec06a23640f67a70959f2fb74cbc3",
+        "value": {
+          "value": "0.000022",
+          "unit": "F"
+        },
+        "pinNumbers": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "id": "inst_c2",
+        "stageId": "n_buck",
+        "itemId": "item_c2",
+        "refdes": "C2",
+        "role": "Cout",
+        "fit": "FIT",
+        "bindingHash": "fbf59c6bde4273c0b3852d34cbd09b93049ec06a23640f67a70959f2fb74cbc3",
+        "value": {
+          "value": "0.000022",
+          "unit": "F"
+        },
+        "pinNumbers": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "id": "inst_c3",
+        "stageId": "n_buck",
+        "itemId": "item_c3",
+        "refdes": "C3",
+        "role": "Cboot",
+        "fit": "FIT",
+        "bindingHash": "ddf676a4de942a7980d928047070916914d77e6555ef9063887985de4f4fbe3a",
+        "value": {
+          "value": "0.0000001",
+          "unit": "F"
+        },
+        "pinNumbers": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "id": "inst_c4",
+        "stageId": "n_buck",
+        "itemId": "item_c4",
+        "refdes": "C4",
+        "role": "Cff",
+        "fit": "FIT",
+        "bindingHash": "21103435b1a1eceae3789efd86f88f2edf385494711855d553cd1ea69903a8cd",
+        "value": {
+          "value": "0.000000000039",
+          "unit": "F"
+        },
+        "pinNumbers": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "id": "inst_r1",
+        "stageId": "n_buck",
+        "itemId": "item_r1",
+        "refdes": "R1",
+        "role": "Rtop",
+        "fit": "FIT",
+        "bindingHash": "67b09879e836b442b84b2813b95462e8d3439edf43651439aa77e6ca2f9da959",
+        "value": {
+          "value": "100000",
+          "unit": "Ohm"
+        },
+        "pinNumbers": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "id": "inst_r2",
+        "stageId": "n_buck",
+        "itemId": "item_r2",
+        "refdes": "R2",
+        "role": "Rbottom",
+        "fit": "FIT",
+        "bindingHash": "4e02ad4a38494fc8e5f427eef8a2964837e751fa4f324145e5f013957b8f53aa",
+        "value": {
+          "value": "14000",
+          "unit": "Ohm"
+        },
+        "pinNumbers": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "id": "inst_r3",
+        "stageId": "n_buck",
+        "itemId": "item_r3",
+        "refdes": "R3",
+        "role": "Rtrim",
+        "fit": "FIT",
+        "bindingHash": "fef7c09e0436b00391246d88ee3d906408c22cac779ffd98b26520a4324d8547",
+        "value": {
+          "value": "3400",
+          "unit": "Ohm"
+        },
+        "pinNumbers": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "id": "inst_c5",
+        "stageId": "n_buck",
+        "itemId": "item_c5",
+        "refdes": "C5",
+        "role": "Cout",
+        "fit": "FIT",
+        "bindingHash": "fbf59c6bde4273c0b3852d34cbd09b93049ec06a23640f67a70959f2fb74cbc3",
+        "value": {
+          "value": "0.000022",
+          "unit": "F"
+        },
+        "pinNumbers": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "id": "inst_c6",
+        "stageId": "n_buck",
+        "itemId": "item_c6",
+        "refdes": "C6",
+        "role": "Cff",
+        "fit": "FIT",
+        "bindingHash": "21103435b1a1eceae3789efd86f88f2edf385494711855d553cd1ea69903a8cd",
+        "value": {
+          "value": "0.000000000039",
+          "unit": "F"
+        },
+        "pinNumbers": [
+          "1",
+          "2"
+        ]
+      }
+    ],
+    "nets": [
+      {
+        "id": "net_vin",
+        "name": "VIN",
+        "scope": "GLOBAL",
+        "stageId": null,
+        "railNodeId": "n_raw",
+        "endpoints": [
+          {
+            "instanceId": "inst_c1",
+            "pin": "1"
+          },
+          {
+            "instanceId": "inst_u1",
+            "pin": "3"
+          }
+        ],
+        "class": "POWER"
+      },
+      {
+        "id": "net_vout",
+        "name": "VOUT",
+        "scope": "GLOBAL",
+        "stageId": null,
+        "railNodeId": "n_5v",
+        "endpoints": [
+          {
+            "instanceId": "inst_c2",
+            "pin": "1"
+          },
+          {
+            "instanceId": "inst_c4",
+            "pin": "1"
+          },
+          {
+            "instanceId": "inst_c5",
+            "pin": "1"
+          },
+          {
+            "instanceId": "inst_c6",
+            "pin": "1"
+          },
+          {
+            "instanceId": "inst_l1",
+            "pin": "2"
+          },
+          {
+            "instanceId": "inst_r1",
+            "pin": "1"
+          }
+        ],
+        "class": "POWER"
+      },
+      {
+        "id": "net_gnd",
+        "name": "GND",
+        "scope": "GLOBAL",
+        "stageId": null,
+        "railNodeId": null,
+        "endpoints": [
+          {
+            "instanceId": "inst_c1",
+            "pin": "2"
+          },
+          {
+            "instanceId": "inst_c2",
+            "pin": "2"
+          },
+          {
+            "instanceId": "inst_c5",
+            "pin": "2"
+          },
+          {
+            "instanceId": "inst_r2",
+            "pin": "2"
+          },
+          {
+            "instanceId": "inst_u1",
+            "pin": "1"
+          }
+        ],
+        "class": "GROUND"
+      },
+      {
+        "id": "net_n_buck_sw",
+        "name": "N_BUCK_SW",
+        "scope": "LOCAL",
+        "stageId": "n_buck",
+        "railNodeId": null,
+        "endpoints": [
+          {
+            "instanceId": "inst_c3",
+            "pin": "2"
+          },
+          {
+            "instanceId": "inst_l1",
+            "pin": "1"
+          },
+          {
+            "instanceId": "inst_u1",
+            "pin": "2"
+          }
+        ],
+        "class": "SWITCH"
+      },
+      {
+        "id": "net_n_buck_boot",
+        "name": "N_BUCK_BOOT",
+        "scope": "LOCAL",
+        "stageId": "n_buck",
+        "railNodeId": null,
+        "endpoints": [
+          {
+            "instanceId": "inst_c3",
+            "pin": "1"
+          },
+          {
+            "instanceId": "inst_u1",
+            "pin": "6"
+          }
+        ],
+        "class": "CONTROL"
+      },
+      {
+        "id": "net_n_buck_fb",
+        "name": "N_BUCK_FB",
+        "scope": "LOCAL",
+        "stageId": "n_buck",
+        "railNodeId": null,
+        "endpoints": [
+          {
+            "instanceId": "inst_c4",
+            "pin": "2"
+          },
+          {
+            "instanceId": "inst_c6",
+            "pin": "2"
+          },
+          {
+            "instanceId": "inst_r2",
+            "pin": "1"
+          },
+          {
+            "instanceId": "inst_r3",
+            "pin": "2"
+          },
+          {
+            "instanceId": "inst_u1",
+            "pin": "4"
+          }
+        ],
+        "class": "FEEDBACK"
+      },
+      {
+        "id": "net_n_buck_fb_mid",
+        "name": "N_BUCK_FB_MID",
+        "scope": "LOCAL",
+        "stageId": "n_buck",
+        "railNodeId": null,
+        "endpoints": [
+          {
+            "instanceId": "inst_r1",
+            "pin": "2"
+          },
+          {
+            "instanceId": "inst_r3",
+            "pin": "1"
+          }
+        ],
+        "class": "FEEDBACK"
+      }
+    ],
+    "ports": [
+      {
+        "id": "port_vin",
+        "nodeId": "n_in",
+        "netId": "net_vin",
+        "kind": "INPUT"
+      },
+      {
+        "id": "port_vout",
+        "nodeId": "n_io",
+        "netId": "net_vout",
+        "kind": "OUTPUT"
+      },
+      {
+        "id": "port_gnd",
+        "nodeId": "n_in",
+        "netId": "net_gnd",
+        "kind": "RETURN"
+      }
+    ],
+    "noConnects": [
+      {
+        "endpoint": {
+          "instanceId": "inst_u1",
+          "pin": "5"
+        },
+        "ruleId": "en_float",
+        "reason": "TB2 EN float"
+      }
+    ]
+  },
+  "dsl": {
+    "irId": "study_tb2",
+    "irHash": "1ec6fbea59e9b9e270bbea57471e9f7ecc964334e0095a4ed12737532749fc80",
+    "layoutVersion": "study_1",
+    "coordinateUnit": "LIBRARY_RAW",
+    "grid": 5,
+    "pages": [
+      {
+        "id": "page_tb2",
+        "name": "TB2",
+        "width": 810,
+        "height": 400
+      }
+    ],
+    "placements": [
+      {
+        "id": "place_u1",
+        "instanceId": "inst_u1",
+        "pageId": "page_tb2",
+        "anchor": {
+          "x": 135,
+          "y": 50
+        },
+        "rotation": 0,
+        "mirror": false,
+        "geometryHash": "1bf32ab4531a937a588f17d0eccadaaaf27f906ff46e8ee8915f8fbdc65d074c"
+      },
+      {
+        "id": "place_l1",
+        "instanceId": "inst_l1",
+        "pageId": "page_tb2",
+        "anchor": {
+          "x": 405,
+          "y": 50
+        },
+        "rotation": 0,
+        "mirror": false,
+        "geometryHash": "8851788953108e47bc5e7abc5fd759fd20875259ad49fc4c61a11907d96a866b"
+      },
+      {
+        "id": "place_c1",
+        "instanceId": "inst_c1",
+        "pageId": "page_tb2",
+        "anchor": {
+          "x": 135,
+          "y": 135
+        },
+        "rotation": 0,
+        "mirror": false,
+        "geometryHash": "70b15609c100e4ec1d9315505e57ce5d9a348e7b75511866839f5029c46e3f83"
+      },
+      {
+        "id": "place_c2",
+        "instanceId": "inst_c2",
+        "pageId": "page_tb2",
+        "anchor": {
+          "x": 405,
+          "y": 135
+        },
+        "rotation": 0,
+        "mirror": false,
+        "geometryHash": "70b15609c100e4ec1d9315505e57ce5d9a348e7b75511866839f5029c46e3f83"
+      },
+      {
+        "id": "place_c3",
+        "instanceId": "inst_c3",
+        "pageId": "page_tb2",
+        "anchor": {
+          "x": 135,
+          "y": 220
+        },
+        "rotation": 0,
+        "mirror": false,
+        "geometryHash": "e719ad39176f312bd9aed384d2e5c97d5c853445d658671f1a3ebd051418f4ed"
+      },
+      {
+        "id": "place_c4",
+        "instanceId": "inst_c4",
+        "pageId": "page_tb2",
+        "anchor": {
+          "x": 405,
+          "y": 305
+        },
+        "rotation": 0,
+        "mirror": false,
+        "geometryHash": "077e3834807443572f7993bd2075d80b8fb57a96aa683d1d112934b8d2dc4477"
+      },
+      {
+        "id": "place_r1",
+        "instanceId": "inst_r1",
+        "pageId": "page_tb2",
+        "anchor": {
+          "x": 675,
+          "y": 50
+        },
+        "rotation": 0,
+        "mirror": false,
+        "geometryHash": "643e0cf17c8d1eec4870f00ff89376f5b1d74456956aadd58c9d064c6937fa8a"
+      },
+      {
+        "id": "place_r2",
+        "instanceId": "inst_r2",
+        "pageId": "page_tb2",
+        "anchor": {
+          "x": 675,
+          "y": 220
+        },
+        "rotation": 0,
+        "mirror": false,
+        "geometryHash": "76e516e61d04b9314fbdfffa235a9e4af3053fbe16573c651001a4476a845d4a"
+      },
+      {
+        "id": "place_r3",
+        "instanceId": "inst_r3",
+        "pageId": "page_tb2",
+        "anchor": {
+          "x": 675,
+          "y": 135
+        },
+        "rotation": 0,
+        "mirror": false,
+        "geometryHash": "7a5cdfcd569508bae78c40c9eb2145a5f6abbd5809e60ca90092b3df48e37e2f"
+      },
+      {
+        "id": "place_c5",
+        "instanceId": "inst_c5",
+        "pageId": "page_tb2",
+        "anchor": {
+          "x": 405,
+          "y": 220
+        },
+        "rotation": 0,
+        "mirror": false,
+        "geometryHash": "70b15609c100e4ec1d9315505e57ce5d9a348e7b75511866839f5029c46e3f83"
+      },
+      {
+        "id": "place_c6",
+        "instanceId": "inst_c6",
+        "pageId": "page_tb2",
+        "anchor": {
+          "x": 675,
+          "y": 305
+        },
+        "rotation": 0,
+        "mirror": false,
+        "geometryHash": "077e3834807443572f7993bd2075d80b8fb57a96aa683d1d112934b8d2dc4477"
+      }
+    ],
+    "wires": [
+      {
+        "id": "wire_0",
+        "pageId": "page_tb2",
+        "netId": "net_gnd",
+        "points": [
+          {
+            "x": 85,
+            "y": 40
+          },
+          {
+            "x": 70,
+            "y": 40
+          }
+        ]
+      },
+      {
+        "id": "wire_1",
+        "pageId": "page_tb2",
+        "netId": "net_n_buck_sw",
+        "points": [
+          {
+            "x": 85,
+            "y": 50
+          },
+          {
+            "x": 70,
+            "y": 50
+          }
+        ]
+      },
+      {
+        "id": "wire_2",
+        "pageId": "page_tb2",
+        "netId": "net_vin",
+        "points": [
+          {
+            "x": 85,
+            "y": 60
+          },
+          {
+            "x": 70,
+            "y": 60
+          }
+        ]
+      },
+      {
+        "id": "wire_3",
+        "pageId": "page_tb2",
+        "netId": "net_n_buck_fb",
+        "points": [
+          {
+            "x": 185,
+            "y": 60
+          },
+          {
+            "x": 200,
+            "y": 60
+          }
+        ]
+      },
+      {
+        "id": "wire_4",
+        "pageId": "page_tb2",
+        "netId": "net_n_buck_boot",
+        "points": [
+          {
+            "x": 185,
+            "y": 40
+          },
+          {
+            "x": 200,
+            "y": 40
+          }
+        ]
+      },
+      {
+        "id": "wire_5",
+        "pageId": "page_tb2",
+        "netId": "net_vout",
+        "points": [
+          {
+            "x": 425,
+            "y": 50
+          },
+          {
+            "x": 470,
+            "y": 50
+          }
+        ]
+      },
+      {
+        "id": "wire_6",
+        "pageId": "page_tb2",
+        "netId": "net_n_buck_sw",
+        "points": [
+          {
+            "x": 385,
+            "y": 50
+          },
+          {
+            "x": 340,
+            "y": 50
+          }
+        ]
+      },
+      {
+        "id": "wire_7",
+        "pageId": "page_tb2",
+        "netId": "net_vin",
+        "points": [
+          {
+            "x": 115,
+            "y": 135
+          },
+          {
+            "x": 70,
+            "y": 135
+          }
+        ]
+      },
+      {
+        "id": "wire_8",
+        "pageId": "page_tb2",
+        "netId": "net_gnd",
+        "points": [
+          {
+            "x": 155,
+            "y": 135
+          },
+          {
+            "x": 200,
+            "y": 135
+          }
+        ]
+      },
+      {
+        "id": "wire_9",
+        "pageId": "page_tb2",
+        "netId": "net_vout",
+        "points": [
+          {
+            "x": 385,
+            "y": 135
+          },
+          {
+            "x": 340,
+            "y": 135
+          }
+        ]
+      },
+      {
+        "id": "wire_10",
+        "pageId": "page_tb2",
+        "netId": "net_gnd",
+        "points": [
+          {
+            "x": 425,
+            "y": 135
+          },
+          {
+            "x": 470,
+            "y": 135
+          }
+        ]
+      },
+      {
+        "id": "wire_11",
+        "pageId": "page_tb2",
+        "netId": "net_n_buck_boot",
+        "points": [
+          {
+            "x": 115,
+            "y": 220
+          },
+          {
+            "x": 70,
+            "y": 220
+          }
+        ]
+      },
+      {
+        "id": "wire_12",
+        "pageId": "page_tb2",
+        "netId": "net_n_buck_sw",
+        "points": [
+          {
+            "x": 155,
+            "y": 220
+          },
+          {
+            "x": 200,
+            "y": 220
+          }
+        ]
+      },
+      {
+        "id": "wire_13",
+        "pageId": "page_tb2",
+        "netId": "net_vout",
+        "points": [
+          {
+            "x": 390,
+            "y": 305
+          },
+          {
+            "x": 340,
+            "y": 305
+          }
+        ]
+      },
+      {
+        "id": "wire_14",
+        "pageId": "page_tb2",
+        "netId": "net_n_buck_fb",
+        "points": [
+          {
+            "x": 420,
+            "y": 305
+          },
+          {
+            "x": 470,
+            "y": 305
+          }
+        ]
+      },
+      {
+        "id": "wire_15",
+        "pageId": "page_tb2",
+        "netId": "net_n_buck_fb_mid",
+        "points": [
+          {
+            "x": 695,
+            "y": 50
+          },
+          {
+            "x": 740,
+            "y": 50
+          }
+        ]
+      },
+      {
+        "id": "wire_16",
+        "pageId": "page_tb2",
+        "netId": "net_vout",
+        "points": [
+          {
+            "x": 655,
+            "y": 50
+          },
+          {
+            "x": 610,
+            "y": 50
+          }
+        ]
+      },
+      {
+        "id": "wire_17",
+        "pageId": "page_tb2",
+        "netId": "net_gnd",
+        "points": [
+          {
+            "x": 695,
+            "y": 220
+          },
+          {
+            "x": 740,
+            "y": 220
+          }
+        ]
+      },
+      {
+        "id": "wire_18",
+        "pageId": "page_tb2",
+        "netId": "net_n_buck_fb",
+        "points": [
+          {
+            "x": 655,
+            "y": 220
+          },
+          {
+            "x": 610,
+            "y": 220
+          }
+        ]
+      },
+      {
+        "id": "wire_19",
+        "pageId": "page_tb2",
+        "netId": "net_n_buck_fb",
+        "points": [
+          {
+            "x": 695,
+            "y": 135
+          },
+          {
+            "x": 740,
+            "y": 135
+          }
+        ]
+      },
+      {
+        "id": "wire_20",
+        "pageId": "page_tb2",
+        "netId": "net_n_buck_fb_mid",
+        "points": [
+          {
+            "x": 655,
+            "y": 135
+          },
+          {
+            "x": 610,
+            "y": 135
+          }
+        ]
+      },
+      {
+        "id": "wire_21",
+        "pageId": "page_tb2",
+        "netId": "net_vout",
+        "points": [
+          {
+            "x": 385,
+            "y": 220
+          },
+          {
+            "x": 340,
+            "y": 220
+          }
+        ]
+      },
+      {
+        "id": "wire_22",
+        "pageId": "page_tb2",
+        "netId": "net_gnd",
+        "points": [
+          {
+            "x": 425,
+            "y": 220
+          },
+          {
+            "x": 470,
+            "y": 220
+          }
+        ]
+      },
+      {
+        "id": "wire_23",
+        "pageId": "page_tb2",
+        "netId": "net_vout",
+        "points": [
+          {
+            "x": 660,
+            "y": 305
+          },
+          {
+            "x": 610,
+            "y": 305
+          }
+        ]
+      },
+      {
+        "id": "wire_24",
+        "pageId": "page_tb2",
+        "netId": "net_n_buck_fb",
+        "points": [
+          {
+            "x": 690,
+            "y": 305
+          },
+          {
+            "x": 740,
+            "y": 305
+          }
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "id": "mark_0",
+        "pageId": "page_tb2",
+        "kind": "PORT",
+        "at": {
+          "x": 250,
+          "y": 370
+        },
+        "netId": "net_vin",
+        "portId": "port_vin",
+        "endpoint": null,
+        "text": "VIN"
+      },
+      {
+        "id": "mark_1",
+        "pageId": "page_tb2",
+        "kind": "PORT",
+        "at": {
+          "x": 400,
+          "y": 370
+        },
+        "netId": "net_vout",
+        "portId": "port_vout",
+        "endpoint": null,
+        "text": "VOUT"
+      },
+      {
+        "id": "mark_2",
+        "pageId": "page_tb2",
+        "kind": "PORT",
+        "at": {
+          "x": 550,
+          "y": 370
+        },
+        "netId": "net_gnd",
+        "portId": "port_gnd",
+        "endpoint": null,
+        "text": "GND"
+      },
+      {
+        "id": "mark_3",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 70,
+          "y": 40
+        },
+        "netId": "net_gnd",
+        "portId": null,
+        "endpoint": null,
+        "text": "GND"
+      },
+      {
+        "id": "mark_4",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 70,
+          "y": 50
+        },
+        "netId": "net_n_buck_sw",
+        "portId": null,
+        "endpoint": null,
+        "text": "N_BUCK_SW"
+      },
+      {
+        "id": "mark_5",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 70,
+          "y": 60
+        },
+        "netId": "net_vin",
+        "portId": null,
+        "endpoint": null,
+        "text": "VIN"
+      },
+      {
+        "id": "mark_6",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 200,
+          "y": 60
+        },
+        "netId": "net_n_buck_fb",
+        "portId": null,
+        "endpoint": null,
+        "text": "N_BUCK_FB"
+      },
+      {
+        "id": "mark_7",
+        "pageId": "page_tb2",
+        "kind": "NC",
+        "at": {
+          "x": 185,
+          "y": 50
+        },
+        "netId": null,
+        "portId": null,
+        "endpoint": {
+          "instanceId": "inst_u1",
+          "pin": "5"
+        },
+        "text": null
+      },
+      {
+        "id": "mark_8",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 200,
+          "y": 40
+        },
+        "netId": "net_n_buck_boot",
+        "portId": null,
+        "endpoint": null,
+        "text": "N_BUCK_BOOT"
+      },
+      {
+        "id": "mark_9",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 470,
+          "y": 50
+        },
+        "netId": "net_vout",
+        "portId": null,
+        "endpoint": null,
+        "text": "VOUT"
+      },
+      {
+        "id": "mark_10",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 340,
+          "y": 50
+        },
+        "netId": "net_n_buck_sw",
+        "portId": null,
+        "endpoint": null,
+        "text": "N_BUCK_SW"
+      },
+      {
+        "id": "mark_11",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 70,
+          "y": 135
+        },
+        "netId": "net_vin",
+        "portId": null,
+        "endpoint": null,
+        "text": "VIN"
+      },
+      {
+        "id": "mark_12",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 200,
+          "y": 135
+        },
+        "netId": "net_gnd",
+        "portId": null,
+        "endpoint": null,
+        "text": "GND"
+      },
+      {
+        "id": "mark_13",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 340,
+          "y": 135
+        },
+        "netId": "net_vout",
+        "portId": null,
+        "endpoint": null,
+        "text": "VOUT"
+      },
+      {
+        "id": "mark_14",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 470,
+          "y": 135
+        },
+        "netId": "net_gnd",
+        "portId": null,
+        "endpoint": null,
+        "text": "GND"
+      },
+      {
+        "id": "mark_15",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 70,
+          "y": 220
+        },
+        "netId": "net_n_buck_boot",
+        "portId": null,
+        "endpoint": null,
+        "text": "N_BUCK_BOOT"
+      },
+      {
+        "id": "mark_16",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 200,
+          "y": 220
+        },
+        "netId": "net_n_buck_sw",
+        "portId": null,
+        "endpoint": null,
+        "text": "N_BUCK_SW"
+      },
+      {
+        "id": "mark_17",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 340,
+          "y": 305
+        },
+        "netId": "net_vout",
+        "portId": null,
+        "endpoint": null,
+        "text": "VOUT"
+      },
+      {
+        "id": "mark_18",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 470,
+          "y": 305
+        },
+        "netId": "net_n_buck_fb",
+        "portId": null,
+        "endpoint": null,
+        "text": "N_BUCK_FB"
+      },
+      {
+        "id": "mark_19",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 740,
+          "y": 50
+        },
+        "netId": "net_n_buck_fb_mid",
+        "portId": null,
+        "endpoint": null,
+        "text": "N_BUCK_FB_MID"
+      },
+      {
+        "id": "mark_20",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 610,
+          "y": 50
+        },
+        "netId": "net_vout",
+        "portId": null,
+        "endpoint": null,
+        "text": "VOUT"
+      },
+      {
+        "id": "mark_21",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 740,
+          "y": 220
+        },
+        "netId": "net_gnd",
+        "portId": null,
+        "endpoint": null,
+        "text": "GND"
+      },
+      {
+        "id": "mark_22",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 610,
+          "y": 220
+        },
+        "netId": "net_n_buck_fb",
+        "portId": null,
+        "endpoint": null,
+        "text": "N_BUCK_FB"
+      },
+      {
+        "id": "mark_23",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 740,
+          "y": 135
+        },
+        "netId": "net_n_buck_fb",
+        "portId": null,
+        "endpoint": null,
+        "text": "N_BUCK_FB"
+      },
+      {
+        "id": "mark_24",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 610,
+          "y": 135
+        },
+        "netId": "net_n_buck_fb_mid",
+        "portId": null,
+        "endpoint": null,
+        "text": "N_BUCK_FB_MID"
+      },
+      {
+        "id": "mark_25",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 340,
+          "y": 220
+        },
+        "netId": "net_vout",
+        "portId": null,
+        "endpoint": null,
+        "text": "VOUT"
+      },
+      {
+        "id": "mark_26",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 470,
+          "y": 220
+        },
+        "netId": "net_gnd",
+        "portId": null,
+        "endpoint": null,
+        "text": "GND"
+      },
+      {
+        "id": "mark_27",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 610,
+          "y": 305
+        },
+        "netId": "net_vout",
+        "portId": null,
+        "endpoint": null,
+        "text": "VOUT"
+      },
+      {
+        "id": "mark_28",
+        "pageId": "page_tb2",
+        "kind": "NET_LABEL",
+        "at": {
+          "x": 740,
+          "y": 305
+        },
+        "netId": "net_n_buck_fb",
+        "portId": null,
+        "endpoint": null,
+        "text": "N_BUCK_FB"
+      }
+    ]
+  },
+  "identities": {
+    "C1": {
+      "refdes": "C1",
+      "role": "Cin",
+      "itemId": "item_c1",
+      "bindingHash": "fbf59c6bde4273c0b3852d34cbd09b93049ec06a23640f67a70959f2fb74cbc3",
+      "manufacturer": "TORCH",
+      "mpn": "CC1210X7R25V226MN",
+      "lcscId": "C53084530",
+      "package": "1210"
+    },
+    "C2": {
+      "refdes": "C2",
+      "role": "Cout",
+      "itemId": "item_c2",
+      "bindingHash": "fbf59c6bde4273c0b3852d34cbd09b93049ec06a23640f67a70959f2fb74cbc3",
+      "manufacturer": "TORCH",
+      "mpn": "CC1210X7R25V226MN",
+      "lcscId": "C53084530",
+      "package": "1210"
+    },
+    "C3": {
+      "refdes": "C3",
+      "role": "Cboot",
+      "itemId": "item_c3",
+      "bindingHash": "ddf676a4de942a7980d928047070916914d77e6555ef9063887985de4f4fbe3a",
+      "manufacturer": "YAGEO",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcscId": "C14663",
+      "package": "0603"
+    },
+    "C4": {
+      "refdes": "C4",
+      "role": "Cff",
+      "itemId": "item_c4",
+      "bindingHash": "21103435b1a1eceae3789efd86f88f2edf385494711855d553cd1ea69903a8cd",
+      "manufacturer": "FH",
+      "mpn": "0603CG390J500NT",
+      "lcscId": "C1666",
+      "package": "0603"
+    },
+    "C5": {
+      "refdes": "C5",
+      "role": "Cout",
+      "itemId": "item_c5",
+      "bindingHash": "fbf59c6bde4273c0b3852d34cbd09b93049ec06a23640f67a70959f2fb74cbc3",
+      "manufacturer": "TORCH",
+      "mpn": "CC1210X7R25V226MN",
+      "lcscId": "C53084530",
+      "package": "1210"
+    },
+    "C6": {
+      "refdes": "C6",
+      "role": "Cff",
+      "itemId": "item_c6",
+      "bindingHash": "21103435b1a1eceae3789efd86f88f2edf385494711855d553cd1ea69903a8cd",
+      "manufacturer": "FH",
+      "mpn": "0603CG390J500NT",
+      "lcscId": "C1666",
+      "package": "0603"
+    },
+    "L1": {
+      "refdes": "L1",
+      "role": "L",
+      "itemId": "item_l1",
+      "bindingHash": "1b4616dcaca3eb85342e1de5af3d246cafa171213239b23faa45d557f361f7a2",
+      "manufacturer": "Chilisin",
+      "mpn": "SSL1306T-470M-N",
+      "lcscId": "C329892",
+      "package": "SMD"
+    },
+    "R1": {
+      "refdes": "R1",
+      "role": "Rtop",
+      "itemId": "item_r1",
+      "bindingHash": "67b09879e836b442b84b2813b95462e8d3439edf43651439aa77e6ca2f9da959",
+      "manufacturer": "RESI",
+      "mpn": "PTFR0805A100KN9",
+      "lcscId": "C19679999",
+      "package": "0805"
+    },
+    "R2": {
+      "refdes": "R2",
+      "role": "Rbottom",
+      "itemId": "item_r2",
+      "bindingHash": "4e02ad4a38494fc8e5f427eef8a2964837e751fa4f324145e5f013957b8f53aa",
+      "manufacturer": "PANASONIC",
+      "mpn": "ERA-3VRW1402V",
+      "lcscId": "C1863104",
+      "package": "0603"
+    },
+    "R3": {
+      "refdes": "R3",
+      "role": "Rtrim",
+      "itemId": "item_r3",
+      "bindingHash": "fef7c09e0436b00391246d88ee3d906408c22cac779ffd98b26520a4324d8547",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0805WRB073K4L",
+      "lcscId": "C3936603",
+      "package": "0805"
+    },
+    "U1": {
+      "refdes": "U1",
+      "role": "IC",
+      "itemId": "item_u1",
+      "bindingHash": "793e542c83ea1b4f927c8179e1c3bbcb4e2d356577cc733891417e040bfcef6f",
+      "manufacturer": "TI",
+      "mpn": "TPS54202DDCR",
+      "lcscId": "C191884",
+      "package": "SOT-23-6"
+    }
+  },
+  "layout": {
+    "kind": "LIBRARY_LAYOUT_ONLY",
+    "selectionId": "sel_b6aefff37968955d87f1fe60d606df5b",
+    "snapshotHash": "08c5d80ed6226c057d0a65b02570dd3e2ca705c7e026da34c94b48ee1b3d1df1",
+    "unit": "LIBRARY_RAW",
+    "grid": 5,
+    "parts": [
+      {
+        "ref": "U1",
+        "symbol": "b165a9c6cae8402ba7229c917864be5a",
+        "geometryHash": "1bf32ab4531a937a588f17d0eccadaaaf27f906ff46e8ee8915f8fbdc65d074c",
+        "cx": 135,
+        "cy": 50,
+        "body": {
+          "x": 95,
+          "y": 30,
+          "width": 80,
+          "height": 40
+        },
+        "pins": [
+          {
+            "endpoint": "U1.1",
+            "name": "GND",
+            "net": "GND",
+            "side": "left",
+            "x": 85,
+            "y": 40,
+            "endX": 70
+          },
+          {
+            "endpoint": "U1.2",
+            "name": "SW",
+            "net": "N_BUCK_SW",
+            "side": "left",
+            "x": 85,
+            "y": 50,
+            "endX": 70
+          },
+          {
+            "endpoint": "U1.3",
+            "name": "VIN",
+            "net": "VIN",
+            "side": "left",
+            "x": 85,
+            "y": 60,
+            "endX": 70
+          },
+          {
+            "endpoint": "U1.4",
+            "name": "FB",
+            "net": "N_BUCK_FB",
+            "side": "right",
+            "x": 185,
+            "y": 60,
+            "endX": 200
+          },
+          {
+            "endpoint": "U1.5",
+            "name": "EN",
+            "net": "NC",
+            "side": "right",
+            "x": 185,
+            "y": 50,
+            "endX": null
+          },
+          {
+            "endpoint": "U1.6",
+            "name": "BOOT",
+            "net": "N_BUCK_BOOT",
+            "side": "right",
+            "x": 185,
+            "y": 40,
+            "endX": 200
+          }
+        ]
+      },
+      {
+        "ref": "L1",
+        "symbol": "30ccf4c038be4e8a819aa3e046948995",
+        "geometryHash": "8851788953108e47bc5e7abc5fd759fd20875259ad49fc4c61a11907d96a866b",
+        "cx": 405,
+        "cy": 50,
+        "body": {
+          "x": 387.5996925091981,
+          "y": 49.554678677551856,
+          "width": 34.5830481252429,
+          "height": 5.278225035447834
+        },
+        "pins": [
+          {
+            "endpoint": "L1.2",
+            "name": "2",
+            "net": "VOUT",
+            "side": "right",
+            "x": 425,
+            "y": 50,
+            "endX": 470
+          },
+          {
+            "endpoint": "L1.1",
+            "name": "1",
+            "net": "N_BUCK_SW",
+            "side": "left",
+            "x": 385,
+            "y": 50,
+            "endX": 340
+          }
+        ]
+      },
+      {
+        "ref": "C1",
+        "symbol": "2752cf2870b14e1083cf221f3e54f2ff",
+        "geometryHash": "70b15609c100e4ec1d9315505e57ce5d9a348e7b75511866839f5029c46e3f83",
+        "cx": 135,
+        "cy": 135,
+        "body": {
+          "x": 124.5,
+          "y": 126.5,
+          "width": 21.0,
+          "height": 17.0
+        },
+        "pins": [
+          {
+            "endpoint": "C1.1",
+            "name": "1",
+            "net": "VIN",
+            "side": "left",
+            "x": 115,
+            "y": 135,
+            "endX": 70
+          },
+          {
+            "endpoint": "C1.2",
+            "name": "2",
+            "net": "GND",
+            "side": "right",
+            "x": 155,
+            "y": 135,
+            "endX": 200
+          }
+        ]
+      },
+      {
+        "ref": "C2",
+        "symbol": "2752cf2870b14e1083cf221f3e54f2ff",
+        "geometryHash": "70b15609c100e4ec1d9315505e57ce5d9a348e7b75511866839f5029c46e3f83",
+        "cx": 405,
+        "cy": 135,
+        "body": {
+          "x": 394.5,
+          "y": 126.5,
+          "width": 21.0,
+          "height": 17.0
+        },
+        "pins": [
+          {
+            "endpoint": "C2.1",
+            "name": "1",
+            "net": "VOUT",
+            "side": "left",
+            "x": 385,
+            "y": 135,
+            "endX": 340
+          },
+          {
+            "endpoint": "C2.2",
+            "name": "2",
+            "net": "GND",
+            "side": "right",
+            "x": 425,
+            "y": 135,
+            "endX": 470
+          }
+        ]
+      },
+      {
+        "ref": "C3",
+        "symbol": "061a2c804ac94030b09af596bddca03c",
+        "geometryHash": "e719ad39176f312bd9aed384d2e5c97d5c853445d658671f1a3ebd051418f4ed",
+        "cx": 135,
+        "cy": 220,
+        "body": {
+          "x": 124.5,
+          "y": 211.5,
+          "width": 21.0,
+          "height": 17.0
+        },
+        "pins": [
+          {
+            "endpoint": "C3.1",
+            "name": "1",
+            "net": "N_BUCK_BOOT",
+            "side": "left",
+            "x": 115,
+            "y": 220,
+            "endX": 70
+          },
+          {
+            "endpoint": "C3.2",
+            "name": "2",
+            "net": "N_BUCK_SW",
+            "side": "right",
+            "x": 155,
+            "y": 220,
+            "endX": 200
+          }
+        ]
+      },
+      {
+        "ref": "C4",
+        "symbol": "cb32b6eb785a463080aff40dd8bcb301",
+        "geometryHash": "077e3834807443572f7993bd2075d80b8fb57a96aa683d1d112934b8d2dc4477",
+        "cx": 405,
+        "cy": 305,
+        "body": {
+          "x": 399.5,
+          "y": 296.5,
+          "width": 11.0,
+          "height": 17.0
+        },
+        "pins": [
+          {
+            "endpoint": "C4.1",
+            "name": "1",
+            "net": "VOUT",
+            "side": "left",
+            "x": 390,
+            "y": 305,
+            "endX": 340
+          },
+          {
+            "endpoint": "C4.2",
+            "name": "2",
+            "net": "N_BUCK_FB",
+            "side": "right",
+            "x": 420,
+            "y": 305,
+            "endX": 470
+          }
+        ]
+      },
+      {
+        "ref": "R1",
+        "symbol": "3bfe7e45e3864f9383f9059d632dc3cd",
+        "geometryHash": "643e0cf17c8d1eec4870f00ff89376f5b1d74456956aadd58c9d064c6937fa8a",
+        "cx": 675,
+        "cy": 50,
+        "body": {
+          "x": 665,
+          "y": 45,
+          "width": 20,
+          "height": 10
+        },
+        "pins": [
+          {
+            "endpoint": "R1.2",
+            "name": "2",
+            "net": "N_BUCK_FB_MID",
+            "side": "right",
+            "x": 695,
+            "y": 50,
+            "endX": 740
+          },
+          {
+            "endpoint": "R1.1",
+            "name": "1",
+            "net": "VOUT",
+            "side": "left",
+            "x": 655,
+            "y": 50,
+            "endX": 610
+          }
+        ]
+      },
+      {
+        "ref": "R2",
+        "symbol": "d0cf65aaa155418eb910da31c2ea7b9f",
+        "geometryHash": "76e516e61d04b9314fbdfffa235a9e4af3053fbe16573c651001a4476a845d4a",
+        "cx": 675,
+        "cy": 220,
+        "body": {
+          "x": 665,
+          "y": 215,
+          "width": 20,
+          "height": 10
+        },
+        "pins": [
+          {
+            "endpoint": "R2.2",
+            "name": "2",
+            "net": "GND",
+            "side": "right",
+            "x": 695,
+            "y": 220,
+            "endX": 740
+          },
+          {
+            "endpoint": "R2.1",
+            "name": "1",
+            "net": "N_BUCK_FB",
+            "side": "left",
+            "x": 655,
+            "y": 220,
+            "endX": 610
+          }
+        ]
+      },
+      {
+        "ref": "R3",
+        "symbol": "a59cac53d1924ae58f14ea83cab1bd83",
+        "geometryHash": "7a5cdfcd569508bae78c40c9eb2145a5f6abbd5809e60ca90092b3df48e37e2f",
+        "cx": 675,
+        "cy": 135,
+        "body": {
+          "x": 665,
+          "y": 130,
+          "width": 20,
+          "height": 10
+        },
+        "pins": [
+          {
+            "endpoint": "R3.2",
+            "name": "2",
+            "net": "N_BUCK_FB",
+            "side": "right",
+            "x": 695,
+            "y": 135,
+            "endX": 740
+          },
+          {
+            "endpoint": "R3.1",
+            "name": "1",
+            "net": "N_BUCK_FB_MID",
+            "side": "left",
+            "x": 655,
+            "y": 135,
+            "endX": 610
+          }
+        ]
+      },
+      {
+        "ref": "C5",
+        "symbol": "2752cf2870b14e1083cf221f3e54f2ff",
+        "geometryHash": "70b15609c100e4ec1d9315505e57ce5d9a348e7b75511866839f5029c46e3f83",
+        "cx": 405,
+        "cy": 220,
+        "body": {
+          "x": 394.5,
+          "y": 211.5,
+          "width": 21.0,
+          "height": 17.0
+        },
+        "pins": [
+          {
+            "endpoint": "C5.1",
+            "name": "1",
+            "net": "VOUT",
+            "side": "left",
+            "x": 385,
+            "y": 220,
+            "endX": 340
+          },
+          {
+            "endpoint": "C5.2",
+            "name": "2",
+            "net": "GND",
+            "side": "right",
+            "x": 425,
+            "y": 220,
+            "endX": 470
+          }
+        ]
+      },
+      {
+        "ref": "C6",
+        "symbol": "cb32b6eb785a463080aff40dd8bcb301",
+        "geometryHash": "077e3834807443572f7993bd2075d80b8fb57a96aa683d1d112934b8d2dc4477",
+        "cx": 675,
+        "cy": 305,
+        "body": {
+          "x": 669.5,
+          "y": 296.5,
+          "width": 11.0,
+          "height": 17.0
+        },
+        "pins": [
+          {
+            "endpoint": "C6.1",
+            "name": "1",
+            "net": "VOUT",
+            "side": "left",
+            "x": 660,
+            "y": 305,
+            "endX": 610
+          },
+          {
+            "endpoint": "C6.2",
+            "name": "2",
+            "net": "N_BUCK_FB",
+            "side": "right",
+            "x": 690,
+            "y": 305,
+            "endX": 740
+          }
+        ]
+      }
+    ]
+  },
+  "canWrite": false
+}

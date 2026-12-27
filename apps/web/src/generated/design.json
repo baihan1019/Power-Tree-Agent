@@ -1,0 +1,894 @@
+{
+  "$defs": {
+    "DesignPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trace"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "id": {
+          "default": "policy_m1",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "maxBudgetIterations": {
+          "default": 20,
+          "title": "Maxbudgetiterations",
+          "type": "integer"
+        },
+        "maxCandidatesPerRole": {
+          "default": 50,
+          "title": "Maxcandidatesperrole",
+          "type": "integer"
+        },
+        "maxCombinations": {
+          "default": 10000,
+          "title": "Maxcombinations",
+          "type": "integer"
+        },
+        "maxHealAttempts": {
+          "default": 3,
+          "title": "Maxhealattempts",
+          "type": "integer"
+        },
+        "maxQueryAttempts": {
+          "default": 3,
+          "title": "Maxqueryattempts",
+          "type": "integer"
+        },
+        "purchaseRegion": {
+          "default": "CN",
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Purchaseregion",
+          "type": "string"
+        },
+        "requiredChecks": {
+          "default": [
+            "INPUT",
+            "V1",
+            "V2",
+            "BOM",
+            "V3",
+            "SAFETY",
+            "V4"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Requiredchecks",
+          "type": "array"
+        },
+        "requiredScenarios": {
+          "default": [
+            "sc_sweep"
+          ],
+          "items": {
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Requiredscenarios",
+          "type": "array"
+        },
+        "simulationRequired": {
+          "default": true,
+          "title": "Simulationrequired",
+          "type": "boolean"
+        },
+        "stockTtlSeconds": {
+          "default": 86400,
+          "title": "Stockttlseconds",
+          "type": "integer"
+        },
+        "version": {
+          "default": "1.0.0",
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "title": "DesignPolicy",
+      "type": "object"
+    },
+    "Edge": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/Port"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "to": {
+          "$ref": "#/$defs/Port"
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "to"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "capturedAt": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$",
+          "title": "Capturedat",
+          "type": "string"
+        },
+        "hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Hash",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "USER_INPUT",
+          "title": "Kind",
+          "type": "string"
+        },
+        "locator": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "revision": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Section"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "locator",
+        "revision",
+        "section",
+        "hash",
+        "capturedAt"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Input": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "SOURCE",
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "sourceId": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Sourceid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "sourceId"
+      ],
+      "title": "Input",
+      "type": "object"
+    },
+    "Load": {
+      "additionalProperties": false,
+      "properties": {
+        "continuous": {
+          "$ref": "#/$defs/Q"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "light": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Q"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lowNoise": {
+          "title": "Lownoise",
+          "type": "boolean"
+        },
+        "peak": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Q"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "peakDuration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Q"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ripplePp": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Q"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "step": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Step"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tolerance": {
+          "maxLength": 84,
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "title": "Tolerance",
+          "type": "string"
+        },
+        "voltage": {
+          "$ref": "#/$defs/Q"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "voltage",
+        "tolerance",
+        "ripplePp",
+        "light",
+        "continuous",
+        "peak",
+        "peakDuration",
+        "step",
+        "lowNoise"
+      ],
+      "title": "Load",
+      "type": "object"
+    },
+    "PartLock": {
+      "additionalProperties": false,
+      "properties": {
+        "lcscId": {
+          "anyOf": [
+            {
+              "pattern": "^C[1-9][0-9]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lcscid"
+        },
+        "manufacturer": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Manufacturer",
+          "type": "string"
+        },
+        "mpn": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Mpn",
+          "type": "string"
+        },
+        "nodeId": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Nodeid",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "role": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "nodeId",
+        "role",
+        "manufacturer",
+        "mpn",
+        "lcscId",
+        "reason"
+      ],
+      "title": "PartLock",
+      "type": "object"
+    },
+    "Port": {
+      "additionalProperties": false,
+      "properties": {
+        "nodeId": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Nodeid",
+          "type": "string"
+        },
+        "port": {
+          "enum": [
+            "IN",
+            "OUT"
+          ],
+          "title": "Port",
+          "type": "string"
+        }
+      },
+      "required": [
+        "nodeId",
+        "port"
+      ],
+      "title": "Port",
+      "type": "object"
+    },
+    "PowerTree": {
+      "additionalProperties": false,
+      "properties": {
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/Edge"
+          },
+          "title": "Edges",
+          "type": "array"
+        },
+        "nodes": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "BOOST": "#/$defs/Stage",
+                "BUCK": "#/$defs/Stage",
+                "LDO": "#/$defs/Stage",
+                "LOAD": "#/$defs/Sink",
+                "RAIL": "#/$defs/Rail",
+                "SOURCE": "#/$defs/Input"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Input"
+              },
+              {
+                "$ref": "#/$defs/Stage"
+              },
+              {
+                "$ref": "#/$defs/Rail"
+              },
+              {
+                "$ref": "#/$defs/Sink"
+              }
+            ]
+          },
+          "title": "Nodes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "title": "PowerTree",
+      "type": "object"
+    },
+    "Q": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 84,
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Q",
+      "type": "object"
+    },
+    "Rail": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "RAIL",
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "netName": {
+          "pattern": "^[A-Z][A-Z0-9_]{0,47}$",
+          "title": "Netname",
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/$defs/Q"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "netName",
+        "target"
+      ],
+      "title": "Rail",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "properties": {
+        "max": {
+          "$ref": "#/$defs/Q"
+        },
+        "min": {
+          "$ref": "#/$defs/Q"
+        },
+        "nominal": {
+          "$ref": "#/$defs/Q"
+        }
+      },
+      "required": [
+        "min",
+        "nominal",
+        "max"
+      ],
+      "title": "Range",
+      "type": "object"
+    },
+    "RequirementSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "allowedPackages": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowedpackages",
+          "type": "array"
+        },
+        "ambient": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "boards": {
+          "exclusiveMinimum": 0,
+          "title": "Boards",
+          "type": "integer"
+        },
+        "constraints": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "currentReserve": {
+          "anyOf": [
+            {
+              "maxLength": 84,
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Currentreserve"
+        },
+        "loads": {
+          "items": {
+            "$ref": "#/$defs/Load"
+          },
+          "minItems": 1,
+          "title": "Loads",
+          "type": "array"
+        },
+        "missing": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "objectives": {
+          "items": {
+            "enum": [
+              "COST",
+              "EFFICIENCY",
+              "PART_COUNT",
+              "MIN_MARGIN"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Objectives",
+          "type": "array"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "traces": {
+          "items": {
+            "$ref": "#/$defs/Trace"
+          },
+          "minItems": 1,
+          "title": "Traces",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source",
+        "loads",
+        "ambient",
+        "currentReserve",
+        "boards",
+        "objectives",
+        "allowedPackages",
+        "constraints",
+        "traces",
+        "missing"
+      ],
+      "title": "RequirementSpec",
+      "type": "object"
+    },
+    "Sink": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "LOAD",
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "loadId": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Loadid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "loadId"
+      ],
+      "title": "Sink",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "continuousLimit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Q"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "peakDuration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Q"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "peakLimit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Q"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "voltage": {
+          "$ref": "#/$defs/Range"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "voltage",
+        "continuousLimit",
+        "peakLimit",
+        "peakDuration"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Stage": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "BUCK",
+            "BOOST",
+            "LDO"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "profileId": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Profileid"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "profileId"
+      ],
+      "title": "Stage",
+      "type": "object"
+    },
+    "Step": {
+      "additionalProperties": false,
+      "properties": {
+        "fall": {
+          "$ref": "#/$defs/Q"
+        },
+        "high": {
+          "$ref": "#/$defs/Q"
+        },
+        "hold": {
+          "$ref": "#/$defs/Q"
+        },
+        "low": {
+          "$ref": "#/$defs/Q"
+        },
+        "maxDeviation": {
+          "maxLength": 84,
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "title": "Maxdeviation",
+          "type": "string"
+        },
+        "recovery": {
+          "$ref": "#/$defs/Q"
+        },
+        "rise": {
+          "$ref": "#/$defs/Q"
+        }
+      },
+      "required": [
+        "low",
+        "high",
+        "rise",
+        "fall",
+        "hold",
+        "maxDeviation",
+        "recovery"
+      ],
+      "title": "Step",
+      "type": "object"
+    },
+    "Trace": {
+      "additionalProperties": false,
+      "properties": {
+        "confirmed": {
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "evidenceId": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Evidenceid"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Note"
+        },
+        "origin": {
+          "enum": [
+            "USER",
+            "POLICY",
+            "UNKNOWN"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "origin",
+        "evidenceId",
+        "note",
+        "confirmed"
+      ],
+      "title": "Trace",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "minItems": 1,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "locks": {
+      "items": {
+        "$ref": "#/$defs/PartLock"
+      },
+      "title": "Locks",
+      "type": "array"
+    },
+    "policy": {
+      "$ref": "#/$defs/DesignPolicy"
+    },
+    "requirements": {
+      "$ref": "#/$defs/RequirementSpec"
+    },
+    "tree": {
+      "$ref": "#/$defs/PowerTree"
+    }
+  },
+  "required": [
+    "requirements",
+    "tree",
+    "policy",
+    "locks",
+    "evidence"
+  ],
+  "title": "DesignInput",
+  "type": "object"
+}

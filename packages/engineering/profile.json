@@ -1,0 +1,642 @@
+{
+  "id": "ti_tps54202ddcr",
+  "version": "0.2.0",
+  "manufacturer": "Texas Instruments",
+  "mpn": "TPS54202DDCR",
+  "package": "DDC SOT-23-6",
+  "mode": "peak current, Eco pulse skip, internal compensation, EN float",
+  "topology": "BUCK",
+  "output": "ADJUSTABLE",
+  "specs": [
+    {
+      "key": "vinOperating",
+      "min": {
+        "value": "4.5",
+        "unit": "V"
+      },
+      "typ": null,
+      "max": {
+        "value": "28",
+        "unit": "V"
+      },
+      "basis": "RECOMMENDED",
+      "condition": "§5.3",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "vinAbsolute",
+      "min": {
+        "value": "-0.3",
+        "unit": "V"
+      },
+      "typ": null,
+      "max": {
+        "value": "30",
+        "unit": "V"
+      },
+      "basis": "ABS_MAX",
+      "condition": "§5.1",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "enAbsolute",
+      "min": {
+        "value": "-0.3",
+        "unit": "V"
+      },
+      "typ": null,
+      "max": {
+        "value": "7",
+        "unit": "V"
+      },
+      "basis": "ABS_MAX",
+      "condition": "§5.1",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "fbAbsolute",
+      "min": {
+        "value": "-0.3",
+        "unit": "V"
+      },
+      "typ": null,
+      "max": {
+        "value": "7",
+        "unit": "V"
+      },
+      "basis": "ABS_MAX",
+      "condition": "§5.1",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "bootSwAbsolute",
+      "min": {
+        "value": "-0.3",
+        "unit": "V"
+      },
+      "typ": null,
+      "max": {
+        "value": "7",
+        "unit": "V"
+      },
+      "basis": "ABS_MAX",
+      "condition": "§5.1",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "swAbsolute",
+      "min": {
+        "value": "-0.3",
+        "unit": "V"
+      },
+      "typ": null,
+      "max": {
+        "value": "30",
+        "unit": "V"
+      },
+      "basis": "ABS_MAX",
+      "condition": "§5.1 DC",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "tjAbsolute",
+      "min": {
+        "value": "-40",
+        "unit": "degC"
+      },
+      "typ": null,
+      "max": {
+        "value": "150",
+        "unit": "degC"
+      },
+      "basis": "ABS_MAX",
+      "condition": "§5.1",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "tjLimit",
+      "min": {
+        "value": "-40",
+        "unit": "degC"
+      },
+      "typ": null,
+      "max": {
+        "value": "125",
+        "unit": "degC"
+      },
+      "basis": "RECOMMENDED",
+      "condition": "§5.3",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "thetaJA",
+      "min": null,
+      "typ": {
+        "value": "118.6",
+        "unit": "K/W"
+      },
+      "max": null,
+      "basis": "TYPICAL",
+      "condition": "§5.4 DDC standard",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "thetaEvm",
+      "min": null,
+      "typ": {
+        "value": "57.2",
+        "unit": "K/W"
+      },
+      "max": null,
+      "basis": "TYPICAL",
+      "condition": "§5.4 EVM only",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "ioutLimit",
+      "min": null,
+      "typ": null,
+      "max": {
+        "value": "2",
+        "unit": "A"
+      },
+      "basis": "RECOMMENDED",
+      "condition": "p1 continuous",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "vref",
+      "min": {
+        "value": "0.581",
+        "unit": "V"
+      },
+      "typ": {
+        "value": "0.596",
+        "unit": "V"
+      },
+      "max": {
+        "value": "0.611",
+        "unit": "V"
+      },
+      "basis": "GUARANTEED",
+      "condition": "§5.5 VIN=12V Tj=-40..125°C VIN=4.5..28V unless stated; typ informational",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "fs",
+      "min": {
+        "value": "390000",
+        "unit": "Hz"
+      },
+      "typ": {
+        "value": "500000",
+        "unit": "Hz"
+      },
+      "max": {
+        "value": "630000",
+        "unit": "Hz"
+      },
+      "basis": "GUARANTEED",
+      "condition": "§5.5 center Tj=-40..125°C VIN=4.5..28V unless stated; typ informational",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "switchLimit",
+      "min": {
+        "value": "2.5",
+        "unit": "A"
+      },
+      "typ": {
+        "value": "3.2",
+        "unit": "A"
+      },
+      "max": {
+        "value": "3.9",
+        "unit": "A"
+      },
+      "basis": "GUARANTEED",
+      "condition": "§5.5 HS peak Tj=-40..125°C VIN=4.5..28V unless stated; typ informational",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "valleyLimit",
+      "min": {
+        "value": "2",
+        "unit": "A"
+      },
+      "typ": {
+        "value": "3",
+        "unit": "A"
+      },
+      "max": {
+        "value": "4.3",
+        "unit": "A"
+      },
+      "basis": "GUARANTEED",
+      "condition": "§5.5 LS source Tj=-40..125°C VIN=4.5..28V unless stated; typ informational",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "uvloRise",
+      "min": {
+        "value": "3.9",
+        "unit": "V"
+      },
+      "typ": {
+        "value": "4.2",
+        "unit": "V"
+      },
+      "max": {
+        "value": "4.4",
+        "unit": "V"
+      },
+      "basis": "GUARANTEED",
+      "condition": "§5.5 Tj=-40..125°C VIN=4.5..28V unless stated; typ informational",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "uvloFall",
+      "min": {
+        "value": "3.4",
+        "unit": "V"
+      },
+      "typ": {
+        "value": "3.7",
+        "unit": "V"
+      },
+      "max": {
+        "value": "3.9",
+        "unit": "V"
+      },
+      "basis": "GUARANTEED",
+      "condition": "§5.5 Tj=-40..125°C VIN=4.5..28V unless stated; typ informational",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "enRise",
+      "min": null,
+      "typ": {
+        "value": "1.21",
+        "unit": "V"
+      },
+      "max": {
+        "value": "1.28",
+        "unit": "V"
+      },
+      "basis": "GUARANTEED",
+      "condition": "§5.5 Tj=-40..125°C VIN=4.5..28V unless stated; typ informational",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "enFall",
+      "min": {
+        "value": "1.1",
+        "unit": "V"
+      },
+      "typ": {
+        "value": "1.19",
+        "unit": "V"
+      },
+      "max": null,
+      "basis": "GUARANTEED",
+      "condition": "§5.5 Tj=-40..125°C VIN=4.5..28V unless stated; typ informational",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "iq",
+      "min": null,
+      "typ": {
+        "value": "0.000045",
+        "unit": "A"
+      },
+      "max": null,
+      "basis": "TYPICAL",
+      "condition": "§5.5 non-switching EN=5V FB=1V Tj=-40..125°C VIN=4.5..28V unless stated; typ informational",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "skip",
+      "min": null,
+      "typ": {
+        "value": "0.3",
+        "unit": "A"
+      },
+      "max": null,
+      "basis": "TYPICAL",
+      "condition": "§5.5 VIN=24V VO=5V L=15uH untested Tj=-40..125°C VIN=4.5..28V unless stated; typ informational",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "tonMin",
+      "min": null,
+      "typ": {
+        "value": "0.00000011",
+        "unit": "s"
+      },
+      "max": null,
+      "basis": "TYPICAL",
+      "condition": "§5.6 90%-90% 1A untested",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "softStart",
+      "min": null,
+      "typ": {
+        "value": "0.005",
+        "unit": "s"
+      },
+      "max": null,
+      "basis": "TYPICAL",
+      "condition": "§5.6",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "boot",
+      "min": null,
+      "typ": {
+        "value": "0.0000001",
+        "unit": "F"
+      },
+      "max": null,
+      "basis": "RECOMMENDED",
+      "condition": "§7.2.3.2 BOOT-SW ceramic",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "cinEffective",
+      "min": {
+        "value": "0.00001",
+        "unit": "F"
+      },
+      "typ": null,
+      "max": null,
+      "basis": "RECOMMENDED",
+      "condition": "§7.2.3.1 strictly greater",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    },
+    {
+      "key": "crossover",
+      "min": null,
+      "typ": null,
+      "max": {
+        "value": "40000",
+        "unit": "Hz"
+      },
+      "basis": "RECOMMENDED",
+      "condition": "§7.2.3.5.2 strict low ESR without C6",
+      "curve": null,
+      "evidenceId": "ev_ti"
+    }
+  ],
+  "pins": [
+    {
+      "number": "1",
+      "name": "GND",
+      "role": "GND",
+      "pad": "1",
+      "ncAllowed": false
+    },
+    {
+      "number": "2",
+      "name": "SW",
+      "role": "SW",
+      "pad": "2",
+      "ncAllowed": false
+    },
+    {
+      "number": "3",
+      "name": "VIN",
+      "role": "VIN",
+      "pad": "3",
+      "ncAllowed": false
+    },
+    {
+      "number": "4",
+      "name": "FB",
+      "role": "FB",
+      "pad": "4",
+      "ncAllowed": false
+    },
+    {
+      "number": "5",
+      "name": "EN",
+      "role": "EN",
+      "pad": "5",
+      "ncAllowed": true
+    },
+    {
+      "number": "6",
+      "name": "BOOT",
+      "role": "BOOT",
+      "pad": "6",
+      "ncAllowed": false
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_ti",
+      "kind": "MANUAL",
+      "locator": "https://www.ti.com/lit/ds/symlink/tps54202.pdf",
+      "revision": "SLVSD26C",
+      "section": "pp.3–5, 9–17",
+      "hash": "297fae8754121e09dd3290b748865282a7f594800d742e86f92dfcfc54b4deea",
+      "capturedAt": "2026-12-26T10:47:24.000Z"
+    }
+  ],
+  "review": "DRAFT",
+  "reviewer": null,
+  "reviewedAt": null,
+  "modelIds": [],
+  "template": {
+    "id": "template_tps54202",
+    "kind": "DeviceTemplate",
+    "hash": "63918346f1f16d5af9b51050e186fab813169edb5f0f296c87e228f2ee3e28b3"
+  },
+  "rules": [
+    {
+      "id": "tps54202_eq4",
+      "method": "buck_eq4",
+      "version": "1.0.0",
+      "evidenceId": "ev_ti",
+      "section": "§7.2.3 Eq 4",
+      "applicability": "CCM low ESR preview"
+    },
+    {
+      "id": "tps54202_eq5",
+      "method": "buck_eq5",
+      "version": "1.0.0",
+      "evidenceId": "ev_ti",
+      "section": "§7.2.3 Eq 5",
+      "applicability": "CCM low ESR preview"
+    },
+    {
+      "id": "tps54202_eq6",
+      "method": "buck_eq6",
+      "version": "1.0.0",
+      "evidenceId": "ev_ti",
+      "section": "§7.2.3 Eq 6",
+      "applicability": "CCM low ESR preview"
+    },
+    {
+      "id": "tps54202_eq7",
+      "method": "buck_eq7",
+      "version": "1.0.0",
+      "evidenceId": "ev_ti",
+      "section": "§7.2.3 Eq 7",
+      "applicability": "CCM low ESR preview"
+    },
+    {
+      "id": "tps54202_eq8",
+      "method": "buck_eq8",
+      "version": "1.0.0",
+      "evidenceId": "ev_ti",
+      "section": "§7.2.3 Eq 8",
+      "applicability": "CCM low ESR preview"
+    },
+    {
+      "id": "tps54202_eq9",
+      "method": "buck_eq9",
+      "version": "1.0.0",
+      "evidenceId": "ev_ti",
+      "section": "§7.2.3 Eq 9",
+      "applicability": "CCM low ESR preview"
+    },
+    {
+      "id": "tps54202_eq10",
+      "method": "buck_eq10",
+      "version": "1.0.0",
+      "evidenceId": "ev_ti",
+      "section": "§7.2.3 Eq 10",
+      "applicability": "CCM low ESR preview"
+    },
+    {
+      "id": "tps54202_eq11",
+      "method": "buck_eq11",
+      "version": "1.0.0",
+      "evidenceId": "ev_ti",
+      "section": "§7.2.3 Eq 11",
+      "applicability": "CCM low ESR preview"
+    },
+    {
+      "id": "tps54202_eq12",
+      "method": "buck_eq12",
+      "version": "1.0.0",
+      "evidenceId": "ev_ti",
+      "section": "§7.2.3 Eq 12",
+      "applicability": "CCM low ESR preview"
+    },
+    {
+      "id": "tps54202_eq13",
+      "method": "buck_eq13",
+      "version": "1.0.0",
+      "evidenceId": "ev_ti",
+      "section": "§7.2.3 Eq 13",
+      "applicability": "CCM low ESR preview"
+    },
+    {
+      "id": "tps54202_eq14",
+      "method": "buck_eq14",
+      "version": "1.0.0",
+      "evidenceId": "ev_ti",
+      "section": "§7.2.3 Eq 14",
+      "applicability": "CCM low ESR preview"
+    },
+    {
+      "id": "tps54202_eq15",
+      "method": "buck_eq15",
+      "version": "1.0.0",
+      "evidenceId": "ev_ti",
+      "section": "§7.2.3 Eq 15",
+      "applicability": "CCM low ESR preview"
+    },
+    {
+      "id": "tps54202_eq16",
+      "method": "buck_eq16",
+      "version": "1.0.0",
+      "evidenceId": "ev_ti",
+      "section": "§7.2.3 Eq 16",
+      "applicability": "CCM low ESR preview"
+    },
+    {
+      "id": "power_balance",
+      "method": "power_balance",
+      "version": "1.0.0",
+      "section": "§7.2.2 ideal",
+      "evidenceId": "ev_ti",
+      "applicability": "preview only"
+    },
+    {
+      "id": "buck_ccm",
+      "method": "buck_ccm",
+      "version": "1.0.0",
+      "section": "§7.2.3.5",
+      "evidenceId": "ev_ti",
+      "applicability": "preview only"
+    },
+    {
+      "id": "ti_timing",
+      "method": "ti_timing",
+      "version": "1.0.0",
+      "section": "§5.6",
+      "evidenceId": "ev_ti",
+      "applicability": "preview only"
+    },
+    {
+      "id": "ti_valley",
+      "method": "ti_valley",
+      "version": "1.0.0",
+      "section": "§6.3",
+      "evidenceId": "ev_ti",
+      "applicability": "preview only"
+    },
+    {
+      "id": "ti_stress",
+      "method": "ti_stress",
+      "version": "1.0.0",
+      "section": "§5.5",
+      "evidenceId": "ev_ti",
+      "applicability": "preview only"
+    },
+    {
+      "id": "ti_boot",
+      "method": "ti_boot",
+      "version": "1.0.0",
+      "section": "§7.2.3.2",
+      "evidenceId": "ev_ti",
+      "applicability": "preview only"
+    },
+    {
+      "id": "copper",
+      "method": "copper",
+      "version": "1.0.0",
+      "section": "§7.2.3.5",
+      "evidenceId": "ev_ti",
+      "applicability": "preview only"
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+import hashlib
+import json
+import os
+import secrets
+import sqlite3
+import unicodedata
+import uuid
+from contextlib import closing
+from datetime import UTC, datetime
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, Response, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+
+from packages.contracts import Create, DesignPolicy, FormDraft, Input, Model, Sink
+from packages.contracts import DesignInput as Design
+from packages.engineering import CalculationResult, inspect_buck
+
+
+def now():
+    return datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
+def uid():
+    return "id_" + uuid.uuid4().hex
+
+
+def digest(x):
+    return hashlib.sha256(
+        unicodedata.normalize(
+            "NFC", json.dumps(x, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        ).encode()
+    ).hexdigest()
+
+
+def db():
+    root = Path(os.getenv("PT_HOME", Path(os.getenv("LOCALAPPDATA", "work")) / "PowerTreeAgent"))
+    root.mkdir(parents=True, exist_ok=True)
+    c = sqlite3.connect(root / "state.sqlite3", timeout=8)
+    c.execute("pragma foreign_keys=on")
+    if c.execute("pragma user_version").fetchone()[0] > 1:
+        c.close()
+        raise HTTPException(409, "NEWER_DATABASE")
+    if c.execute("pragma user_version").fetchone()[0] == 0:
+        c.executescript("""BEGIN IMMEDIATE;
+  create table if not exists projects(id text primary key, data text, draft text);
+  create table if not exists events(seq integer primary key, pid text references projects(id), data text);
+  create table if not exists revisions(pid text references projects(id), rev integer, data text, primary key(pid,rev));
+  create table if not exists requests(k text primary key,h text,body text);
+  pragma user_version=1;
+  COMMIT;""")
+    return c
+
+
+app = FastAPI(title="Power Tree • M3", version="1.0.0")
+prefix = "/api/v1"
+p = prefix + "/projects"
+token = secrets.token_hex(32)
+
+
+def error(code, status=422, msg=None):
+    return JSONResponse(
+        {
+            "requestId": uid(),
+            "code": code,
+            "message": msg or code,
+            "retryable": False,
+            "currentRevision": None,
+            "issues": [
+                {
+                    "id": uid(),
+                    "code": code,
+                    "level": "ERROR",
+                    "verdict": "FAIL",
+                    "gate": "INPUT",
+                    "blocking": True,
+                    "nodeId": None,
+                    "edgeId": None,
+                    "itemId": None,
+                    "instanceId": None,
+                    "cornerId": None,
+                    "path": "",
+                    "actual": None,
+                    "criterion": None,
+                    "message": msg or code,
+                    "remedy": "检查输入并重新加载",
+                    "evidenceIds": [],
+                    "repair": None,
+                }
+            ],
+        },
+        status,
+    )
+
+
+@app.exception_handler(HTTPException)
+async def fail(req, e):
+    return error(e.detail, e.status_code)
+
+
+@app.exception_handler(RequestValidationError)
+async def bad(req, e):
+    a = e.errors()[0]
+    code = next((x for x in ["GRAPH_CYCLE", "UNIT_MISMATCH"] if x in a["msg"]), "SCHEMA_INVALID")
+    return error(code, 422, str(a["loc"]) + " " + a["msg"])
+
+
+def unique(pairs):
+    d = dict(pairs)
+    if len(d) != len(pairs):
+        raise ValueError()
+    return d
+
+
+@app.middleware("http")
+async def guard(req: Request, call_next):
+    host = req.headers.get("host", "")
+    if host.split(":")[0] not in ("127.0.0.1", "localhost", "testserver"):
+        return error("HOST_DENIED", 403)
+    if req.url.path.endswith(("/writes", "/approvals", "/targets", "/jobs")):
+        return error("OWNERSHIP_DENIED", 403)
+    if req.method not in ("HEAD", "GET"):
+        if req.headers.get("origin") != "http://" + host or req.headers.get("x-pt-token") != token:
+            return error("ACCESS_DENIED", 403)
+        if not req.headers.get("idempotency-key"):
+            return error("MISSING_KEY", 428)
+        try:
+            json.loads(await req.body(), object_pairs_hook=unique)
+        except (ValueError, RecursionError):
+            return error("SCHEMA_INVALID", 400)
+    return await call_next(req)
+
+
+@app.post(prefix + "/buck/preview", response_model=CalculationResult)
+def preview(obj: Design):
+    return inspect_buck(obj)
+
+
+class TreeStudy(Model):
+    fields: dict[str, str]
+    lock: str
+
+
+class TreeExcerpt(Model):
+    text: str
+
+
+@app.post(prefix + "/tree/extract")
+def tree_extract(obj: TreeExcerpt):
+    from packages.planner.tree import parse
+
+    try:
+        return {"fields": parse(obj.text), "provider": "LOCAL_RULES"}
+    except ValueError:
+        return error("REQUIREMENTS_FORMAT")
+
+
+@app.post(prefix + "/tree/study")
+def tree_study(obj: TreeStudy):
+    from packages.planner.tree import solve
+
+    try:
+        from packages.circuit_ir.schematic import draw
+
+        result = solve(obj.fields, obj.lock)
+        for candidate in result["candidates"]:
+            candidate["schematic"] = draw(candidate)
+        return result
+    except ValueError as exc:
+        return error(str(exc))
+
+
+@app.get(prefix + "/tree/waves")
+def tree_waves():
+    source = Path("docs/milestones/M5/simulation.json")
+    if not source.is_file():
+        return error("NO_SIMULATION", 404)
+    return json.loads(source.read_bytes())
+
+
+@app.post(prefix + "/buck/bom")
+def bom_preview(obj: Design):
+    from packages.components.service import view
+
+    try:
+        return view(obj)
+    except ValueError as exc:
+        return error("BOM_BLOCKED", 422, str(exc))
+
+
+class Measurements(Model):
+    design: Design
+    readings: str
+
+
+@app.post(prefix + "/buck/measurements")
+def check_measurements(obj: Measurements):
+    from packages.components.service import run
+
+    try:
+        return run(obj.design, revised=True, readings=obj.readings)[1]["bench"]
+    except ValueError as exc:
+        return error("MEASUREMENTS_BLOCKED", 422, str(exc))
+
+
+@app.get(prefix + "/session")
+def session():
+    return JSONResponse({"token": token}, headers={"Cache-Control": "no-store"})
+
+
+@app.get(prefix + "/capabilities")
+def capabilities():
+    from shutil import which
+
+    return [
+        {
+            "id": k,
+            "installed": bool(exe and which(exe)),
+            "version": None,
+            "connected": False,
+            "verified": False,
+            "checkedAt": now(),
+            "actions": [],
+            "reason": "仅在独立验收任务中探测",
+        }
+        for k, exe in [("lceda", "lceda-pro"), ("ngspice", "ngspice_con"), ("lcsc", None)]
+    ]
+
+
+@app.get(prefix + "/roots")
+def roots():
+    return []
+
+
+resources = {
+    "policy_m1": ("DesignPolicy", DesignPolicy().model_dump()),
+    "plan_m1": (
+        "TestPlan",
+        {
+            "id": "plan_m1",
+            "version": "1.0.0",
+            "referenceIds": [],
+            "scenarios": [
+                {
+                    "id": "sc_sweep",
+                    "kind": "STATIC",
+                    "stageIds": ["n_buck"],
+                    "cornerIds": [],
+                    "stimulus": {},
+                    "windows": [],
+                    "probes": [],
+                    "duration": None,
+                    "maxStep": None,
+                    "seed": None,
+                }
+            ],
+        },
+    ),
+}
+
+
+@app.get(prefix + "/library")
+def library():
+    def ref(k):
+        kind, obj = resources[k]
+        return {"kind": kind, "id": k, "hash": digest(obj)}
+
+    return {
+        "engineVersion": "0.1.0",
+        "profiles": [],
+        "policies": [ref("policy_m1")],
+        "plans": [ref("plan_m1")],
+        "providers": [],
+        "defaultPlanId": "plan_m1",
+        "defaultPolicyId": "policy_m1",
+    }
+
+
+@app.get(prefix + "/library/{rid}")
+def resource(rid: str):
+    if rid not in resources:
+        raise HTTPException(404, "NOT_FOUND")
+    kind, obj = resources[rid]
+    return {
+        "kind": kind,
+        "id": rid,
+        "schemaVersion": "1.0.0",
+        "projectId": "library",
+        "revision": 1,
+        "createdAt": "2026-12-26T00:00:00.000Z",
+        "producer": "m1",
+        "inputs": [],
+        "payloadHash": digest(obj),
+        "payload": obj,
+    }
+
+
+@app.get(p)
+def projects():
+    with closing(db()) as c:
+        return {
+            "items": [
+                json.loads(r[0])
+                for r in c.execute(
+                    "select data from projects order by json_extract(data,'$.updatedAt') desc"
+                )
+            ],
+            "nextCursor": None,
+        }
+
+
+def get(c, pid):
+    r = c.execute("select data,draft from projects where id=?", (pid,)).fetchone()
+    if not r:
+        raise HTTPException(404, "NOT_FOUND")
+    return json.loads(r[0]), json.loads(r[1] or "null")
+
+
+def write(req, obj, pid=None):
+    data = obj.model_dump(by_alias=True)
+    key = req.url.path + ":" + req.headers["idempotency-key"]
+    h = digest(data)
+    with closing(db()) as c, c:
+        c.execute("BEGIN IMMEDIATE")
+        old = c.execute("select h,body from requests where k=?", (key,)).fetchone()
+        if old:
+            if old[0] != h:
+                raise HTTPException(409, "IDEMPOTENCY_CONFLICT")
+            return json.loads(old[1])
+        if pid is None:
+            pid = uid()
+            project = {
+                "id": pid,
+                "name": obj.name,
+                "revision": 1,
+                "phase": "DRAFT",
+                "health": "OK",
+                "designId": None,
+                "reportId": None,
+                "latest": {},
+                "updatedAt": now(),
+            }
+            c.execute("insert into projects values(?,?,null)", (pid, json.dumps(project)))
+            result = project
+        else:
+            project, draft = get(c, pid)
+            rev = project["revision"]
+            if "if-match" not in req.headers and not (
+                isinstance(obj, FormDraft) and not draft and req.headers.get("if-none-match") == "*"
+            ):
+                raise HTTPException(428, "PRECONDITION_REQUIRED")
+            if isinstance(obj, FormDraft):
+                v = draft["draftRev"] if draft else 0
+                if (
+                    obj.draftRev != max(v, 1)
+                    or obj.baseRevision != rev
+                    or (
+                        req.headers.get("if-match") != f'"d{v}"'
+                        if v
+                        else req.headers.get("if-none-match") != "*"
+                    )
+                ):
+                    raise HTTPException(412, "REVISION_CONFLICT")
+                result = dict(data, draftRev=v + 1)
+                c.execute("update projects set draft=? where id=?", (json.dumps(result), pid))
+            else:
+                if req.headers.get("if-match") != f'"r{rev}"':
+                    raise HTTPException(412, "REVISION_CONFLICT")
+                if sorted(n.loadId for n in obj.tree.nodes if isinstance(n, Sink)) != sorted(
+                    l.id for l in obj.requirements.loads
+                ) or any(
+                    n.sourceId != obj.requirements.source.id
+                    for n in obj.tree.nodes
+                    if isinstance(n, Input)
+                ):
+                    raise HTTPException(422, "REFERENCE_INVALID")
+                doc = {
+                    "schemaVersion": "1.0.0",
+                    "id": uid(),
+                    "kind": "DesignInput",
+                    "projectId": pid,
+                    "revision": rev + 1,
+                    "createdAt": now(),
+                    "producer": "m1",
+                    "inputs": [],
+                    "payloadHash": h,
+                    "payload": data,
+                }
+                project.update(revision=rev + 1, designId=doc["id"], updatedAt=now())
+                project["latest"] = {"DesignInput": {"id": doc["id"], "hash": h, "kind": "DesignInput"}}
+                c.execute("insert into revisions values(?,?,?)", (pid, rev + 1, json.dumps(doc)))
+                c.execute("update projects set data=?,draft=null where id=?", (json.dumps(project), pid))
+                result = project
+        c.execute("insert into requests values(?,?,?)", (key, h, json.dumps(result)))
+        c.execute(
+            "insert into events(pid,data) values(?,?)",
+            (
+                pid,
+                json.dumps(
+                    {
+                        "projectId": pid,
+                        "revision": project["revision"],
+                        "at": now(),
+                        "type": "project.changed",
+                        "jobId": None,
+                        "state": None,
+                        "step": None,
+                        "progress": None,
+                        "artifact": None,
+                        "error": None,
+                    }
+                ),
+            ),
+        )
+        return result
+
+
+@app.post(p, status_code=201)
+def create(req: Request, obj: Create):
+    return write(req, obj)
+
+
+@app.get(p + "/{pid}")
+def project(pid: str, response: Response):
+    with closing(db()) as c:
+        value = get(c, pid)[0]
+        response.headers["ETag"] = f'"r{value["revision"]}"'
+        return value
+
+
+@app.get(p + "/{pid}/draft")
+def draft(pid: str, response: Response):
+    with closing(db()) as c:
+        value = get(c, pid)[1]
+        if not value:
+            return Response(status_code=204)
+        response.headers["ETag"] = f'"d{value["draftRev"]}"'
+        return value
+
+
+@app.put(p + "/{pid}/draft")
+def put_draft(pid: str, obj: FormDraft, req: Request):
+    return write(req, obj, pid)
+
+
+@app.put(p + "/{pid}/design")
+def design(pid: str, obj: Design, req: Request):
+    return write(req, obj, pid)
+
+
+@app.get(p + "/{pid}/design")
+def read(pid: str, response: Response):
+    with closing(db()) as c:
+        response.headers["ETag"] = f'"r{get(c, pid)[0]["revision"]}"'
+        r = c.execute(
+            "select data from revisions where pid=? and rev=?", (pid, get(c, pid)[0]["revision"])
+        ).fetchone()
+        return json.loads(r[0]) if r else Response(status_code=204)
+
+
+@app.get(p + "/{pid}/events")
+def events(pid: str, req: Request):
+    import asyncio
+
+    with closing(db()) as c:
+        get(c, pid)
+    if not req.headers.get("last-event-id", "0").isdigit():
+        raise HTTPException(400, "SCHEMA_INVALID")
+
+    async def stream():
+        seq = int(req.headers.get("last-event-id", 0))
+        while True:
+            with closing(db()) as c:
+                rows = c.execute(
+                    "select seq,data from events where pid=? and seq>? order by seq", (pid, seq)
+                ).fetchall()
+            for seq, s in rows:
+                yield f"id: {seq}\nevent: project.changed\ndata: {json.dumps(dict(json.loads(s), seq=seq))}\n\n"
+            yield ": heartbeat\n\n"
+            await asyncio.sleep(3)
+
+    return StreamingResponse(stream(), media_type="text/event-stream")
+
+
+if Path("apps/web/dist").exists():
+    app.mount("/", StaticFiles(directory="apps/web/dist", html=True))

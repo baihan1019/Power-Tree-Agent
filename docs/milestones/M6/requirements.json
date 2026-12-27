@@ -1,0 +1,12 @@
+{
+  "text": "输入 9-16V，5V 800mA，3.3V 120mA，12V 20mA",
+  "fields": {
+    "minV": "9",
+    "maxV": "16",
+    "directMA": "800",
+    "ldoMA": "120",
+    "boostMA": "20"
+  },
+  "provider": "LOCAL_RULES",
+  "external": "BLOCKED"
+}

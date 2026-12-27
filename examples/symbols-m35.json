@@ -1,0 +1,395 @@
+{
+  "bridge": "4.1.126.e878aa07",
+  "capturedAt": "2026-12-27T05:29:33.301Z",
+  "sessionClosed": true,
+  "rows": [
+    {
+      "id": "061a2c804ac94030b09af596bddca03c",
+      "geometry": {
+        "uuid": "061a2c804ac94030b09af596bddca03c",
+        "bodyBBox": {
+          "minX": -10.5,
+          "minY": -8.5,
+          "maxX": 10.5,
+          "maxY": 8.5
+        },
+        "fullBBox": {
+          "minX": -20,
+          "minY": -8.5,
+          "maxX": 20,
+          "maxY": 8.5
+        },
+        "pins": [
+          {
+            "pinId": "e1",
+            "pinNumber": "1",
+            "pinName": "1",
+            "x": -20,
+            "y": 0,
+            "rotation": 180,
+            "side": "left",
+            "length": 10,
+            "direction": "Undefined"
+          },
+          {
+            "pinId": "e7",
+            "pinNumber": "2",
+            "pinName": "2",
+            "x": 20,
+            "y": 0,
+            "rotation": 0,
+            "side": "right",
+            "length": 10,
+            "direction": "Undefined"
+          }
+        ],
+        "textAnchors": []
+      }
+    },
+    {
+      "id": "2752cf2870b14e1083cf221f3e54f2ff",
+      "geometry": {
+        "uuid": "2752cf2870b14e1083cf221f3e54f2ff",
+        "bodyBBox": {
+          "minX": -10.5,
+          "minY": -8.5,
+          "maxX": 10.5,
+          "maxY": 8.5
+        },
+        "fullBBox": {
+          "minX": -20,
+          "minY": -8.5,
+          "maxX": 20,
+          "maxY": 8.5
+        },
+        "pins": [
+          {
+            "pinId": "e4",
+            "pinNumber": "1",
+            "pinName": "1",
+            "x": -20,
+            "y": 0,
+            "rotation": 180,
+            "side": "left",
+            "length": 10,
+            "direction": "Undefined"
+          },
+          {
+            "pinId": "e10",
+            "pinNumber": "2",
+            "pinName": "2",
+            "x": 20,
+            "y": 0,
+            "rotation": 0,
+            "side": "right",
+            "length": 10,
+            "direction": "Undefined"
+          }
+        ],
+        "textAnchors": []
+      }
+    },
+    {
+      "id": "30ccf4c038be4e8a819aa3e046948995",
+      "geometry": {
+        "uuid": "30ccf4c038be4e8a819aa3e046948995",
+        "bodyBBox": {
+          "minX": -17.40030749080188,
+          "minY": -4.8329037129996895,
+          "maxX": 17.182740634441018,
+          "maxY": 0.4453213224481444
+        },
+        "fullBBox": {
+          "minX": -20,
+          "minY": -4.8329037129996895,
+          "maxX": 20,
+          "maxY": 0.4453213224481444
+        },
+        "pins": [
+          {
+            "pinId": "e3",
+            "pinNumber": "2",
+            "pinName": "2",
+            "x": 20,
+            "y": 0,
+            "rotation": 0,
+            "side": "right",
+            "length": 3,
+            "direction": "Undefined"
+          },
+          {
+            "pinId": "e7",
+            "pinNumber": "1",
+            "pinName": "1",
+            "x": -20,
+            "y": 0,
+            "rotation": 180,
+            "side": "left",
+            "length": 3,
+            "direction": "Undefined"
+          }
+        ],
+        "textAnchors": []
+      }
+    },
+    {
+      "id": "3bfe7e45e3864f9383f9059d632dc3cd",
+      "geometry": {
+        "uuid": "3bfe7e45e3864f9383f9059d632dc3cd",
+        "bodyBBox": {
+          "minX": -10,
+          "minY": -5,
+          "maxX": 10,
+          "maxY": 5
+        },
+        "fullBBox": {
+          "minX": -20,
+          "minY": -5,
+          "maxX": 20,
+          "maxY": 5
+        },
+        "pins": [
+          {
+            "pinId": "e4",
+            "pinNumber": "2",
+            "pinName": "2",
+            "x": 20,
+            "y": 0,
+            "rotation": 0,
+            "side": "right",
+            "length": 10,
+            "direction": "Undefined"
+          },
+          {
+            "pinId": "e8",
+            "pinNumber": "1",
+            "pinName": "1",
+            "x": -20,
+            "y": 0,
+            "rotation": 180,
+            "side": "left",
+            "length": 10,
+            "direction": "Undefined"
+          }
+        ],
+        "textAnchors": []
+      }
+    },
+    {
+      "id": "a59cac53d1924ae58f14ea83cab1bd83",
+      "geometry": {
+        "uuid": "a59cac53d1924ae58f14ea83cab1bd83",
+        "bodyBBox": {
+          "minX": -10,
+          "minY": -5,
+          "maxX": 10,
+          "maxY": 5
+        },
+        "fullBBox": {
+          "minX": -20,
+          "minY": -5,
+          "maxX": 20,
+          "maxY": 5
+        },
+        "pins": [
+          {
+            "pinId": "e1",
+            "pinNumber": "2",
+            "pinName": "2",
+            "x": 20,
+            "y": 0,
+            "rotation": 0,
+            "side": "right",
+            "length": 10,
+            "direction": "Undefined"
+          },
+          {
+            "pinId": "e5",
+            "pinNumber": "1",
+            "pinName": "1",
+            "x": -20,
+            "y": 0,
+            "rotation": 180,
+            "side": "left",
+            "length": 10,
+            "direction": "Undefined"
+          }
+        ],
+        "textAnchors": []
+      }
+    },
+    {
+      "id": "b165a9c6cae8402ba7229c917864be5a",
+      "geometry": {
+        "uuid": "b165a9c6cae8402ba7229c917864be5a",
+        "bodyBBox": {
+          "minX": -40,
+          "minY": -20,
+          "maxX": 40,
+          "maxY": 20
+        },
+        "fullBBox": {
+          "minX": -50,
+          "minY": -20,
+          "maxX": 50,
+          "maxY": 20
+        },
+        "pins": [
+          {
+            "pinId": "e5",
+            "pinNumber": "1",
+            "pinName": "GND",
+            "x": -50,
+            "y": 10,
+            "rotation": 180,
+            "side": "left",
+            "length": 10,
+            "direction": "Undefined"
+          },
+          {
+            "pinId": "e9",
+            "pinNumber": "2",
+            "pinName": "SW",
+            "x": -50,
+            "y": 0,
+            "rotation": 180,
+            "side": "left",
+            "length": 10,
+            "direction": "Undefined"
+          },
+          {
+            "pinId": "e13",
+            "pinNumber": "3",
+            "pinName": "VIN",
+            "x": -50,
+            "y": -10,
+            "rotation": 180,
+            "side": "left",
+            "length": 10,
+            "direction": "Undefined"
+          },
+          {
+            "pinId": "e17",
+            "pinNumber": "4",
+            "pinName": "FB",
+            "x": 50,
+            "y": -10,
+            "rotation": 0,
+            "side": "right",
+            "length": 10,
+            "direction": "Undefined"
+          },
+          {
+            "pinId": "e21",
+            "pinNumber": "5",
+            "pinName": "EN",
+            "x": 50,
+            "y": 0,
+            "rotation": 0,
+            "side": "right",
+            "length": 10,
+            "direction": "Undefined"
+          },
+          {
+            "pinId": "e25",
+            "pinNumber": "6",
+            "pinName": "BOOT",
+            "x": 50,
+            "y": 10,
+            "rotation": 0,
+            "side": "right",
+            "length": 10,
+            "direction": "Undefined"
+          }
+        ],
+        "textAnchors": []
+      }
+    },
+    {
+      "id": "cb32b6eb785a463080aff40dd8bcb301",
+      "geometry": {
+        "uuid": "cb32b6eb785a463080aff40dd8bcb301",
+        "bodyBBox": {
+          "minX": -5.5,
+          "minY": -8.5,
+          "maxX": 5.5,
+          "maxY": 8.5
+        },
+        "fullBBox": {
+          "minX": -15,
+          "minY": -8.5,
+          "maxX": 15,
+          "maxY": 8.5
+        },
+        "pins": [
+          {
+            "pinId": "e5",
+            "pinNumber": "1",
+            "pinName": "1",
+            "x": -15,
+            "y": 0,
+            "rotation": 180,
+            "side": "left",
+            "length": 10,
+            "direction": "IN"
+          },
+          {
+            "pinId": "e9",
+            "pinNumber": "2",
+            "pinName": "2",
+            "x": 15,
+            "y": 0,
+            "rotation": 0,
+            "side": "right",
+            "length": 10,
+            "direction": "IN"
+          }
+        ],
+        "textAnchors": []
+      }
+    },
+    {
+      "id": "d0cf65aaa155418eb910da31c2ea7b9f",
+      "geometry": {
+        "uuid": "d0cf65aaa155418eb910da31c2ea7b9f",
+        "bodyBBox": {
+          "minX": -10,
+          "minY": -5,
+          "maxX": 10,
+          "maxY": 5
+        },
+        "fullBBox": {
+          "minX": -20,
+          "minY": -5,
+          "maxX": 20,
+          "maxY": 5
+        },
+        "pins": [
+          {
+            "pinId": "e1",
+            "pinNumber": "2",
+            "pinName": "2",
+            "x": 20,
+            "y": 0,
+            "rotation": 0,
+            "side": "right",
+            "length": 10,
+            "direction": "Undefined"
+          },
+          {
+            "pinId": "e5",
+            "pinNumber": "1",
+            "pinName": "1",
+            "x": -20,
+            "y": 0,
+            "rotation": 180,
+            "side": "left",
+            "length": 10,
+            "direction": "Undefined"
+          }
+        ],
+        "textAnchors": []
+      }
+    }
+  ]
+}

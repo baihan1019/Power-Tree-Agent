@@ -1,0 +1,30 @@
+{
+  "load": [
+    "electrical",
+    "bom",
+    "simulation",
+    "layout",
+    "approval"
+  ],
+  "part": [
+    "electrical",
+    "bom",
+    "simulation",
+    "layout",
+    "approval"
+  ],
+  "price": [
+    "quote"
+  ],
+  "stock": [
+    "quote",
+    "procurement"
+  ],
+  "move": [
+    "layout",
+    "approval"
+  ],
+  "expiry": [
+    "approval"
+  ]
+}

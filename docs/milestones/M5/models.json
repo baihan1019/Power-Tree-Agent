@@ -1,0 +1,26 @@
+{
+  "model": "TB2 averaged educational feedback surrogate v1",
+  "modelHash": "c68043b91fbec109f241a01c514635c552d196af0f94165dd55c48de7f41d628",
+  "source": "packages/simulation/transient.py",
+  "ports": [
+    "GND",
+    "SW",
+    "VIN",
+    "FB",
+    "EN",
+    "BOOT"
+  ],
+  "siliconValidated": false,
+  "excluded": [
+    "PFM",
+    "switching ripple",
+    "thermal",
+    "efficiency",
+    "protection",
+    "bootstrap dynamics",
+    "input power"
+  ],
+  "origin": "project-authored behavioral model",
+  "device": "TPS54202DDCR",
+  "vendorModel": "UNAVAILABLE"
+}

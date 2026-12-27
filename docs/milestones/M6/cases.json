@@ -1,0 +1,100 @@
+{
+  "TB3_TI_eq9": {
+    "package": "DRV",
+    "thetaJA": "100.2",
+    "ambientMaxC": "99.9500"
+  },
+  "TB3_reference": {
+    "inputA": "0.25004",
+    "loadLossW": "0.25",
+    "junctionEstimateC": "127.8147492",
+    "headroomV": "0.762",
+    "errors": [
+      "THERMAL"
+    ],
+    "thermalVerified": false,
+    "device": "TLV75533PDBVR"
+  },
+  "TB3_application": {
+    "inputA": "0.12004",
+    "loadLossW": "0.204",
+    "junctionEstimateC": "97.19062",
+    "headroomV": "1.462",
+    "errors": [],
+    "thermalVerified": false,
+    "device": "TLV75533PDBVR"
+  },
+  "TB4_reference": {
+    "inputA": "0.125",
+    "mode": "PFM",
+    "errors": [
+      "PFM_FREQUENCY"
+    ],
+    "corners": [
+      {
+        "vinV": "1.8",
+        "pfmBoundaryHz": "462857.1428571428571428571429",
+        "estimatedPulseHz": "269387.7551020408163265306122",
+        "estimatedMaxA": "0.014"
+      },
+      {
+        "vinV": "6",
+        "pfmBoundaryHz": "1142857.142857142857142857143",
+        "estimatedPulseHz": "200816.3265306122448979591837",
+        "estimatedMaxA": "0.04083333333333333333333333333"
+      }
+    ],
+    "diodeReverseMinV": "18",
+    "diodePeakFloorA": "0.45",
+    "turnOnUs": "2.5",
+    "nominalFeedbackV": null,
+    "peakVerified": false,
+    "device": "TPS61040DBVR"
+  },
+  "TB4_application": {
+    "inputA": "0.06",
+    "mode": "PFM",
+    "errors": [],
+    "corners": [
+      {
+        "vinV": "5",
+        "pfmBoundaryHz": "833333.3333333333333333333333",
+        "estimatedPulseHz": "238367.3469387755102040816327",
+        "estimatedMaxA": "0.05833333333333333333333333333"
+      }
+    ],
+    "diodeReverseMinV": "12",
+    "diodePeakFloorA": "0.45",
+    "turnOnUs": "0.9",
+    "nominalFeedbackV": "11.95473913043478260869565217",
+    "peakVerified": false,
+    "device": "TPS61040DBVR"
+  },
+  "TB5": [
+    [
+      "parallel",
+      "0.9818956701030927835051546391752577",
+      []
+    ],
+    [
+      "cascade",
+      "1.015733779904306220095693779904306",
+      [
+        "THERMAL"
+      ]
+    ]
+  ],
+  "TB7": [
+    [
+      "BUCK_CURRENT",
+      "OUT_OF_DOMAIN"
+    ],
+    [
+      "THERMAL",
+      "BUCK_CURRENT",
+      "OUT_OF_DOMAIN"
+    ]
+  ],
+  "TB6_BUCK": "BUCK_MIN_VIN",
+  "TB6_BOOST": "BOOST_MAX_VIN"
+}

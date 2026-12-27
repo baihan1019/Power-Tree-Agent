@@ -1,0 +1,408 @@
+{
+  "kind": "LIBRARY_LAYOUT_ONLY",
+  "selectionId": "sel_b6aefff37968955d87f1fe60d606df5b",
+  "snapshotHash": "08c5d80ed6226c057d0a65b02570dd3e2ca705c7e026da34c94b48ee1b3d1df1",
+  "unit": "LIBRARY_RAW",
+  "grid": 5,
+  "parts": [
+    {
+      "ref": "U1",
+      "symbol": "b165a9c6cae8402ba7229c917864be5a",
+      "geometryHash": "1bf32ab4531a937a588f17d0eccadaaaf27f906ff46e8ee8915f8fbdc65d074c",
+      "cx": 135,
+      "cy": 50,
+      "body": {
+        "x": 95,
+        "y": 30,
+        "width": 80,
+        "height": 40
+      },
+      "pins": [
+        {
+          "endpoint": "U1.1",
+          "name": "GND",
+          "net": "GND",
+          "side": "left",
+          "x": 85,
+          "y": 40,
+          "endX": 70
+        },
+        {
+          "endpoint": "U1.2",
+          "name": "SW",
+          "net": "N_BUCK_SW",
+          "side": "left",
+          "x": 85,
+          "y": 50,
+          "endX": 70
+        },
+        {
+          "endpoint": "U1.3",
+          "name": "VIN",
+          "net": "VIN",
+          "side": "left",
+          "x": 85,
+          "y": 60,
+          "endX": 70
+        },
+        {
+          "endpoint": "U1.4",
+          "name": "FB",
+          "net": "N_BUCK_FB",
+          "side": "right",
+          "x": 185,
+          "y": 60,
+          "endX": 200
+        },
+        {
+          "endpoint": "U1.5",
+          "name": "EN",
+          "net": "NC",
+          "side": "right",
+          "x": 185,
+          "y": 50,
+          "endX": null
+        },
+        {
+          "endpoint": "U1.6",
+          "name": "BOOT",
+          "net": "N_BUCK_BOOT",
+          "side": "right",
+          "x": 185,
+          "y": 40,
+          "endX": 200
+        }
+      ]
+    },
+    {
+      "ref": "L1",
+      "symbol": "30ccf4c038be4e8a819aa3e046948995",
+      "geometryHash": "8851788953108e47bc5e7abc5fd759fd20875259ad49fc4c61a11907d96a866b",
+      "cx": 405,
+      "cy": 50,
+      "body": {
+        "x": 387.5996925091981,
+        "y": 49.554678677551856,
+        "width": 34.5830481252429,
+        "height": 5.278225035447834
+      },
+      "pins": [
+        {
+          "endpoint": "L1.2",
+          "name": "2",
+          "net": "VOUT",
+          "side": "right",
+          "x": 425,
+          "y": 50,
+          "endX": 470
+        },
+        {
+          "endpoint": "L1.1",
+          "name": "1",
+          "net": "N_BUCK_SW",
+          "side": "left",
+          "x": 385,
+          "y": 50,
+          "endX": 340
+        }
+      ]
+    },
+    {
+      "ref": "C1",
+      "symbol": "2752cf2870b14e1083cf221f3e54f2ff",
+      "geometryHash": "70b15609c100e4ec1d9315505e57ce5d9a348e7b75511866839f5029c46e3f83",
+      "cx": 135,
+      "cy": 135,
+      "body": {
+        "x": 124.5,
+        "y": 126.5,
+        "width": 21.0,
+        "height": 17.0
+      },
+      "pins": [
+        {
+          "endpoint": "C1.1",
+          "name": "1",
+          "net": "VIN",
+          "side": "left",
+          "x": 115,
+          "y": 135,
+          "endX": 70
+        },
+        {
+          "endpoint": "C1.2",
+          "name": "2",
+          "net": "GND",
+          "side": "right",
+          "x": 155,
+          "y": 135,
+          "endX": 200
+        }
+      ]
+    },
+    {
+      "ref": "C2",
+      "symbol": "2752cf2870b14e1083cf221f3e54f2ff",
+      "geometryHash": "70b15609c100e4ec1d9315505e57ce5d9a348e7b75511866839f5029c46e3f83",
+      "cx": 405,
+      "cy": 135,
+      "body": {
+        "x": 394.5,
+        "y": 126.5,
+        "width": 21.0,
+        "height": 17.0
+      },
+      "pins": [
+        {
+          "endpoint": "C2.1",
+          "name": "1",
+          "net": "VOUT",
+          "side": "left",
+          "x": 385,
+          "y": 135,
+          "endX": 340
+        },
+        {
+          "endpoint": "C2.2",
+          "name": "2",
+          "net": "GND",
+          "side": "right",
+          "x": 425,
+          "y": 135,
+          "endX": 470
+        }
+      ]
+    },
+    {
+      "ref": "C3",
+      "symbol": "061a2c804ac94030b09af596bddca03c",
+      "geometryHash": "e719ad39176f312bd9aed384d2e5c97d5c853445d658671f1a3ebd051418f4ed",
+      "cx": 135,
+      "cy": 220,
+      "body": {
+        "x": 124.5,
+        "y": 211.5,
+        "width": 21.0,
+        "height": 17.0
+      },
+      "pins": [
+        {
+          "endpoint": "C3.1",
+          "name": "1",
+          "net": "N_BUCK_BOOT",
+          "side": "left",
+          "x": 115,
+          "y": 220,
+          "endX": 70
+        },
+        {
+          "endpoint": "C3.2",
+          "name": "2",
+          "net": "N_BUCK_SW",
+          "side": "right",
+          "x": 155,
+          "y": 220,
+          "endX": 200
+        }
+      ]
+    },
+    {
+      "ref": "C4",
+      "symbol": "cb32b6eb785a463080aff40dd8bcb301",
+      "geometryHash": "077e3834807443572f7993bd2075d80b8fb57a96aa683d1d112934b8d2dc4477",
+      "cx": 405,
+      "cy": 305,
+      "body": {
+        "x": 399.5,
+        "y": 296.5,
+        "width": 11.0,
+        "height": 17.0
+      },
+      "pins": [
+        {
+          "endpoint": "C4.1",
+          "name": "1",
+          "net": "VOUT",
+          "side": "left",
+          "x": 390,
+          "y": 305,
+          "endX": 340
+        },
+        {
+          "endpoint": "C4.2",
+          "name": "2",
+          "net": "N_BUCK_FB",
+          "side": "right",
+          "x": 420,
+          "y": 305,
+          "endX": 470
+        }
+      ]
+    },
+    {
+      "ref": "R1",
+      "symbol": "3bfe7e45e3864f9383f9059d632dc3cd",
+      "geometryHash": "643e0cf17c8d1eec4870f00ff89376f5b1d74456956aadd58c9d064c6937fa8a",
+      "cx": 675,
+      "cy": 50,
+      "body": {
+        "x": 665,
+        "y": 45,
+        "width": 20,
+        "height": 10
+      },
+      "pins": [
+        {
+          "endpoint": "R1.2",
+          "name": "2",
+          "net": "N_BUCK_FB_MID",
+          "side": "right",
+          "x": 695,
+          "y": 50,
+          "endX": 740
+        },
+        {
+          "endpoint": "R1.1",
+          "name": "1",
+          "net": "VOUT",
+          "side": "left",
+          "x": 655,
+          "y": 50,
+          "endX": 610
+        }
+      ]
+    },
+    {
+      "ref": "R2",
+      "symbol": "d0cf65aaa155418eb910da31c2ea7b9f",
+      "geometryHash": "76e516e61d04b9314fbdfffa235a9e4af3053fbe16573c651001a4476a845d4a",
+      "cx": 675,
+      "cy": 220,
+      "body": {
+        "x": 665,
+        "y": 215,
+        "width": 20,
+        "height": 10
+      },
+      "pins": [
+        {
+          "endpoint": "R2.2",
+          "name": "2",
+          "net": "GND",
+          "side": "right",
+          "x": 695,
+          "y": 220,
+          "endX": 740
+        },
+        {
+          "endpoint": "R2.1",
+          "name": "1",
+          "net": "N_BUCK_FB",
+          "side": "left",
+          "x": 655,
+          "y": 220,
+          "endX": 610
+        }
+      ]
+    },
+    {
+      "ref": "R3",
+      "symbol": "a59cac53d1924ae58f14ea83cab1bd83",
+      "geometryHash": "7a5cdfcd569508bae78c40c9eb2145a5f6abbd5809e60ca90092b3df48e37e2f",
+      "cx": 675,
+      "cy": 135,
+      "body": {
+        "x": 665,
+        "y": 130,
+        "width": 20,
+        "height": 10
+      },
+      "pins": [
+        {
+          "endpoint": "R3.2",
+          "name": "2",
+          "net": "N_BUCK_FB",
+          "side": "right",
+          "x": 695,
+          "y": 135,
+          "endX": 740
+        },
+        {
+          "endpoint": "R3.1",
+          "name": "1",
+          "net": "N_BUCK_FB_MID",
+          "side": "left",
+          "x": 655,
+          "y": 135,
+          "endX": 610
+        }
+      ]
+    },
+    {
+      "ref": "C5",
+      "symbol": "2752cf2870b14e1083cf221f3e54f2ff",
+      "geometryHash": "70b15609c100e4ec1d9315505e57ce5d9a348e7b75511866839f5029c46e3f83",
+      "cx": 405,
+      "cy": 220,
+      "body": {
+        "x": 394.5,
+        "y": 211.5,
+        "width": 21.0,
+        "height": 17.0
+      },
+      "pins": [
+        {
+          "endpoint": "C5.1",
+          "name": "1",
+          "net": "VOUT",
+          "side": "left",
+          "x": 385,
+          "y": 220,
+          "endX": 340
+        },
+        {
+          "endpoint": "C5.2",
+          "name": "2",
+          "net": "GND",
+          "side": "right",
+          "x": 425,
+          "y": 220,
+          "endX": 470
+        }
+      ]
+    },
+    {
+      "ref": "C6",
+      "symbol": "cb32b6eb785a463080aff40dd8bcb301",
+      "geometryHash": "077e3834807443572f7993bd2075d80b8fb57a96aa683d1d112934b8d2dc4477",
+      "cx": 675,
+      "cy": 305,
+      "body": {
+        "x": 669.5,
+        "y": 296.5,
+        "width": 11.0,
+        "height": 17.0
+      },
+      "pins": [
+        {
+          "endpoint": "C6.1",
+          "name": "1",
+          "net": "VOUT",
+          "side": "left",
+          "x": 660,
+          "y": 305,
+          "endX": 610
+        },
+        {
+          "endpoint": "C6.2",
+          "name": "2",
+          "net": "N_BUCK_FB",
+          "side": "right",
+          "x": 690,
+          "y": 305,
+          "endX": 740
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: tb2 average model study only
+
+ASCII raw file "trace.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+No. of Data Columns : 2  
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vin                                         16
+vout                                         0
+en                                           0
+n_buck_boot                                  0
+n_buck_sw                                    0
+xu1.ramp                                     0
+xu1.err                                      0
+n_buck_fb                                    0
+xu1.z                                        0
+xu1.drive                                    0
+n_buck_fb_mid                                0
+b.xu1.bdrv#branch                            0
+v.xu1.vsense#branch                          0
+b.xu1.berr#branch                            0
+l1#branch                                    0
+v.xu1.vr#branch                              0
+vin#branch                                   0
+
+
+No. of Data Rows : 7030
+
+Total analysis time (seconds) = 0.0483075
+
+Total elapsed time (seconds) = 0.057 
+
+Total DRAM available = 16119.773 MB.
+DRAM currently available = 5111.680 MB.
+Maximum ngspice program size =    9.977 MB.
+Current ngspice program size =    9.977 MB.
+

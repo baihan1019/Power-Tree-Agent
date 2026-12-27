@@ -1,0 +1,36 @@
+.bomTrigger{margin:10px 0 0;color:var(--pt-text-link)}
+.bomView{position:fixed;inset:4vh 3vw;overflow:auto;background:var(--pt-background-panel);border-radius:10px;padding:24px;box-shadow:0 8px 32px var(--pt-shadow-popup)}
+.bomView h2,.bomView h4,.bomView p{margin:0 0 12px}
+.bomView p{margin:12px 0}
+.bomView details{padding:8px 12px;border-bottom:1px solid var(--pt-border-default);font-family:Consolas,"Microsoft YaHei",sans-serif}
+.bomView summary{cursor:pointer}
+.bomStrip{display:flex;align-items:center;gap:16px;padding:8px 0 16px;flex-wrap:wrap}
+.bomStrip strong,.bomStrip span{font-size:13px;background:var(--pt-background-subtle);padding:5px 10px;border-radius:4px}
+.bomStrip strong{color:var(--pt-status-fail-ink);background:var(--pt-status-fail-surface)}
+.bomStrip button{margin-left:auto}
+.bomView a{color:var(--pt-text-link)}
+
+.review{margin-bottom:12px;padding:10px 14px;background:var(--pt-background-selected);border-left:3px solid var(--pt-text-link);font-size:13px;line-height:1.8}
+.bomView{inset:2vh 3vw;padding:18px 24px}
+.bomView p{margin:6px 0}
+.bomStrip{padding:5px 0 10px}
+.bomView details{padding:5px 12px}
+
+.netAudit{padding:16px 0}
+.netChoice{background:var(--pt-background-selected);padding:14px;margin:16px 0 4px}
+.netRow{display:grid;grid-template-columns:155px 110px 1fr;align-items:center;min-height:54px;border-bottom:1px solid var(--pt-border-default)}
+.netRow strong,.netRow button{font:600 14px Consolas,monospace}
+.netRow strong{padding:6px 10px;border-radius:4px;justify-self:start;background:var(--pt-background-subtle)}
+.netRow [data-kind=POWER]{background:var(--pt-topology-source-surface);color:var(--pt-topology-source-ink)}
+.netRow [data-kind=SWITCH]{background:var(--pt-topology-buck-surface);color:var(--pt-topology-buck-ink)}
+.netRow [data-kind=CONTROL]{background:var(--pt-topology-boost-surface);color:var(--pt-topology-boost-ink)}
+.netRow [data-kind=FEEDBACK]{background:var(--pt-topology-ldo-surface);color:var(--pt-topology-ldo-ink)}
+.netRow button{min-width:66px;margin:4px}
+.netRow button[aria-pressed=true]{background:var(--pt-text-link);color:var(--pt-text-inverse)}
+
+.pinFilter{display:flex;flex-wrap:wrap;gap:7px;align-items:center;clear:both;padding:12px 0}
+.pinFilter button{border-bottom:3px solid var(--pt-border-strong);font:600 13px Consolas,monospace}
+.pinFilter button[aria-pressed=true]{background:var(--pt-text-primary);color:white}
+.pinFilter span{margin-left:auto;font:14px Consolas,monospace}
+.symbols svg{width:100%;max-height:57vh;display:block;background:var(--pt-background-canvas);font:600 7px Consolas,monospace}
+.symbols p{font-size:13px;color:var(--pt-text-secondary)}

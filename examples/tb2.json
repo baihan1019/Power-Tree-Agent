@@ -1,0 +1,240 @@
+{
+  "requirements": {
+    "source": {
+      "id": "src_dc",
+      "label": "直流输入",
+      "voltage": {
+        "min": {
+          "value": "9",
+          "unit": "V"
+        },
+        "nominal": {
+          "value": "12",
+          "unit": "V"
+        },
+        "max": {
+          "value": "16",
+          "unit": "V"
+        }
+      },
+      "continuousLimit": {
+        "value": "2",
+        "unit": "A"
+      },
+      "peakLimit": null,
+      "peakDuration": null
+    },
+    "loads": [
+      {
+        "id": "load_io",
+        "label": "外设",
+        "voltage": {
+          "value": "5",
+          "unit": "V"
+        },
+        "tolerance": "0.03",
+        "ripplePp": {
+          "value": "0.05",
+          "unit": "V"
+        },
+        "light": {
+          "value": "0.1",
+          "unit": "A"
+        },
+        "continuous": {
+          "value": "0.8",
+          "unit": "A"
+        },
+        "peak": null,
+        "peakDuration": null,
+        "lowNoise": false,
+        "step": {
+          "low": {
+            "value": "0.1",
+            "unit": "A"
+          },
+          "high": {
+            "value": "0.8",
+            "unit": "A"
+          },
+          "rise": {
+            "value": "0.00001",
+            "unit": "s"
+          },
+          "fall": {
+            "value": "0.00001",
+            "unit": "s"
+          },
+          "hold": {
+            "value": "0.002",
+            "unit": "s"
+          },
+          "maxDeviation": "0.05",
+          "recovery": {
+            "value": "0.001",
+            "unit": "s"
+          }
+        }
+      }
+    ],
+    "ambient": {
+      "min": {
+        "value": "0",
+        "unit": "degC"
+      },
+      "nominal": {
+        "value": "25",
+        "unit": "degC"
+      },
+      "max": {
+        "value": "50",
+        "unit": "degC"
+      }
+    },
+    "currentReserve": "0.2",
+    "boards": 1,
+    "objectives": [
+      "COST",
+      "EFFICIENCY",
+      "PART_COUNT",
+      "MIN_MARGIN"
+    ],
+    "allowedPackages": [],
+    "constraints": [],
+    "traces": [
+      {
+        "path": "",
+        "origin": "USER",
+        "evidenceId": "ev_user",
+        "note": "TB2 测试需求",
+        "confirmed": true
+      }
+    ],
+    "missing": []
+  },
+  "tree": {
+    "nodes": [
+      {
+        "id": "n_in",
+        "kind": "SOURCE",
+        "label": "直流输入",
+        "sourceId": "src_dc"
+      },
+      {
+        "id": "n_raw",
+        "kind": "RAIL",
+        "label": "原始输入",
+        "netName": "VIN_RAW",
+        "target": {
+          "value": "12",
+          "unit": "V"
+        }
+      },
+      {
+        "id": "n_buck",
+        "kind": "BUCK",
+        "label": "主降压",
+        "profileId": "ti_tps54202ddcr"
+      },
+      {
+        "id": "n_5v",
+        "kind": "RAIL",
+        "label": "5 V 母线",
+        "netName": "V5_MAIN",
+        "target": {
+          "value": "5",
+          "unit": "V"
+        }
+      },
+      {
+        "id": "n_io",
+        "kind": "LOAD",
+        "label": "外设",
+        "loadId": "load_io"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_1",
+        "from": {
+          "nodeId": "n_in",
+          "port": "OUT"
+        },
+        "to": {
+          "nodeId": "n_raw",
+          "port": "IN"
+        }
+      },
+      {
+        "id": "e_2",
+        "from": {
+          "nodeId": "n_raw",
+          "port": "OUT"
+        },
+        "to": {
+          "nodeId": "n_buck",
+          "port": "IN"
+        }
+      },
+      {
+        "id": "e_3",
+        "from": {
+          "nodeId": "n_buck",
+          "port": "OUT"
+        },
+        "to": {
+          "nodeId": "n_5v",
+          "port": "IN"
+        }
+      },
+      {
+        "id": "e_4",
+        "from": {
+          "nodeId": "n_5v",
+          "port": "OUT"
+        },
+        "to": {
+          "nodeId": "n_io",
+          "port": "IN"
+        }
+      }
+    ]
+  },
+  "policy": {
+    "id": "policy_m1",
+    "version": "1.0.0",
+    "maxBudgetIterations": 20,
+    "maxHealAttempts": 3,
+    "stockTtlSeconds": 86400,
+    "maxQueryAttempts": 3,
+    "maxCandidatesPerRole": 50,
+    "maxCombinations": 10000,
+    "requiredChecks": [
+      "INPUT",
+      "V1",
+      "V2",
+      "BOM",
+      "V3",
+      "SAFETY",
+      "V4"
+    ],
+    "requiredScenarios": [
+      "sc_sweep"
+    ],
+    "simulationRequired": true,
+    "purchaseRegion": "CN",
+    "assumptions": []
+  },
+  "locks": [],
+  "evidence": [
+    {
+      "id": "ev_user",
+      "kind": "USER_INPUT",
+      "locator": "examples/tb2.json#/requirements",
+      "revision": "1.0.0",
+      "section": null,
+      "hash": "be38b99779970802d2c0c4e261f68c86ded74489137f1d1b09a6cc5eb1c59ed3",
+      "capturedAt": "2026-12-26T00:00:00.000Z"
+    }
+  ]
+}

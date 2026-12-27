@@ -1,0 +1,93 @@
+[
+  {
+    "lcscId": "C3016341",
+    "reason": "UNMATCHED"
+  },
+  {
+    "lcscId": "C386099",
+    "reason": "UNMATCHED"
+  },
+  {
+    "lcscId": "C45986924",
+    "reason": "UNMATCHED"
+  },
+  {
+    "selectionId": "sel_33ce01ec57d34aac306fc9a0f51e0506",
+    "codes": [
+      "C191884",
+      "C329892",
+      "C54157512",
+      "C54157512",
+      "C14663",
+      "C1666",
+      "C861072",
+      "C667050"
+    ],
+    "reasons": [
+      "PROFILE_UNREVIEWED",
+      "EVIDENCE_MISSING",
+      "EFFECTIVE_CAP_UNKNOWN",
+      "PART_DATA_UNKNOWN",
+      "RULE_OUT_OF_DOMAIN",
+      "FB_TOLERANCE",
+      "Rtop_TOLERANCE",
+      "Rtop_TCR",
+      "Rbottom_TOLERANCE",
+      "Rbottom_TCR",
+      "Rtop_voltage_UNKNOWN",
+      "MANUFACTURER_CURVES_REQUIRED",
+      "PACKAGE_REVIEW_REQUIRED",
+      "CFF_LOOP_UNKNOWN"
+    ],
+    "stress": {
+      "Rtop": {
+        "voltageV": "4.500968050354553422038084614771731",
+        "powerW": "0.0001926271084755127180174965927762353"
+      },
+      "Rbottom": {
+        "voltageV": "0.611",
+        "powerW": "0.00002614885552659435218593851372116052"
+      }
+    },
+    "fbError": "0.0333516725879885745104764198736494"
+  },
+  {
+    "selectionId": "sel_d1514046d1be14145727c715190a82a4",
+    "codes": [
+      "C191884",
+      "C329892",
+      "C54157512",
+      "C54157512",
+      "C14663",
+      "C1666",
+      "C966681",
+      "C667050"
+    ],
+    "reasons": [
+      "PROFILE_UNREVIEWED",
+      "EVIDENCE_MISSING",
+      "EFFECTIVE_CAP_UNKNOWN",
+      "PART_DATA_UNKNOWN",
+      "RULE_OUT_OF_DOMAIN",
+      "FB_TOLERANCE",
+      "Rtop_TOLERANCE",
+      "Rtop_TCR",
+      "Rbottom_TOLERANCE",
+      "Rbottom_TCR",
+      "MANUFACTURER_CURVES_REQUIRED",
+      "PACKAGE_REVIEW_REQUIRED",
+      "CFF_LOOP_UNKNOWN"
+    ],
+    "stress": {
+      "Rtop": {
+        "voltageV": "4.549836666401083578997689427137280",
+        "powerW": "0.0001947185297206605535931264696727201"
+      },
+      "Rbottom": {
+        "voltageV": "0.611",
+        "powerW": "0.00002614885552659435218593851372116052"
+      }
+    },
+    "fbError": "0.0426153516270326453778344455993278"
+  }
+]

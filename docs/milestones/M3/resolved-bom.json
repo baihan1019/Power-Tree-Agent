@@ -1,0 +1,492 @@
+{
+  "selectionId": "sel_33ce01ec57d34aac306fc9a0f51e0506",
+  "recheckCalcId": "calc_23fcd705c38368f463e2efc9b36b87d9",
+  "status": "DRAFT",
+  "electrical": "FAIL",
+  "identity": "PASS",
+  "edaMapping": "UNKNOWN",
+  "offerSnapshotId": "snap_2c53b3fd6fabb3e440c78ad4b2a9274d",
+  "procurement": [
+    {
+      "lcscId": "C54157512",
+      "itemIds": [
+        "item_c1",
+        "item_c2"
+      ],
+      "refdes": [
+        "C1",
+        "C2"
+      ],
+      "perBoard": 2,
+      "boards": 1,
+      "requiredQty": 2,
+      "orderQty": null,
+      "offerId": null,
+      "unitPrice": null,
+      "currency": null,
+      "subtotal": null,
+      "stock": "UNKNOWN",
+      "checkedAt": null,
+      "expiresAt": null,
+      "smt": "UNKNOWN"
+    },
+    {
+      "lcscId": "C14663",
+      "itemIds": [
+        "item_c3"
+      ],
+      "refdes": [
+        "C3"
+      ],
+      "perBoard": 1,
+      "boards": 1,
+      "requiredQty": 1,
+      "orderQty": null,
+      "offerId": null,
+      "unitPrice": null,
+      "currency": null,
+      "subtotal": null,
+      "stock": "UNKNOWN",
+      "checkedAt": null,
+      "expiresAt": null,
+      "smt": "UNKNOWN"
+    },
+    {
+      "lcscId": "C1666",
+      "itemIds": [
+        "item_c4"
+      ],
+      "refdes": [
+        "C4"
+      ],
+      "perBoard": 1,
+      "boards": 1,
+      "requiredQty": 1,
+      "orderQty": null,
+      "offerId": null,
+      "unitPrice": null,
+      "currency": null,
+      "subtotal": null,
+      "stock": "UNKNOWN",
+      "checkedAt": null,
+      "expiresAt": null,
+      "smt": "UNKNOWN"
+    },
+    {
+      "lcscId": "C329892",
+      "itemIds": [
+        "item_l1"
+      ],
+      "refdes": [
+        "L1"
+      ],
+      "perBoard": 1,
+      "boards": 1,
+      "requiredQty": 1,
+      "orderQty": null,
+      "offerId": null,
+      "unitPrice": null,
+      "currency": null,
+      "subtotal": null,
+      "stock": "UNKNOWN",
+      "checkedAt": null,
+      "expiresAt": null,
+      "smt": "UNKNOWN"
+    },
+    {
+      "lcscId": "C861072",
+      "itemIds": [
+        "item_r1"
+      ],
+      "refdes": [
+        "R1"
+      ],
+      "perBoard": 1,
+      "boards": 1,
+      "requiredQty": 1,
+      "orderQty": null,
+      "offerId": null,
+      "unitPrice": null,
+      "currency": null,
+      "subtotal": null,
+      "stock": "UNKNOWN",
+      "checkedAt": null,
+      "expiresAt": null,
+      "smt": "UNKNOWN"
+    },
+    {
+      "lcscId": "C667050",
+      "itemIds": [
+        "item_r2"
+      ],
+      "refdes": [
+        "R2"
+      ],
+      "perBoard": 1,
+      "boards": 1,
+      "requiredQty": 1,
+      "orderQty": null,
+      "offerId": null,
+      "unitPrice": null,
+      "currency": null,
+      "subtotal": null,
+      "stock": "UNKNOWN",
+      "checkedAt": null,
+      "expiresAt": null,
+      "smt": "UNKNOWN"
+    },
+    {
+      "lcscId": "C191884",
+      "itemIds": [
+        "item_u1"
+      ],
+      "refdes": [
+        "U1"
+      ],
+      "perBoard": 1,
+      "boards": 1,
+      "requiredQty": 1,
+      "orderQty": null,
+      "offerId": null,
+      "unitPrice": null,
+      "currency": null,
+      "subtotal": null,
+      "stock": "UNKNOWN",
+      "checkedAt": null,
+      "expiresAt": null,
+      "smt": "UNKNOWN"
+    }
+  ],
+  "issues": [
+    {
+      "id": "issue_1",
+      "code": "PROFILE_UNREVIEWED",
+      "level": "ERROR",
+      "verdict": "UNKNOWN",
+      "gate": "V2",
+      "blocking": true,
+      "nodeId": "n_buck",
+      "edgeId": null,
+      "itemId": null,
+      "instanceId": null,
+      "cornerId": null,
+      "path": "",
+      "actual": null,
+      "criterion": null,
+      "message": "预览档案待独立审核，禁止放行",
+      "remedy": "核对手册、模板与测试基准",
+      "evidenceIds": [
+        "ev_ti",
+        "ev_sweep"
+      ],
+      "repair": null
+    },
+    {
+      "id": "issue_2",
+      "code": "EVIDENCE_MISSING",
+      "level": "ERROR",
+      "verdict": "UNKNOWN",
+      "gate": "V2",
+      "blocking": true,
+      "nodeId": "n_buck",
+      "edgeId": null,
+      "itemId": null,
+      "instanceId": null,
+      "cornerId": null,
+      "path": "",
+      "actual": null,
+      "criterion": null,
+      "message": "缺少效率、热板、偏流、关断时间、启动与环路证据",
+      "remedy": "补充曲线和动态验证，勿用理想电流选源",
+      "evidenceIds": [
+        "ev_ti",
+        "ev_sweep"
+      ],
+      "repair": null
+    },
+    {
+      "id": "issue_3",
+      "code": "EFFECTIVE_CAP_UNKNOWN",
+      "level": "ERROR",
+      "verdict": "UNKNOWN",
+      "gate": "V2",
+      "blocking": true,
+      "nodeId": "n_buck",
+      "edgeId": null,
+      "itemId": null,
+      "instanceId": null,
+      "cornerId": null,
+      "path": "",
+      "actual": null,
+      "criterion": null,
+      "message": "电容未计偏压、温度及老化",
+      "remedy": "补充有效容值曲线",
+      "evidenceIds": [
+        "ev_ti",
+        "ev_sweep"
+      ],
+      "repair": null
+    },
+    {
+      "id": "issue_4",
+      "code": "PART_DATA_UNKNOWN",
+      "level": "ERROR",
+      "verdict": "UNKNOWN",
+      "gate": "V2",
+      "blocking": true,
+      "nodeId": "n_buck",
+      "edgeId": null,
+      "itemId": null,
+      "instanceId": null,
+      "cornerId": null,
+      "path": "",
+      "actual": null,
+      "criterion": null,
+      "message": "ESR、DCR 或电感额定缺失",
+      "remedy": "补充实物数据，当前为理想估计",
+      "evidenceIds": [
+        "ev_ti",
+        "ev_sweep"
+      ],
+      "repair": null
+    },
+    {
+      "id": "issue_5",
+      "code": "RULE_OUT_OF_DOMAIN",
+      "level": "ERROR",
+      "verdict": "UNKNOWN",
+      "gate": "V2",
+      "blocking": true,
+      "nodeId": "n_buck",
+      "edgeId": null,
+      "itemId": null,
+      "instanceId": null,
+      "cornerId": "c_0_light_0_0_0",
+      "path": "",
+      "actual": null,
+      "criterion": null,
+      "message": "轻载可能跳脉冲，CCM 结果不可用",
+      "remedy": "需要轻载模型或实测",
+      "evidenceIds": [
+        "ev_ti",
+        "ev_sweep"
+      ],
+      "repair": null
+    },
+    {
+      "id": "issue_6",
+      "code": "FB_TOLERANCE",
+      "level": "ERROR",
+      "verdict": "FAIL",
+      "gate": "V2",
+      "blocking": true,
+      "nodeId": "n_buck",
+      "edgeId": null,
+      "itemId": null,
+      "instanceId": null,
+      "cornerId": "c_1_full_0_0_0",
+      "path": "",
+      "actual": {
+        "value": "0.0333516725879885745104764198736494",
+        "unit": "1"
+      },
+      "criterion": {
+        "metric": "fbError",
+        "op": "LE",
+        "lower": null,
+        "upper": {
+          "value": "0.03",
+          "unit": "1"
+        },
+        "required": true
+      },
+      "message": "fbError 超出初筛边界",
+      "remedy": "查看角点及依据，调整器件或工作条件",
+      "evidenceIds": [
+        "ev_ti",
+        "ev_sweep"
+      ],
+      "repair": null
+    },
+    {
+      "id": "bom_6",
+      "code": "Rtop_TOLERANCE",
+      "level": "ERROR",
+      "verdict": "UNKNOWN",
+      "gate": "BOM",
+      "blocking": true,
+      "nodeId": "n_buck",
+      "edgeId": null,
+      "itemId": null,
+      "instanceId": null,
+      "cornerId": null,
+      "path": "",
+      "actual": null,
+      "criterion": null,
+      "message": "Rtop_TOLERANCE",
+      "remedy": "核对原厂证据与授权数据",
+      "evidenceIds": [],
+      "repair": null
+    },
+    {
+      "id": "bom_7",
+      "code": "Rtop_TCR",
+      "level": "ERROR",
+      "verdict": "UNKNOWN",
+      "gate": "BOM",
+      "blocking": true,
+      "nodeId": "n_buck",
+      "edgeId": null,
+      "itemId": null,
+      "instanceId": null,
+      "cornerId": null,
+      "path": "",
+      "actual": null,
+      "criterion": null,
+      "message": "Rtop_TCR",
+      "remedy": "核对原厂证据与授权数据",
+      "evidenceIds": [],
+      "repair": null
+    },
+    {
+      "id": "bom_8",
+      "code": "Rbottom_TOLERANCE",
+      "level": "ERROR",
+      "verdict": "UNKNOWN",
+      "gate": "BOM",
+      "blocking": true,
+      "nodeId": "n_buck",
+      "edgeId": null,
+      "itemId": null,
+      "instanceId": null,
+      "cornerId": null,
+      "path": "",
+      "actual": null,
+      "criterion": null,
+      "message": "Rbottom_TOLERANCE",
+      "remedy": "核对原厂证据与授权数据",
+      "evidenceIds": [],
+      "repair": null
+    },
+    {
+      "id": "bom_9",
+      "code": "Rbottom_TCR",
+      "level": "ERROR",
+      "verdict": "UNKNOWN",
+      "gate": "BOM",
+      "blocking": true,
+      "nodeId": "n_buck",
+      "edgeId": null,
+      "itemId": null,
+      "instanceId": null,
+      "cornerId": null,
+      "path": "",
+      "actual": null,
+      "criterion": null,
+      "message": "Rbottom_TCR",
+      "remedy": "核对原厂证据与授权数据",
+      "evidenceIds": [],
+      "repair": null
+    },
+    {
+      "id": "bom_10",
+      "code": "Rtop_voltage_UNKNOWN",
+      "level": "ERROR",
+      "verdict": "UNKNOWN",
+      "gate": "BOM",
+      "blocking": true,
+      "nodeId": "n_buck",
+      "edgeId": null,
+      "itemId": null,
+      "instanceId": null,
+      "cornerId": null,
+      "path": "",
+      "actual": null,
+      "criterion": null,
+      "message": "Rtop_voltage_UNKNOWN",
+      "remedy": "核对原厂证据与授权数据",
+      "evidenceIds": [],
+      "repair": null
+    },
+    {
+      "id": "bom_11",
+      "code": "MANUFACTURER_CURVES_REQUIRED",
+      "level": "ERROR",
+      "verdict": "UNKNOWN",
+      "gate": "BOM",
+      "blocking": true,
+      "nodeId": "n_buck",
+      "edgeId": null,
+      "itemId": null,
+      "instanceId": null,
+      "cornerId": null,
+      "path": "",
+      "actual": null,
+      "criterion": null,
+      "message": "MANUFACTURER_CURVES_REQUIRED",
+      "remedy": "核对原厂证据与授权数据",
+      "evidenceIds": [],
+      "repair": null
+    },
+    {
+      "id": "bom_12",
+      "code": "PACKAGE_REVIEW_REQUIRED",
+      "level": "ERROR",
+      "verdict": "UNKNOWN",
+      "gate": "BOM",
+      "blocking": true,
+      "nodeId": "n_buck",
+      "edgeId": null,
+      "itemId": null,
+      "instanceId": null,
+      "cornerId": null,
+      "path": "",
+      "actual": null,
+      "criterion": null,
+      "message": "PACKAGE_REVIEW_REQUIRED",
+      "remedy": "核对原厂证据与授权数据",
+      "evidenceIds": [],
+      "repair": null
+    },
+    {
+      "id": "bom_13",
+      "code": "CFF_LOOP_UNKNOWN",
+      "level": "ERROR",
+      "verdict": "UNKNOWN",
+      "gate": "BOM",
+      "blocking": true,
+      "nodeId": "n_buck",
+      "edgeId": null,
+      "itemId": null,
+      "instanceId": null,
+      "cornerId": null,
+      "path": "",
+      "actual": null,
+      "criterion": null,
+      "message": "CFF_LOOP_UNKNOWN",
+      "remedy": "核对原厂证据与授权数据",
+      "evidenceIds": [],
+      "repair": null
+    },
+    {
+      "id": "bom_14",
+      "code": "STOCK_UNKNOWN",
+      "level": "ERROR",
+      "verdict": "UNKNOWN",
+      "gate": "BOM",
+      "blocking": true,
+      "nodeId": "n_buck",
+      "edgeId": null,
+      "itemId": null,
+      "instanceId": null,
+      "cornerId": null,
+      "path": "",
+      "actual": null,
+      "criterion": null,
+      "message": "STOCK_UNKNOWN",
+      "remedy": "核对原厂证据与授权数据",
+      "evidenceIds": [],
+      "repair": null
+    }
+  ]
+}
