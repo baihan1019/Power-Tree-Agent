@@ -46,3 +46,7 @@ Python 155 项通过。Ruff、契约、TypeScript、Vitest、生产构建及 Chr
 通过本机 Ollama 的 qwen3:8b 实际解析 TB5，返回五项需求及并联拓扑建议。二次核对来源、字段和单位，确认后再计算。模型和表单两条路径的 Python 输出摘要一致。详见 [模型对照](docs/milestones/M6/local-llm.json)、[浏览器核对](docs/milestones/M6/local-model.png) 和 [目标验收表](ACCEPTANCE.md)。不允许模型输出元件取值或发起工具调用。
 
 本轮全套 168 项 Python 测试、前端类型检查与构建、契约重生及包含真实本地模型的 Chrome 回归通过。M6-B 只覆盖指定 TB5 输入。M6-A、M6-C 尚有未闭合项。项目不具备生产放行条件。
+
+## 工程护栏 · 量纲与输入范围
+
+需求解析严格区分 mA 与 MA，拒绝错误单位。LDO、Boost 入口拒绝非有限值、负电流和反向输入区间。Buck 最低输入不高于预算采用的母线上界时标记 BUCK_HEADROOM_UNVERIFIED，提示复核占空比及压降，不将容差上限误作必须达到的输出，不授予写图权限。

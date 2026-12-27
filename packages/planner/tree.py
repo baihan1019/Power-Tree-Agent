@@ -44,7 +44,7 @@ def clean(fields):
 
 def parse(text):
     match = (
-        re.fullmatch(PATTERN, text.strip(), re.ASCII | re.IGNORECASE)
+        re.fullmatch(PATTERN, text.strip(), re.ASCII)
         if isinstance(text, str) and len(text) <= 256
         else None
     )
@@ -86,6 +86,8 @@ def validate(nodes, edges):
 
 
 def ldo(lo, hi, load, ambient):
+    if not all(D(x).is_finite() for x in (lo, hi, load, ambient)) or not 0 < lo <= hi or load < 0:
+        raise ValueError("LDO_DOMAIN")
     errors = []
     if lo < D("3.538"):
         errors.append("DROPOUT")
@@ -110,7 +112,7 @@ def ldo(lo, hi, load, ambient):
 
 
 def boost(lo, hi, vo, load):
-    if not 0 < lo <= hi < vo:
+    if not all(D(x).is_finite() for x in (lo, hi, vo, load)) or not 0 < lo <= hi < vo or load < 0:
         raise ValueError("BOOST_DOMAIN")
     errors = []
     if lo < D("1.8") or hi > 6 or vo > 28:
@@ -339,6 +341,8 @@ def solve(fields, lock="auto"):
                 errors.append("BUCK_CURRENT")
             if source > 2:
                 errors.append("SOURCE_CURRENT")
+            # An upper tolerance limit is not a mandatory operating voltage.
+            warnings = ["BUCK_HEADROOM_UNVERIFIED"] if lo <= ceil else []
             if hi > 28 or lo < D("4.5"):
                 errors.append("BUCK_INPUT")
             if buck["status"] != "DRAFT":
@@ -362,6 +366,7 @@ def solve(fields, lock="auto"):
                     "bom": bom,
                     "netlist": nets,
                     "errors": errors,
+                    "warnings": warnings,
                     "noConnects": ["U1.5", "U2.4"],
                     "nets": {"source": "rail_in", "boost": "rail_12"},
                     "buckRecheck": buck,
