@@ -33,7 +33,17 @@
 
 当前已通过嘉立创 EDA 专业版 CLI 的专用会话只读查询器件、符号和封装，保存[库映射](examples/eda-m6.json)和[符号几何](examples/symbols-m35.json)。离线计算读取冻结快照，不会每次调用 CLI。库记录不是实时库存。
 
-**当前仓库不生成可重开的 .eprj3 工程。** SVG 仅是网络标注图。实际写入前还要完成坐标标定、专用目标预览和审批。验收时需重开工程、比对网表和器件绑定、检查 DRC，并验证故障恢复。现有[恢复演练](docs/milestones/M4/process-drill.json)仅使用临时 JSON 文件。
+## TB2
+
+独立原生落图命令仅支持固定的 TPS54202DDCR 单级 Buck 候选。Windows 下完成 README 环境安装，在 PATH 提供嘉立创专业版 lceda-pro，实测桥接版本 4.1.126.e878aa07、HALF_OFFLINE、本机默认 Documents/LCEDA-Pro/projects 目录，需可访问器件库。仅在同意创建新工程时从仓库根目录运行
+
+```powershell
+.venv\Scripts\python -m packages.adapters.lceda.draft
+```
+
+每次使用新名称和独立无界面会话。校验空白页并备份，按 C 编号查库，放置后比对实际引脚坐标。各支路显式写入网名，保存后关闭并从 .eprj3 重开。逐位号比对型号、C 编号、供应商封装字段和网络，检查 EN 标记及 DRC。仅通过草稿门禁后生成 outputs/PowerTree-TB2-*.zip。完整解压并在专业版打开目录内同名 .eprj3，查看 Schematic1 / P1。不能单独搬走入口文件。
+
+work/同名目录保留空白备份、几何、回读、预览和审计。失败时保留现场，不重试写入、不覆盖旧图。实测 11 个器件、7 网、25 个连接引脚。C3、R2、R3 有 ATTRMATCHCODE 警告。单页格式检查提示 COMPANION_MISSING 和 REF_UNVERIFIABLE，不能据此认定所有库引用已验证。禁止据此投板。未实现任意电源树导出、PCB 布线、旧工程重放和真实故障恢复。
 
 ## 怎么处理错误
 

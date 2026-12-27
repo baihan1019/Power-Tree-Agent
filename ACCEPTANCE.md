@@ -7,7 +7,7 @@
 | M3-A | TB2 物料、电气、封装和复算签核 | 阻断 | [证据核对](docs/milestones/M3.2/evidence-audit.json) 有 11 个位号和 8 种唯一映射。36 个实测点未提交，偏压、磁件和焊盘工艺仍待核实 |
 | M3-B | 采购与误选反例 | 软件通过 | [选料测试](tests/test_resolution.py) 与 [降额检查](tests/test_qualification.py) 覆盖错引脚、后缀、库存时效、数量及电气异常 |
 | M3-C | 离线可重放，实时库存独立 | 离线通过 | [选型快照](docs/milestones/M3.2/revision.json)，未授权实时库存保持 UNKNOWN |
-| M4-A | 隔离工程真实重开、网表与 DRC | 阻断 | [几何研究](docs/milestones/M4/circuit-study.json) 未经编辑器落图与重开。库内坐标没有标定为 mil |
+| M4-A | 隔离工程真实重开、网表与 DRC | 部分 | [TB2 草稿](WORKFLOW.md#tb2) 已真实重开，11 件、7 网、25 个连接引脚一致。仍有 ATTRMATCHCODE 和单页格式提示，未放行生产 |
 | M4-B | 重放不增图元，不改其他对象 | 部分 | [模拟重放](docs/milestones/M4/recovery.json) 返回 NOOP，未对真实工程验证 |
 | M4-C | 故障与恢复 | 部分 | [子进程中断](docs/milestones/M4/process-drill.json) 的独占日志、部分写入判定和副本恢复通过。尚无实际 EDA 工程恢复证据 |
 | M5-A | 经标定的芯片级动态模型 | 阻断 | [模型声明](docs/milestones/M5/models.json) 仅覆盖平均模型。现有 TI 下载包不能用于本机 ngspice |
