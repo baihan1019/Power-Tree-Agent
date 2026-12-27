@@ -1175,6 +1175,38 @@
         "title": "Measurements",
         "type": "object"
       },
+      "NativeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate": {
+            "title": "Candidate",
+            "type": "string"
+          },
+          "fields": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Fields",
+            "type": "object"
+          },
+          "lock": {
+            "title": "Lock",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fields",
+          "lock",
+          "revision",
+          "candidate"
+        ],
+        "title": "NativeRequest",
+        "type": "object"
+      },
       "PartLock": {
         "additionalProperties": false,
         "properties": {
@@ -2372,6 +2404,37 @@
           }
         },
         "summary": "Tree Model"
+      }
+    },
+    "/api/v1/tree/native": {
+      "post": {
+        "operationId": "native_tree_api_v1_tree_native_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NativeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Native Tree"
       }
     },
     "/api/v1/tree/study": {

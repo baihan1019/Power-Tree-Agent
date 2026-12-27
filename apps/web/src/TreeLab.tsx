@@ -4,7 +4,7 @@ import "./tree.css";
 
 type Fields=Record<string,string>;
 type Candidate={id:string;schematic:string;buckRecheck:{initialRejection?:string;status:string};busA:string;sourceA:string;marginA:string;errors:string[];warnings:string[];ldo:{inputA:string;junctionEstimateC:string;junctionMarginC:string;currentCeilingA:string|null};boost:{inputA:string;nominalFeedbackV:string};bom:{ref:string;code:string;mpn:string;package:string}[];netlist:Record<string,string[]>;noConnects:string[]};
-type Study={fields:Fields;candidates:Candidate[];revision:string};
+type Study={lock:string;fields:Fields;candidates:Candidate[];revision:string};
 type Trace={vin:number;fault:string|null;points:number;wave:number[][];metrics:{rise:{deviationV:number;recoverMs:number|null};fall:{deviationV:number;recoverMs:number|null};withinStudyLimits:boolean}};
 const initial={minV:"9",maxV:"16",directMA:"800",ldoMA:"120",boostMA:"20"};
 const labels:Fields={minV:"输入下限 V",maxV:"输入上限 V",directMA:"5 V 负载 mA",ldoMA:"3.3 V 负载 mA",boostMA:"12 V 负载 mA"};
@@ -15,6 +15,11 @@ const fmt=(n:string|number)=>Number(n).toFixed(4);
 async function post(path:string,body:unknown){
  const {token}=await (await fetch("/api/v1/session")).json();
  const r=await fetch("/api/v1/tree/"+path,{method:"POST",headers:{"content-type":"application/json","x-pt-token":token,"idempotency-key":crypto.randomUUID()},body:JSON.stringify(body)});
+ if(r.ok && r.headers.get("content-type")?.startsWith("application/zip")){
+   const name=r.headers.get("content-disposition")?.match(/filename="([^"]+)"/)?.[1]||"PowerTree.zip";
+   const a=document.createElement("a");a.href=URL.createObjectURL(await r.blob());a.download=name;a.click();
+   setTimeout(()=>URL.revokeObjectURL(a.href),60000);return name;
+ }
  const data=await r.json();
  if(!r.ok)throw Error(data.code||data.message||"请核对输入和量纲");
  return data;
@@ -74,6 +79,14 @@ export function TreeLab(){
  const [fields,edit]=useState<Fields>(initial),[text,type]=useState("输入 9-16V，5V 800mA，3.3V 120mA，12V 20mA");
  const [origin,describe]=useState("");
  const [pending,review]=useState<Fields>(),[lock,fix]=useState("auto"),[result,set]=useState<Study>(),[err,warn]=useState("");
+ const [exporting,startExport]=useState(false),[file,complete]=useState("");
+ async function create(){
+   if(!result||busy||exporting)return;
+   startExport(true);wait(true);warn("");complete("");
+   try{complete(await post("native",{fields:result.fields,lock:result.lock,revision:result.revision,candidate:result.candidates[idx].id}))}
+   catch(e){warn(String(e)+" · 请检查本机嘉立创专业版连接和工程目录，未自动重试。")}
+   finally{startExport(false);wait(false)}
+ }
  const [busy,wait]=useState(false),[idx,choose]=useState(0),[waves,display]=useState<Trace[]>([]);
  async function run(mode:string){
  wait(true);warn("");try{
@@ -82,14 +95,14 @@ export function TreeLab(){
    if(mode==="parse"){describe("本地规则");review((await post("extract",{text})).fields)}
    else{const r=await post("local-model",{text});describe(r.model+" · 建议 "+r.proposal.architectures.map((k:string)=>names[k]).join(" / "));review(r.proposal.fields)}
  }
- if(mode==="calc"){set(undefined);display([]);choose(0);set(await post("study",{fields,lock}))}
+ if(mode==="calc"){complete("");set(undefined);display([]);choose(0);set(await post("study",{fields,lock}))}
  if(mode==="wave"){const res=await fetch("/api/v1/tree/waves");if(!res.ok)throw Error("未生成仿真数据");display(await res.json())}
  }catch(e){warn(String(e))}finally{wait(false)}
  }
  return <Dialog.Root><Dialog.Trigger>多轨实验台</Dialog.Trigger><Dialog.Portal><Dialog.Overlay className="overlay"/><Dialog.Content className="treeLab">
  <Dialog.Close style={{float:"right"}}>关闭</Dialog.Close>
  <Dialog.Title>多轨实验台　/　工程草稿</Dialog.Title>
- <Dialog.Description>默认规则解析 · 可选本机 Ollama · 独立于当前项目 · 无写图权限</Dialog.Description>
+ <Dialog.Description>默认规则解析 · 可选本机 Ollama · 独立于当前项目 · 仅新建独立工程</Dialog.Description>
  <div className="treeBody"><fieldset disabled={busy}>
  <h4>需求摘录</h4><textarea aria-label="多轨需求" value={text} onChange={e=>{type(e.target.value);review(undefined)}}/>
  <button onClick={()=>run("parse")}>解析并核对</button><button onClick={()=>run("model")} title="仅请求本机 Ollama，需已有 qwen3:8b">本机模型解析</button>
@@ -106,8 +119,12 @@ export function TreeLab(){
  <div className="treeResults">
  {waves.length?<><button disabled={busy} onClick={()=>display([])}>返回多轨预算</button><Wave traces={waves}/></>:result?<>
  <button style={{float:"right"}} onClick={()=>download(result)}>导出候选 JSON</button>
- {result.candidates.map((c,i)=><button key={c.id} aria-pressed={i===idx} onClick={()=>choose(i)}>{names[c.id]} · {fmt(c.sourceA)} A</button>)}
+ {result.candidates.map((c,i)=><button key={c.id} disabled={busy} aria-pressed={i===idx} onClick={()=>{choose(i);complete("")}}>{names[c.id]} · {fmt(c.sourceA)} A</button>)}
  <p className="treeNotice">{result.candidates[idx].errors.join(" · ")||"初筛待复核"}　·　候选物料仅供诊断。需复核母线选料、偏压、峰值、热条件及仿真。</p>
+ <div className="nativeExport">
+ <button className="primary" disabled={busy||!!pending||!!result.candidates[idx].errors.length||!!result.candidates[idx].warnings.length||Number(fields.minV)<9||Number(fields.maxV)>16} onClick={create}>{exporting?"正在落图并重开校验…":"生成 .eprj3 工程"}</button>
+ <span role="status">{file?file+" 已生成，完整解压后打开同名工程。":exporting?"请保持页面打开，完成后自动下载 ZIP。":"仅限 9–16 V 模板。新建本地草稿并下载完整工程包，不覆盖旧图。"}</span>
+ </div>
  <Circuit c={result.candidates[idx]}/>
  </>:<><h3>5 V 母线与两条支路</h3><p>确认左侧电压与负载，计算母线预算，比较并联及级联供电。也可单独回放 TB2 的启动和负载阶跃波形。</p></>}
  </div></div>

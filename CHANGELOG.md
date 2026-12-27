@@ -90,3 +90,7 @@ Python 155 项通过。Ruff、契约、TypeScript、Vitest、生产构建及 Chr
 ## 级联实机复核
 
 等待新建工程身份就绪并核实 Boost 供电从 VOUT 切换至 V33。实机记录见 [验收摘要](docs/milestones/M4/cascade.json)。
+
+## 工作台一键落图
+
+校验当前候选和修订，防止重复写入，实测浏览器下载与重开验证后的 ZIP 一致。

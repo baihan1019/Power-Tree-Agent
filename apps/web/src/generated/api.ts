@@ -262,6 +262,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/tree/native": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Native Tree */
+        post: operations["native_tree_api_v1_tree_native_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/tree/study": {
         parameters: {
             query?: never;
@@ -708,6 +725,19 @@ export interface components {
             design: components["schemas"]["DesignInput"];
             /** Readings */
             readings: string;
+        };
+        /** NativeRequest */
+        NativeRequest: {
+            /** Candidate */
+            candidate: string;
+            /** Fields */
+            fields: {
+                [key: string]: string;
+            };
+            /** Lock */
+            lock: string;
+            /** Revision */
+            revision: string;
         };
         /** PartLock */
         PartLock: {
@@ -1403,6 +1433,37 @@ export interface operations {
                 content: {
                     "application/json": unknown;
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    native_tree_api_v1_tree_native_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NativeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

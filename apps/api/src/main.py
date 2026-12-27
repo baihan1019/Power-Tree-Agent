@@ -3,6 +3,8 @@ import json
 import os
 import secrets
 import sqlite3
+import subprocess
+import threading
 import unicodedata
 import uuid
 from contextlib import closing
@@ -196,6 +198,71 @@ def tree_study(obj: TreeStudy):
         return result
     except ValueError as exc:
         return error(str(exc))
+
+
+class NativeRequest(TreeStudy):
+    revision: str
+    candidate: str
+
+
+native_lock = threading.Lock()
+
+
+def export_native(req, options):
+    from packages.adapters.lceda.draft import generate
+
+    if not native_lock.acquire(blocking=False):
+        return error("EDA_BUSY", 409)
+    try:
+        # Persist the claim before the first side effect. Never retry an unknown write.
+        key = "native:" + req.headers["idempotency-key"]
+        with closing(db()) as c, c:
+            if not c.execute(
+                "insert or ignore into requests values(?,?,?)", (key, digest(options), "{}")
+            ).rowcount:
+                return error("EDA_ALREADY_REQUESTED", 409)
+        bundle = generate(**options)
+        return Response(
+            bundle.read_bytes(),
+            media_type="application/zip",
+            headers={
+                "Content-Disposition": f'attachment; filename="{bundle.name}"',
+                "Cache-Control": "no-store",
+            },
+        )
+    except (RuntimeError, OSError, ValueError, KeyError, TimeoutError, subprocess.TimeoutExpired) as exc:
+        return error("EDA_EXPORT_FAILED", 503, type(exc).__name__)
+    finally:
+        native_lock.release()
+
+
+@app.post(prefix + "/tree/native", response_class=Response)
+def native_tree(obj: NativeRequest, req: Request):
+    from packages.planner.tree import solve
+
+    try:
+        study = solve(obj.fields, obj.lock)
+        if study["revision"] != obj.revision:
+            return error("STALE_STUDY", 409)
+        chosen = next((c for c in study["candidates"] if c["id"] == obj.candidate), None)
+        if not chosen or chosen["errors"] or chosen["warnings"]:
+            return error("BLOCKED_CANDIDATE")
+        f = study["fields"]
+        if not 9 <= float(f["minV"]) <= float(f["maxV"]) <= 16:
+            return error("BUCK_TEMPLATE_RANGE")
+        return export_native(
+            req,
+            {
+                "min_v": f["minV"],
+                "max_v": f["maxV"],
+                "load_ma": f["directMA"],
+                "ldo_ma": f["ldoMA"],
+                "boost_ma": f["boostMA"],
+                "topology": chosen["id"],
+            },
+        )
+    except ValueError:
+        return error("INVALID_STUDY")
 
 
 @app.get(prefix + "/tree/waves")
