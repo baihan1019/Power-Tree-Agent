@@ -52,3 +52,13 @@ work/同名目录保留空白备份、几何、回读、预览和审计。失败
 - 独立单路 TB2 平均模型的阶跃偏差仍超限，恢复参考料后仍然拒绝通过。它没有验证上述三轨方案。见[回归记录](docs/milestones/M5/healing.json)。
 
 开发过程按实际时间记录在[提交历史](https://github.com/baihan1019/Power-Tree-Agent/commits/main/)和[开发日志](CHANGELOG.md)。最早的本地研发阶段只有一次集中归档。
+
+## 单级 Buck 动态参数
+
+在仓库根目录执行以下命令，创建新的本地原理图草稿。
+
+```powershell
+.venv\Scripts\python -m packages.adapters.lceda.draft --min-v 10 --max-v 15 --load-ma 1000 --cin-uf 35
+```
+
+当前原生模板输出固定 5 V，输入上下限需在 9–16 V，负载为正且最多 1100 mA。Python 对实际输入及负载调用 resize 复算和重新选料，不能收敛到支持的器件组时中止，上限内仍可能被拒绝。默认 9–16 V、800 mA。cin-uf 为输入端最小标称总容量，默认 22，最大 44。按实际库容值向上取整，上例增加 C12，并联两颗 22 µF，实测回读 12 件、27 个连接引脚。未校正新增电容直流偏压及浪涌，不能当作有效容量保证。work 下同名目录的 plan.json 保留请求、基础计算、实际图纸和器件清单，audit.json 记录重开审计。

@@ -4,8 +4,11 @@ from packages.circuit_ir.candidate import compile_tb2
 from packages.circuit_ir.tb2_sheet import build
 
 
-def audit(result):
+def audit(result, sheet=None):
+    sheet = sheet or build()
     parts = compile_tb2()["identities"]
+    if "C12.1" in sheet["pins"]:
+        parts = parts | {"C12": parts["C1"]}
     pins = {}
     seen = set()
     for component in result["net"]["components"].values():
@@ -26,7 +29,7 @@ def audit(result):
             if number != pin["number"]:
                 raise ValueError("PIN_NUMBER " + ref)
             pins[ref + "." + number] = pin["net"]
-    expected = build()["pins"]
+    expected = dict(sheet["pins"])
     expected["U1.5"] = ""
     if seen != set(parts) or pins != expected:
         diff = sorted(key for key in pins.keys() | expected.keys() if pins.get(key) != expected.get(key))

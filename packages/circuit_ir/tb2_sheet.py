@@ -102,7 +102,10 @@ def build():
 
 
 def validate(sheet, observed):
-    if sheet != build():
+    from .native_design import plan
+
+    expected = plan(**sheet["request"]) if "request" in sheet else build()
+    if sheet != expected:
         raise ValueError("PLAN_CHANGED")
     if set(observed) != set(sheet["pins"]):
         raise ValueError("PIN_SET")

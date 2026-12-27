@@ -1,5 +1,6 @@
 """Single-purpose, create-only native TB2 drawing. No caller project, code, or paths."""
 
+import argparse
 import json
 import shutil
 import subprocess
@@ -10,7 +11,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from packages.adapters.lceda.audit_tb2 import audit
 from packages.adapters.lceda.native_page import check_parent, finalize
-from packages.circuit_ir.tb2_sheet import NOTES, build, validate
+from packages.circuit_ir.native_design import plan
+from packages.circuit_ir.tb2_sheet import NOTES, validate
 
 ROOT = Path.home() / "Documents" / "LCEDA-Pro" / "projects"
 VERSION = "4.1.126.e878aa07"
@@ -29,11 +31,14 @@ def _cli(*args, source=None):
         [exe, *args],
         input=source.encode() if source else None,
         capture_output=True,
-        timeout=180,
+        timeout=360,
         check=False,
     )
     body = json.loads(result.stdout)
-    require(not result.returncode and body.get("ok") is True, str(body.get("error"))[:450])
+    require(
+        not result.returncode and body.get("ok") is True,
+        str(body.get("error") or ("CLI_EXIT", args[0], result.returncode))[:450],
+    )
     return body["value"]
 
 
@@ -97,7 +102,7 @@ def _run(sid, code, **params):
         "--session",
         sid,
         "--timeout",
-        "120000",
+        "300000",
         "--code-file",
         "-",
         source="const cfg=" + json.dumps(params, ensure_ascii=True) + ";" + PRELUDE + code,
@@ -193,12 +198,14 @@ return {net,drc,svg:await svg.text()};
 
 def _deliver(project, work, result, geometry):
     print(str(result["drc"])[:380])
-    report = audit(result)
+    sheet = plan(**json.loads((work / "plan.json").read_bytes())["request"])
+    report = audit(result, sheet)
+    report["request"] = sheet["request"]
     for component in result["net"]["components"].values():
         props = component["props"]
         if props["Designator"] in NOTES:
             require(props["Value"] == NOTES[props["Designator"]][2], "VALUE_LABEL")
-    validate(build(), geometry["points"])
+    validate(sheet, geometry["points"])
     (page,) = project.rglob("*.esch2")
     marks = []
     for line in page.read_text(encoding="utf8").splitlines():
@@ -249,14 +256,15 @@ def _deliver(project, work, result, geometry):
     return bundle
 
 
-def generate():
-    sheet = build()
+def generate(**request):
+    sheet = plan(**request)
     name = "PowerTree-TB2-" + uuid.uuid4().hex[:10]
     project = ROOT / name
     manifest = project / (name + ".eprj3")
     require(not project.exists() and not project.is_symlink() and not project.is_junction(), "EXISTS")
     work = Path("work") / name
     work.mkdir(parents=True, exist_ok=False)
+    (work / "plan.json").write_text(json.dumps(sheet, indent=2), encoding="utf8")
     print(name, flush=True)
     with _session() as sid:
         dest = _run(sid, CREATE, name=name)
@@ -294,4 +302,7 @@ def _reopen(project, work, dest, geometry):
 
 
 if __name__ == "__main__":
-    generate()
+    parser = argparse.ArgumentParser()
+    for key in ("min-v", "max-v", "load-ma", "cin-uf"):
+        parser.add_argument("--" + key, default=argparse.SUPPRESS)
+    generate(**vars(parser.parse_args()))
