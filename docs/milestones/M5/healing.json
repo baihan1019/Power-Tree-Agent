@@ -114,6 +114,77 @@
         },
         "withinStudyLimits": false
       }
+    ],
+    "changes": [
+      {
+        "vin": 9,
+        "diagnosis": {
+          "fault": "INDUCTANCE",
+          "ref": "L1",
+          "fromSI": "0.000001",
+          "toSI": "0.000047",
+          "replacement": "C329892",
+          "replacementMPN": "SSL1306T-470M-N"
+        },
+        "delta": {
+          "removed": [],
+          "introduced": [],
+          "remaining": [
+            "fall_V",
+            "rise_V"
+          ],
+          "beforePeakV": 0.2850584685187716,
+          "afterPeakV": 0.42367373977449585,
+          "modelWindowPass": false,
+          "deviceRelease": false
+        }
+      },
+      {
+        "vin": 12,
+        "diagnosis": {
+          "fault": "INDUCTANCE",
+          "ref": "L1",
+          "fromSI": "0.000001",
+          "toSI": "0.000047",
+          "replacement": "C329892",
+          "replacementMPN": "SSL1306T-470M-N"
+        },
+        "delta": {
+          "removed": [],
+          "introduced": [],
+          "remaining": [
+            "fall_V",
+            "rise_V"
+          ],
+          "beforePeakV": 0.2850584685187716,
+          "afterPeakV": 0.42367373977449585,
+          "modelWindowPass": false,
+          "deviceRelease": false
+        }
+      },
+      {
+        "vin": 16,
+        "diagnosis": {
+          "fault": "INDUCTANCE",
+          "ref": "L1",
+          "fromSI": "0.000001",
+          "toSI": "0.000047",
+          "replacement": "C329892",
+          "replacementMPN": "SSL1306T-470M-N"
+        },
+        "delta": {
+          "removed": [],
+          "introduced": [],
+          "remaining": [
+            "fall_V",
+            "rise_V"
+          ],
+          "beforePeakV": 0.2850584685187716,
+          "afterPeakV": 0.42367373977449585,
+          "modelWindowPass": false,
+          "deviceRelease": false
+        }
+      }
     ]
   },
   "CAPACITY": {
@@ -231,6 +302,77 @@
         },
         "withinStudyLimits": false
       }
+    ],
+    "changes": [
+      {
+        "vin": 9,
+        "diagnosis": {
+          "fault": "CAPACITY",
+          "ref": "C2",
+          "fromSI": "1E-7",
+          "toSI": "0.000022",
+          "replacement": "C53084530",
+          "replacementMPN": "CC1210X7R25V226MN"
+        },
+        "delta": {
+          "removed": [],
+          "introduced": [],
+          "remaining": [
+            "fall_V",
+            "rise_V"
+          ],
+          "beforePeakV": 0.5330040596364309,
+          "afterPeakV": 0.42367373977449585,
+          "modelWindowPass": false,
+          "deviceRelease": false
+        }
+      },
+      {
+        "vin": 12,
+        "diagnosis": {
+          "fault": "CAPACITY",
+          "ref": "C2",
+          "fromSI": "1E-7",
+          "toSI": "0.000022",
+          "replacement": "C53084530",
+          "replacementMPN": "CC1210X7R25V226MN"
+        },
+        "delta": {
+          "removed": [],
+          "introduced": [],
+          "remaining": [
+            "fall_V",
+            "rise_V"
+          ],
+          "beforePeakV": 0.5330040596364309,
+          "afterPeakV": 0.42367373977449585,
+          "modelWindowPass": false,
+          "deviceRelease": false
+        }
+      },
+      {
+        "vin": 16,
+        "diagnosis": {
+          "fault": "CAPACITY",
+          "ref": "C2",
+          "fromSI": "1E-7",
+          "toSI": "0.000022",
+          "replacement": "C53084530",
+          "replacementMPN": "CC1210X7R25V226MN"
+        },
+        "delta": {
+          "removed": [],
+          "introduced": [],
+          "remaining": [
+            "fall_V",
+            "rise_V"
+          ],
+          "beforePeakV": 0.5330040596364309,
+          "afterPeakV": 0.42367373977449585,
+          "modelWindowPass": false,
+          "deviceRelease": false
+        }
+      }
     ]
   },
   "DIVIDER": {
@@ -347,6 +489,95 @@
           "maxV": 5.389209496507966
         },
         "withinStudyLimits": false
+      }
+    ],
+    "changes": [
+      {
+        "vin": 9,
+        "diagnosis": {
+          "fault": "DIVIDER",
+          "ref": "R1",
+          "fromSI": "130000",
+          "toSI": "100000",
+          "replacement": "C19679999",
+          "replacementMPN": "PTFR0805A100KN9"
+        },
+        "delta": {
+          "removed": [
+            "fall_T",
+            "full",
+            "light",
+            "return",
+            "rise_T"
+          ],
+          "introduced": [],
+          "remaining": [
+            "fall_V",
+            "rise_V"
+          ],
+          "beforePeakV": 1.6878974013676107,
+          "afterPeakV": 0.42367373977449585,
+          "modelWindowPass": false,
+          "deviceRelease": false
+        }
+      },
+      {
+        "vin": 12,
+        "diagnosis": {
+          "fault": "DIVIDER",
+          "ref": "R1",
+          "fromSI": "130000",
+          "toSI": "100000",
+          "replacement": "C19679999",
+          "replacementMPN": "PTFR0805A100KN9"
+        },
+        "delta": {
+          "removed": [
+            "fall_T",
+            "full",
+            "light",
+            "return",
+            "rise_T"
+          ],
+          "introduced": [],
+          "remaining": [
+            "fall_V",
+            "rise_V"
+          ],
+          "beforePeakV": 1.6878974013676107,
+          "afterPeakV": 0.42367373977449585,
+          "modelWindowPass": false,
+          "deviceRelease": false
+        }
+      },
+      {
+        "vin": 16,
+        "diagnosis": {
+          "fault": "DIVIDER",
+          "ref": "R1",
+          "fromSI": "130000",
+          "toSI": "100000",
+          "replacement": "C19679999",
+          "replacementMPN": "PTFR0805A100KN9"
+        },
+        "delta": {
+          "removed": [
+            "fall_T",
+            "full",
+            "light",
+            "return",
+            "rise_T"
+          ],
+          "introduced": [],
+          "remaining": [
+            "fall_V",
+            "rise_V"
+          ],
+          "beforePeakV": 1.6878974013676107,
+          "afterPeakV": 0.42367373977449585,
+          "modelWindowPass": false,
+          "deviceRelease": false
+        }
       }
     ]
   },

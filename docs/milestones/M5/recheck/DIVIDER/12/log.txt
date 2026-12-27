@@ -36,12 +36,12 @@ vin#branch                                   0
 
 No. of Data Rows : 7030
 
-Total analysis time (seconds) = 0.0493853
+Total analysis time (seconds) = 0.0972518
 
-Total elapsed time (seconds) = 0.057 
+Total elapsed time (seconds) = 0.118 
 
 Total DRAM available = 16119.773 MB.
-DRAM currently available = 5053.121 MB.
-Maximum ngspice program size =    9.969 MB.
-Current ngspice program size =    9.969 MB.
+DRAM currently available = 4866.609 MB.
+Maximum ngspice program size =    9.965 MB.
+Current ngspice program size =    9.965 MB.
 

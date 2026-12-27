@@ -6,6 +6,7 @@ from pathlib import Path
 
 from packages.circuit_ir.candidate import baseline, compile_tb2, verify
 from packages.healing.candidates import repair
+from packages.healing.recheck import audit, locate
 from packages.simulation.transient import FAULTS, MODEL, simulate
 from scripts.rehearse import exercise
 
@@ -77,6 +78,7 @@ def main():
         if replacement != c:
             raise RuntimeError("RECHECK_CHANGED")
         regress = []
+        changes = []
         for v in [9, 12, 16]:
             after = simulate(replacement, v, five / "recheck" / fault / str(v))
             before = next(r for r in results if r["vin"] == v and not r["fault"])
@@ -89,9 +91,19 @@ def main():
                     new = after["metrics"][window][metric]
                     if value != new and (value is None or new is None or abs(value - new) > 1e-6):
                         raise RuntimeError("RAW_METRIC_DRIFT")
+            observed = next(r for r in results if r["vin"] == v and r["fault"] == fault)
+            diagnosis = locate(
+                replacement, v, (five / fault / str(v) / "case.cir").read_text(encoding="ascii")
+            )
+            if diagnosis["fault"] != fault:
+                raise RuntimeError("FAULT_CLASSIFICATION")
+            changes.append(
+                {"vin": v, "diagnosis": diagnosis, "delta": audit(observed["metrics"], after["metrics"])}
+            )
             regress.append(after["metrics"])
         healing[fault].update(
             regression=regress,
+            changes=changes,
             stop="REGRESSION_FAILED"
             if not all(r["withinStudyLimits"] for r in regress)
             else "MODEL_UNKNOWN",
