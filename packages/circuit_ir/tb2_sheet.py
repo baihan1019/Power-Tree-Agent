@@ -109,8 +109,10 @@ def validate(sheet, observed):
         raise ValueError("PLAN_CHANGED")
     if set(observed) != set(sheet["pins"]):
         raise ValueError("PIN_SET")
+    from .rails import routes
+
     occupied = {}
-    for wire in sheet["wires"]:
+    for wire in routes(sheet, observed):
         points = wire["line"]
         for (x, y), (u, v) in itertools.pairwise(points):
             if (x == u) == (y == v):

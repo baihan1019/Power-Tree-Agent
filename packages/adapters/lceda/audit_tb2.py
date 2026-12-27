@@ -9,6 +9,11 @@ def audit(result, sheet=None):
     parts = compile_tb2()["identities"]
     if "C12.1" in sheet["pins"]:
         parts = parts | {"C12": parts["C1"]}
+    if sheet["kind"] == "TREE_DRAFT":
+        parts = {
+            row["ref"]: {"lcscId": row["code"], "mpn": row["mpn"], "package": row["package"]}
+            for row in sheet["calculation"]["candidates"][0]["bom"]
+        }
     pins = {}
     seen = set()
     for component in result["net"]["components"].values():
@@ -30,7 +35,7 @@ def audit(result, sheet=None):
                 raise ValueError("PIN_NUMBER " + ref)
             pins[ref + "." + number] = pin["net"]
     expected = dict(sheet["pins"])
-    expected["U1.5"] = ""
+    expected = {p: ("" if n == "NC" else n) for p, n in expected.items()}
     if seen != set(parts) or pins != expected:
         diff = sorted(key for key in pins.keys() | expected.keys() if pins.get(key) != expected.get(key))
         raise ValueError("NETLIST " + ",".join(diff))

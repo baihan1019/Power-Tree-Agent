@@ -12,6 +12,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from packages.adapters.lceda.audit_tb2 import audit
 from packages.adapters.lceda.native_page import check_parent, finalize
 from packages.circuit_ir.native_design import plan
+from packages.circuit_ir.rails import routes
 from packages.circuit_ir.tb2_sheet import NOTES, validate
 
 ROOT = Path.home() / "Documents" / "LCEDA-Pro" / "projects"
@@ -140,17 +141,17 @@ for (const item of parts){
  const matches=await eda.lib_Device.getByLcscIds(item.code,undefined,true);
  ensure(matches.length===1,'not unique '+item.code);
  const d=matches[0];
- ensure(d.libraryUuid===library && d.name===item.mpn &&
+ ensure(d.libraryUuid===library && d.name===(item.device||item.mpn) &&
    d.otherProperty?.['Manufacturer Part']===item.mpn && d.otherProperty?.['Supplier Part']===item.code,'identity '+item.ref);
  const g=await eda.lib_Symbol.getGeometry(d.symbol.uuid,d.symbol.libraryUuid);
- ensure(g?.pins.length===(item.ref==='U1'?6:2),'symbol '+item.ref);
+ ensure(g?.pins.length===(item.ref==='U1'?6:['U2','U3'].includes(item.ref)?5:2),'symbol '+item.ref);
  resolved.push(item);
 }
 const points={},ids={};
 for (const item of resolved){
  await check(id,name);
  const r=await get(eda.sch_SourcePrimitiveComponent.add({...page.ctx,libraryUuid:library,
-   name:item.mpn,x:item.x,y:item.y,rotation:item.rotation,designator:item.ref}));
+   name:item.device||item.mpn,x:item.x,y:item.y,rotation:item.rotation,designator:item.ref}));
  ensure(r.designator===item.ref&&r.primitiveId,'reference');
  const pins=await get(eda.sch_SourcePin.getGeometry({...page.ctx,primitiveId:r.primitiveId}));
  for(const pin of pins){
@@ -160,13 +161,13 @@ for (const item of resolved){
  }
 }
 await persist(id);
-return {points,nc:ids['U1.5']};
+return {points,nc:cfg.noConnects.map(k=>ids[k])};
 """
 
 WIRE = """
 const {id,name,wires,texts,nc}=cfg,page=await pageInfo(id,name);
 ensure(page.uuid===cfg.page,'page drift');
-await get(eda.sch_SourcePin.setNoConnect({...page.ctx,primitiveId:nc[0],pinId:nc[1],noConnect:true}));
+for(const [primitiveId,pinId] of nc)await get(eda.sch_SourcePin.setNoConnect({...page.ctx,primitiveId,pinId,noConnect:true}));
 for(const w of wires){
  await check(id,name);
  const opt={...page.ctx,line:w.line,net:w.name};
@@ -213,7 +214,7 @@ def _deliver(project, work, result, geometry):
             attr = json.loads(line.split("||", 1)[1].removesuffix("|"))
             if attr.get("key") == "NO_CONNECT" and attr.get("value") == "yes":
                 marks.append(attr["parentId"])
-    require(marks == [geometry["nc"][1]], "NC_MARKER")
+    require(sorted(marks) == sorted(n[1] for n in geometry["nc"]), "NC_MARKER")
     _, _, parent = check_parent(page)
     status = _cli("format", "validate", "--file", page.as_posix(), "--max-problems", "5")
     summary = status["summary"]
@@ -228,7 +229,12 @@ def _deliver(project, work, result, geometry):
         summary["error"] == 0 and summary["warning"] == 0,
         "FORMAT",
     )
-    report.update(parentVerified=True, formatSummary=summary, noConnect="U1.5", bridgeVersion=VERSION)
+    report.update(
+        parentVerified=True,
+        formatSummary=summary,
+        noConnect=[p for p, n in sheet["pins"].items() if n == "NC"],
+        bridgeVersion=VERSION,
+    )
     output = Path("outputs")
     output.mkdir(exist_ok=True)
     bundle = output / (project.name + ".zip")
@@ -258,7 +264,9 @@ def _deliver(project, work, result, geometry):
 
 def generate(**request):
     sheet = plan(**request)
-    name = "PowerTree-TB2-" + uuid.uuid4().hex[:10]
+    name = ("PowerTree-Rails-" if sheet["kind"] == "TREE_DRAFT" else "PowerTree-TB2-") + uuid.uuid4().hex[
+        :10
+    ]
     project = ROOT / name
     manifest = project / (name + ".eprj3")
     require(not project.exists() and not project.is_symlink() and not project.is_junction(), "EXISTS")
@@ -273,12 +281,27 @@ def generate(**request):
         require(manifest.is_file() and project.resolve().parent == ROOT.resolve(), "UNEXPECTED_ROOT")
         shutil.copytree(project, work / "baseline")
         print("Blank project verified", flush=True)
-        geometry = _run(sid, PLACE, **dest, parts=sheet["parts"], library=LIB)
+        geometry = _run(
+            sid,
+            PLACE,
+            **dest,
+            parts=sheet["parts"],
+            library=LIB,
+            noConnects=[p for p, n in sheet["pins"].items() if n == "NC"],
+        )
         (work / "geometry.json").write_text(json.dumps(geometry))
         validate(sheet, geometry["points"])
         print("Placed and checked pins", flush=True)
         require(
-            _run(sid, WIRE, **dest, wires=sheet["wires"], texts=sheet["texts"], nc=geometry["nc"]), "WIRE"
+            _run(
+                sid,
+                WIRE,
+                **dest,
+                wires=routes(sheet, geometry["points"]),
+                texts=sheet["texts"],
+                nc=geometry["nc"],
+            ),
+            "WIRE",
         )
     finalize(project, work, dest["page"])
     return _reopen(project, work, dest, geometry)
@@ -303,6 +326,6 @@ def _reopen(project, work, dest, geometry):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    for key in ("min-v", "max-v", "load-ma", "cin-uf"):
+    for key in ("min-v", "max-v", "load-ma", "cin-uf", "ldo-ma", "boost-ma", "topology"):
         parser.add_argument("--" + key, default=argparse.SUPPRESS)
     generate(**vars(parser.parse_args()))

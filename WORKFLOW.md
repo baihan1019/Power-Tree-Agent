@@ -35,7 +35,7 @@
 
 ## TB2
 
-独立原生落图命令仅支持固定的 TPS54202DDCR 单级 Buck 候选。Windows 下完成 README 环境安装，在 PATH 提供嘉立创专业版 lceda-pro，实测桥接版本 4.1.126.e878aa07、HALF_OFFLINE、本机默认 Documents/LCEDA-Pro/projects 目录，需可访问器件库。仅在同意创建新工程时从仓库根目录运行
+独立原生落图命令默认生成 TPS54202DDCR 单级 Buck 候选，动态与三轨参数见下文。Windows 下完成 README 环境安装，在 PATH 提供嘉立创专业版 lceda-pro，实测桥接版本 4.1.126.e878aa07、HALF_OFFLINE、本机默认 Documents/LCEDA-Pro/projects 目录，需可访问器件库。仅在同意创建新工程时从仓库根目录运行
 
 ```powershell
 .venv\Scripts\python -m packages.adapters.lceda.draft
@@ -62,3 +62,15 @@ work/同名目录保留空白备份、几何、回读、预览和审计。失败
 ```
 
 当前原生模板输出固定 5 V，输入上下限需在 9–16 V，负载为正且最多 1100 mA。Python 对实际输入及负载调用 resize 复算和重新选料，不能收敛到支持的器件组时中止，上限内仍可能被拒绝。默认 9–16 V、800 mA。cin-uf 为输入端最小标称总容量，默认 22，最大 44。按实际库容值向上取整，上例增加 C12，并联两颗 22 µF，实测回读 12 件、27 个连接引脚。未校正新增电容直流偏压及浪涌，不能当作有效容量保证。work 下同名目录的 plan.json 保留请求、基础计算、实际图纸和器件清单，audit.json 记录重开审计。
+
+## 三轨自动落图
+
+在仓库根目录运行
+
+```powershell
+.venv\Scripts\python -m packages.adapters.lceda.draft --min-v 9 --max-v 16 --load-ma 800 --ldo-ma 120 --boost-ma 20 --topology auto
+```
+
+三路电流依次为直接 5 V、3.3 V、12 V 的负载，单位 mA。后两项须成对传入，三轨模板暂用 22 µF 输入。auto 从 M6 规划器的并联和级联方案中选择，parallel 指 Boost 接 5 V，cascade 指 Boost 接 3.3 V。强制接法也须通过电流、热预算和参考物料组检查。级联可用较小负载做测试，例如 --ldo-ma 30 --boost-ma 10 --topology cascade。
+
+原理图 VOUT、V33、V12 分别为三条输出母线。分开的同名导线通过网名连接。实测 auto 示例选择 parallel，重开后逐位号校验 22 个器件、11 个网络、52 个连接引脚和 U1.5、U2.4 两处未连接标记。文件夹名以 PowerTree-Rails- 开头。原始计算和备选方案在 work 下的 plan.json 中。仅输出独立参考草稿，保留 UNKNOWN 与 canWrite=false 的生产限制。没有验证 PCB、环路、实板温升或动态负载。

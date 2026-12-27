@@ -82,3 +82,7 @@ Python 155 项通过。Ruff、契约、TypeScript、Vitest、生产构建及 Chr
 ## 动态参数落图
 
 按输入范围和负载复算 Buck，按标称容量生成并验证输入电容组。实机记录见 [验收摘要](docs/milestones/M4/doc2.json)。
+
+## 多级电源树
+
+接入 M6 并联与级联选路，生成三轨工程并核验 22 件和 11 网。实机记录见 [验收摘要](docs/milestones/M4/doc3.json)。

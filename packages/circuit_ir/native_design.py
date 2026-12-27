@@ -9,7 +9,16 @@ from packages.circuit_ir.tb2_sheet import build
 from packages.planner.tree import CTX, NUM, fmt, resize
 
 
-def plan(min_v="9", max_v="16", load_ma="800", cin_uf="22"):
+def plan(min_v="9", max_v="16", load_ma="800", cin_uf="22", ldo_ma=None, boost_ma=None, topology="auto"):
+    if ldo_ma is not None or boost_ma is not None or topology != "auto":
+        from .rails import tree
+
+        if cin_uf != "22" or not ldo_ma or not boost_ma:
+            raise ValueError("TREE_ARGUMENTS")
+        return tree(
+            {"minV": min_v, "maxV": max_v, "directMA": load_ma, "ldoMA": ldo_ma, "boostMA": boost_ma},
+            topology,
+        )
     values = (min_v, max_v, load_ma, cin_uf)
     if not all(isinstance(x, str) and re.fullmatch(NUM, x) and D(x) > 0 for x in values):
         raise ValueError("NUMBER")
