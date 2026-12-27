@@ -15,3 +15,5 @@ dist/
 *.eprj*
 test-results/
 playwright-report/
+
+.codex-attachments/

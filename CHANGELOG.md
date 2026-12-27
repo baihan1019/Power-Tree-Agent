@@ -26,3 +26,7 @@ Python 155 项通过。Ruff、契约、TypeScript、Vitest、生产构建及 Chr
 - [ ] M6 真实模型解析记录、三类芯片实物闭环与多轨工程回读。
 
 当前仅供设计研究，禁止把诊断草稿作为生产文件。
+
+## M3 复核 · 实测证据完整性
+
+新增 `uv run --frozen python -m scripts.qualify`。将本机 CSV 保存在 work/qualification/measurements.csv，原始文件放在同级 raw 目录。按工况逐一核对摘要和指标，仅报告缺失与异常，不自动签核。原始文件不进 Git。物料、采购、封装、工况及证据相关 41 项测试通过。[本次证据清单](docs/milestones/M3.2/evidence-audit.json) 仍缺 36 组实测，M3-A 保持阻断。
