@@ -1,0 +1,4 @@
+# Generated files are compared byte-for-byte on Windows.
+apps/web/src/generated/* -text
+*.png binary
+*.raw -text

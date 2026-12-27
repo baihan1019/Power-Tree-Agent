@@ -40,3 +40,9 @@ Python 155 项通过。Ruff、契约、TypeScript、Vitest、生产构建及 Chr
 新增网表单故障定位和逐角点退化检查。通过物理位号和网络对比定位感量、容量及分压偏差，拒绝连接变化、用户锁定和多项偏差。17 项测试通过，重新运行 12 场景与 9 次修复回归。[每轮报告](docs/milestones/M5/healing.json) 记录原值、参考值、替代料、消除与新增异常。恢复参考组后仍超限，不接受修复。
 
 复核 TI 的 SLVMBJ5C 与本机另一份下载，两份 SHA-256 均为 39e524bc2cc9a71a22e8afb753ccc5f2f8ee16ca0f491763b52ba1eb9c16271b，主子电路带 CDNENCSTART 标记，未将该文件交给 ngspice 或收入仓库。当前平均模型不可作为原厂芯片验收依据。
+
+## M6 复核 · 本机模型与表单对照
+
+通过本机 Ollama 的 qwen3:8b 实际解析 TB5，返回五项需求及并联拓扑建议。二次核对来源、字段和单位，确认后再计算。模型和表单两条路径的 Python 输出摘要一致。详见 [模型对照](docs/milestones/M6/local-llm.json)、[浏览器核对](docs/milestones/M6/local-model.png) 和 [目标验收表](ACCEPTANCE.md)。不允许模型输出元件取值或发起工具调用。
+
+本轮全套 168 项 Python 测试、前端类型检查与构建、契约重生及包含真实本地模型的 Chrome 回归通过。M6-B 只覆盖指定 TB5 输入。M6-A、M6-C 尚有未闭合项。项目不具备生产放行条件。

@@ -157,6 +157,32 @@ def tree_extract(obj: TreeExcerpt):
         return error("REQUIREMENTS_FORMAT")
 
 
+@app.post(prefix + "/tree/local-model")
+def tree_model(obj: TreeExcerpt):
+    from http.client import HTTPException as ProtocolError
+
+    from packages.adapters.local_planner import propose
+
+    try:
+        return propose(obj.text)
+    except (OSError, ProtocolError, KeyError, TypeError, AttributeError):
+        return error("LOCAL_MODEL_UNAVAILABLE", 503)
+    except ValueError as exc:
+        known = {
+            "TIMEOUT",
+            "REFUSED",
+            "NON_JSON",
+            "SOURCE_MISMATCH",
+            "ARCHITECTURE",
+            "UNAUTHORIZED_FIELD",
+            "MODEL_NOT_INSTALLED",
+            "REQUIREMENTS_FORMAT",
+            "MODEL_RESPONSE",
+            "LOCAL_MODEL_UNAVAILABLE",
+        }
+        return error(str(exc) if str(exc) in known else "INVALID_MODEL_RESULT")
+
+
 @app.post(prefix + "/tree/study")
 def tree_study(obj: TreeStudy):
     from packages.planner.tree import solve

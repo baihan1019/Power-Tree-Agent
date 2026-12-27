@@ -2338,6 +2338,42 @@
         "summary": "Tree Extract"
       }
     },
+    "/api/v1/tree/local-model": {
+      "post": {
+        "operationId": "tree_model_api_v1_tree_local_model_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TreeExcerpt"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Tree Model"
+      }
+    },
     "/api/v1/tree/study": {
       "post": {
         "operationId": "tree_study_api_v1_tree_study_post",

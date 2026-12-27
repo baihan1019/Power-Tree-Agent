@@ -1,0 +1,22 @@
+{
+  "provider": "Ollama",
+  "model": "qwen3:8b",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "source": "输入 9-16V，5V 800mA，3.3V 120mA，12V 20mA",
+  "proposal": {
+    "fields": {
+      "minV": "9",
+      "maxV": "16",
+      "directMA": "800",
+      "ldoMA": "120",
+      "boostMA": "20"
+    },
+    "architectures": [
+      "parallel"
+    ]
+  },
+  "formDigest": "8a8816dc1ee69948ac8bd4f2853b05bb32fef62e5605e0903f9d18584cb6e13d",
+  "parsedDigest": "8a8816dc1ee69948ac8bd4f2853b05bb32fef62e5605e0903f9d18584cb6e13d",
+  "sameResult": true,
+  "scope": "TB5 fixture only; engineering decisions recomputed in Python"
+}

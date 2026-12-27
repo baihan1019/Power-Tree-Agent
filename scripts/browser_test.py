@@ -127,6 +127,11 @@ with tempfile.TemporaryDirectory() as t:
             assert b"vavg_V_WINDOW" in review.value.path().read_bytes()
             page.get_by_role("button", name="关闭", exact=True).click()
             page.get_by_text("多轨实验台", exact=True).click()
+            if os.getenv("PT_TEST_OLLAMA") == "1":
+                page.get_by_text("本机模型解析", exact=True).click()
+                page.get_by_text("qwen3:8b · 建议", exact=False).wait_for(timeout=320000)
+                page.screenshot(path="docs/milestones/M6/local-model.png")
+                page.get_by_text("确认填入").click()
             page.get_by_text("解析并核对").click()
             page.get_by_text("确认填入").click()
             page.get_by_text("计算多轨预算").click()

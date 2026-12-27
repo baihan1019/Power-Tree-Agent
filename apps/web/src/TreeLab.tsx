@@ -68,11 +68,16 @@ function Circuit({c}:{c:Candidate}){
 }
 export function TreeLab(){
  const [fields,edit]=useState<Fields>(initial),[text,type]=useState("输入 9-16V，5V 800mA，3.3V 120mA，12V 20mA");
+ const [origin,describe]=useState("");
  const [pending,review]=useState<Fields>(),[lock,fix]=useState("auto"),[result,set]=useState<Study>(),[err,warn]=useState("");
  const [busy,wait]=useState(false),[idx,choose]=useState(0),[waves,display]=useState<Trace[]>([]);
  async function run(mode:string){
  wait(true);warn("");try{
- if(mode==="parse"){review((await post("extract",{text})).fields)}
+ if(mode==="parse"||mode==="model"){
+   review(undefined);
+   if(mode==="parse"){describe("本地规则");review((await post("extract",{text})).fields)}
+   else{const r=await post("local-model",{text});describe(r.model+" · 建议 "+r.proposal.architectures.map((k:string)=>names[k]).join(" / "));review(r.proposal.fields)}
+ }
  if(mode==="calc"){set(undefined);display([]);choose(0);set(await post("study",{fields,lock}))}
  if(mode==="wave"){const res=await fetch("/api/v1/tree/waves");if(!res.ok)throw Error("未生成仿真数据");display(await res.json())}
  }catch(e){warn(String(e))}finally{wait(false)}
@@ -80,11 +85,12 @@ export function TreeLab(){
  return <Dialog.Root><Dialog.Trigger>多轨实验台</Dialog.Trigger><Dialog.Portal><Dialog.Overlay className="overlay"/><Dialog.Content className="treeLab">
  <Dialog.Close style={{float:"right"}}>关闭</Dialog.Close>
  <Dialog.Title>多轨实验台　/　工程草稿</Dialog.Title>
- <Dialog.Description>本地规则解析 · 未连接外部模型 · 独立于当前项目 · 无写图权限</Dialog.Description>
+ <Dialog.Description>默认规则解析 · 可选本机 Ollama · 独立于当前项目 · 无写图权限</Dialog.Description>
  <div className="treeBody"><fieldset disabled={busy}>
  <h4>需求摘录</h4><textarea aria-label="多轨需求" value={text} onChange={e=>{type(e.target.value);review(undefined)}}/>
- <button onClick={()=>run("parse")}>解析并核对</button>
- {pending&&<div className="treeDiff">{Object.keys(pending).map(k=><div key={k}>{labels[k]}　{fields[k]} → {pending[k]}</div>)}<button onClick={()=>{edit(pending);review(undefined);set(undefined)}}>确认填入</button></div>}
+ <button onClick={()=>run("parse")}>解析并核对</button><button onClick={()=>run("model")} title="仅请求本机 Ollama，需已有 qwen3:8b">本机模型解析</button>
+ {busy&&<p role="status">处理中，请稍候…</p>}
+ {pending&&<div className="treeDiff"><strong>{origin}</strong>{Object.keys(pending).map(k=><div key={k}>{labels[k]}　{fields[k]} → {pending[k]}</div>)}<button onClick={()=>{edit(pending);review(undefined);set(undefined)}}>确认填入</button></div>}
  <h4>输入与负载</h4>
  {Object.keys(fields).map(k=><label key={k}>{labels[k]}<input value={fields[k]} onChange={e=>{edit({...fields,[k]:e.target.value});set(undefined);review(undefined)}}/></label>)}
  <label>架构锁定<select value={lock} onChange={e=>{fix(e.target.value);set(undefined)}}><option value="auto">自动比较</option>{Object.keys(names).map(k=><option key={k} value={k}>{names[k]}</option>)}</select></label>

@@ -23,7 +23,9 @@ if args.milestone in ("M4", "M5", "M6"):
     if args.milestone == "M6":
         for module in ("scripts.tree_report", "scripts.schematic"):
             subprocess.run([sys.executable, "-m", module], check=True)
-    print("OFFLINE STUDY ONLY. Release blocked: M3-A, real EDA, validated models, provider.")
+    if args.milestone == "M6" and args.mode == "live":
+        subprocess.run([sys.executable, "-m", "scripts.model_check"], check=True)
+    print("Release blocked: M3-A, real EDA, validated device models.")
     sys.exit(2)
 if args.milestone == "M3":
     if args.mode == "live":

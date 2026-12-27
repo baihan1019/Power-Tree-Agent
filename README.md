@@ -1,10 +1,29 @@
 # Power-Tree Agent · M6 离线研究版
 
-[开发记录与验收状态](CHANGELOG.md)
+面向嵌入式硬件开发者的本地设计工作台。输入电源范围和三路负载，比较架构，检查电流预算、候选物料及引脚网络。模型仅负责提取需求和建议拓扑，外围参数由 Python 计算。
 
-从 Git 克隆后，在项目根目录先执行 `pnpm install --frozen-lockfile` 和 `pnpm --filter @power-tree/web build`。Git 不追踪 dist，离线 ZIP 已包含前端构建产物。
+[目标验收表](ACCEPTANCE.md) · [开发记录](CHANGELOG.md) · [架构计划](PLAN.md) · [数据契约](SCHEMA.md)
 
-双击 Start-M6.cmd 打开工作台，选择「多轨实验台」进行三轨计算、接线图预览和仿真回放。详见 [M4 至 M6 验收报告](docs/milestones/M4-M6.md)。未通过生产放行。
+![多轨预算工作台](docs/milestones/M6/tree.png)
+
+## 本地运行
+
+Windows x64，Python 3.12.7～3.12.x、uv 0.13.x、Node 24.16+（24.x）和 pnpm 11.25.0。在仓库根目录运行以下命令。
+
+```powershell
+uv sync --frozen
+pnpm install --frozen-lockfile
+pnpm --filter @power-tree/web build
+uv run --frozen python -m scripts.start
+```
+
+打开 [本机工作台](http://127.0.0.1:8765)。默认使用表单或本地规则。若本机已有 Ollama 和 qwen3:8b，在「多轨实验台」点击「本机模型解析」，核对差异后确认填入。可用 `uv run --frozen python -m scripts.model_check` 复核 TB5。未启用模型时工作台仍可运行。
+
+## 当前能力与限制
+
+Git 不追踪 dist。首次构建后可通过 Start-M6.cmd 再次启动，仍需在浏览器打开本机地址。
+
+在工作台选择「多轨实验台」进行三轨计算、接线图预览和仿真回放。详见 [M4 至 M6 验收报告](docs/milestones/M4-M6.md)。未通过生产放行。
 
 单路 Buck 初筛、离线候选物料复算和 BOM 草稿。选择「载入示例」→「运行 Buck 初筛」→「查看物料复算」。TB2 原单对分压超限，新增串联上臂通过静态算式复核。实际偏压、全工况、封装排距和库存仍待核验。严禁把诊断 CSV 用作采购清单。没有开启 EDA 写入。
 
