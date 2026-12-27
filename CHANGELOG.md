@@ -30,3 +30,7 @@ Python 155 项通过。Ruff、契约、TypeScript、Vitest、生产构建及 Chr
 ## M3 复核 · 实测证据完整性
 
 新增 `uv run --frozen python -m scripts.qualify`。将本机 CSV 保存在 work/qualification/measurements.csv，原始文件放在同级 raw 目录。按工况逐一核对摘要和指标，仅报告缺失与异常，不自动签核。原始文件不进 Git。物料、采购、封装、工况及证据相关 41 项测试通过。[本次证据清单](docs/milestones/M3.2/evidence-audit.json) 仍缺 36 组实测，M3-A 保持阻断。
+
+## M4 复核 · 跨进程故障与恢复
+
+新增 [隔离进程演练](docs/milestones/M4/process-drill.json)。子进程落盘 5/19 项后异常退出，父进程重读意图、拒绝重试、连续读取并归类部分写入，只在独立文件恢复备份。47 项网络与安全测试通过。该演练使用临时 JSON，未调用真实编辑器，不代替 M4-C 的 EDA 工程演练。

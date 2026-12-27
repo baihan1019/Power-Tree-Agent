@@ -1,0 +1,12 @@
+{
+  "scope": "LOCAL_JSON_ONLY",
+  "childExit": 71,
+  "restart": "WRITE_UNKNOWN",
+  "reconciliation": "PARTIAL",
+  "newCopyVerified": true,
+  "partialPreserved": true,
+  "duplicateBlocked": true,
+  "expectedTotal": 19,
+  "applied": 5,
+  "edaVerified": false
+}
