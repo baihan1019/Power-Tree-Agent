@@ -113,11 +113,18 @@ def _run(sid, code, **params):
 CREATE = """
 ensure(eda.sys_Environment.isClient() && !await project.getCurrentProjectInfo(),'not empty');
 const id=ensure(await project.createProject(cfg.name,cfg.name,undefined,undefined,
-    'Power Tree TB2 - DRAFT ONLY',undefined,'eprj3'),'create failed');
-if(!await project.openProject(id)){
- // A slow client may already have selected the newly created project.
- await check(id,cfg.name);
+    'Power Tree - DRAFT ONLY',undefined,'eprj3'),'create failed');
+await project.openProject(id);
+// Wait only for an empty session. Never switch away from another project.
+for(let n=0;n<120;n++){
+ const p=await project.getCurrentProjectInfo();
+ if(p){
+   ensure(p.uuid===id && p.friendlyName===cfg.name,'wrong project');
+   break;
+ }
+ await new Promise(r=>setTimeout(r,250));
 }
+await check(id,cfg.name);
 ensure(await project.waitForReady(id,30000),'project pending');
 await check(id,cfg.name);
 for(let n=0;n<100;n++){

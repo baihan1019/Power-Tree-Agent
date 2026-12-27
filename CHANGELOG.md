@@ -86,3 +86,7 @@ Python 155 项通过。Ruff、契约、TypeScript、Vitest、生产构建及 Chr
 ## 多级电源树
 
 接入 M6 并联与级联选路，生成三轨工程并核验 22 件和 11 网。实机记录见 [验收摘要](docs/milestones/M4/doc3.json)。
+
+## 级联实机复核
+
+等待新建工程身份就绪并核实 Boost 供电从 VOUT 切换至 V33。实机记录见 [验收摘要](docs/milestones/M4/cascade.json)。
