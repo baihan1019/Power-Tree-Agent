@@ -3,7 +3,7 @@ import {Dialog} from "radix-ui";
 import "./tree.css";
 
 type Fields=Record<string,string>;
-type Candidate={id:string;schematic:string;buckRecheck:{initialRejection?:string;status:string};busA:string;sourceA:string;marginA:string;errors:string[];ldo:{inputA:string;junctionEstimateC:string};boost:{inputA:string;nominalFeedbackV:string};bom:{ref:string;code:string;mpn:string;package:string}[];netlist:Record<string,string[]>;noConnects:string[]};
+type Candidate={id:string;schematic:string;buckRecheck:{initialRejection?:string;status:string};busA:string;sourceA:string;marginA:string;errors:string[];warnings:string[];ldo:{inputA:string;junctionEstimateC:string;junctionMarginC:string;currentCeilingA:string|null};boost:{inputA:string;nominalFeedbackV:string};bom:{ref:string;code:string;mpn:string;package:string}[];netlist:Record<string,string[]>;noConnects:string[]};
 type Study={fields:Fields;candidates:Candidate[];revision:string};
 type Trace={vin:number;fault:string|null;points:number;wave:number[][];metrics:{rise:{deviationV:number;recoverMs:number|null};fall:{deviationV:number;recoverMs:number|null};withinStudyLimits:boolean}};
 const initial={minV:"9",maxV:"16",directMA:"800",ldoMA:"120",boostMA:"20"};
@@ -54,6 +54,10 @@ function Circuit({c}:{c:Candidate}){
  <div className="railBoost">Boost · 12 V<b>{fmt(c.boost.inputA)} A 输入</b>来自 {cascade?"3.3":"5"} V</div>
  </div>
  <p>5 V 直接负载另计入母线。预留 20% 后 Buck 余量 {fmt(c.marginA)} A，LDO 估算结温 {fmt(c.ldo.junctionEstimateC)} °C，Boost 标称反馈 {fmt(c.boost.nominalFeedbackV)} V。</p>
+ {c.warnings.includes("BUCK_HEADROOM_UNVERIFIED")&&<p className="treeNotice">最低输入接近 5 V 母线，请复核最大占空比和导通压降。</p>}
+ <p className={Number(c.ldo.junctionMarginC)<0?"treeNotice":""}>
+   LDO 结温余量 {fmt(c.ldo.junctionMarginC)} °C　·　估算总输出电流上限 {c.ldo.currentCeilingA===null?"输入条件不满足":c.ldo.currentCeilingA+" A"}　·　按 DBV 热阻估算，未实测。
+ </p>
  {c.buckRecheck.initialRejection==="NO_CANDIDATE_L"&&c.buckRecheck.status==="DRAFT"&&<p>首选电感未匹配，已按库内电感重新计算。当前结果仍为草稿。</p>}
  <details className="studyMap"><summary>展开三模块接线图</summary>
  <a download={c.id+"-draft.svg"} href={"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(c.schematic)}>下载 SVG 草稿</a>

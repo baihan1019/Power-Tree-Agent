@@ -2,8 +2,8 @@
 
 import json
 import re
+from decimal import ROUND_FLOOR, localcontext
 from decimal import Decimal as D
-from decimal import localcontext
 from pathlib import Path
 
 from packages.circuit_ir.candidate import compile_tb2
@@ -97,13 +97,21 @@ def ldo(lo, hi, load, ambient):
         errors.append("LDO_CURRENT")
     loss = (hi - D("3.3")) * load
     iq = D(".000040")
-    temp = D(ambient) + (max(loss, D(0)) + hi * iq) * D("231.1")
-    if temp > 125:
+    theta, tj_max = D("231.1"), D(125)
+    temp = D(ambient) + (max(loss, D(0)) + hi * iq) * theta
+    # Invert the same DBV screening equation; never round available current up.
+    ceiling = None
+    if "DROPOUT" not in errors and "LDO_VIN" not in errors:
+        available = ((tj_max - D(ambient)) / theta - hi * iq) / (hi - D("3.3"))
+        ceiling = min(D(".5"), max(D(0), available)).quantize(D(".000001"), rounding=ROUND_FLOOR)
+    if temp > tj_max:
         errors.append("THERMAL")
     return {
         "inputA": fmt(load + iq),
         "loadLossW": fmt(loss),
         "junctionEstimateC": fmt(temp),
+        "junctionMarginC": fmt(tj_max - temp),
+        "currentCeilingA": fmt(ceiling) if ceiling is not None else None,
         "headroomV": fmt(lo - D("3.538")),
         "errors": errors,
         "thermalVerified": False,

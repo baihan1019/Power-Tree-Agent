@@ -60,6 +60,8 @@
         "inputA": "0.12004",
         "loadLossW": "0.222",
         "junctionEstimateC": "101.3518066",
+        "junctionMarginC": "23.6481934",
+        "currentCeilingA": "0.175312",
         "headroomV": "1.312",
         "errors": [],
         "thermalVerified": false,
@@ -323,6 +325,7 @@
         ]
       },
       "errors": [],
+      "warnings": [],
       "noConnects": [
         "U1.5",
         "U2.4"
@@ -745,6 +748,8 @@
         "inputA": "0.2157337799043062200956937799043062",
         "loadLossW": "0.3990334928229665071770334928229665",
         "junctionEstimateC": "142.2642467913875598086124401913876",
+        "junctionMarginC": "-17.2642467913875598086124401913876",
+        "currentCeilingA": "0.175312",
         "headroomV": "1.312",
         "errors": [
           "THERMAL"
@@ -1012,6 +1017,7 @@
       "errors": [
         "THERMAL"
       ],
+      "warnings": [],
       "noConnects": [
         "U1.5",
         "U2.4"

@@ -8,6 +8,8 @@
     "inputA": "0.25004",
     "loadLossW": "0.25",
     "junctionEstimateC": "127.8147492",
+    "junctionMarginC": "-2.8147492",
+    "currentCeilingA": "0.23782",
     "headroomV": "0.762",
     "errors": [
       "THERMAL"
@@ -19,6 +21,8 @@
     "inputA": "0.12004",
     "loadLossW": "0.204",
     "junctionEstimateC": "97.19062",
+    "junctionMarginC": "27.80938",
+    "currentCeilingA": "0.190785",
     "headroomV": "1.462",
     "errors": [],
     "thermalVerified": false,

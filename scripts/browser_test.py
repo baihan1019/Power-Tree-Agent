@@ -136,6 +136,7 @@ with tempfile.TemporaryDirectory() as t:
             page.get_by_text("确认填入").click()
             page.get_by_text("计算多轨预算").click()
             page.get_by_text("导出候选 JSON").wait_for()
+            page.get_by_text("LDO 结温余量", exact=False).wait_for()
             page.get_by_text("boost_FB", exact=True).click()
             assert page.locator(".treeTable .onNet").count() == 4
             page.screenshot(path="docs/milestones/M6/tree.png")
