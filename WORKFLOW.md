@@ -188,3 +188,7 @@ J1 为两针端子，1 为 RAW，2 为 GND。受保护的 VIN 经 R11 100 kΩ、
 ### TPS54202 限流稿官方对照
 
 执行 python -m packages.simulation.step_bench --protected --export 在 outputs 生成 TPS54202-protected.zip，仅在本机授权环境使用。去掉 --export 可自动探测 Cadence 并尝试运行，改用 --read 目录 可回读同一套库、网表和 startup.out。10 ms 台架采用 12 V 预设输入斜坡、2 ms 后的 3.3 V EN、R3 与 R10 分立并联、两颗前馈电容及低容角。单轨基载上叠加 8.2–9.01 ms 阶跃。检查使能前残压、起始和结束时间、输出窗口与开关活动。该输入源仅复现标称上升时序，未模拟 eFuse 内部限流或下游两轨。缺少原生后端时保留 NOT_RUN。
+
+### 板载 RC 官方对照
+
+python -m packages.simulation.step_bench --auto-en --export 生成本地 TPS54202-auto-en.zip。省略 --export 可尝试原生运行，换成 --read 目录 则核查库、网表和 startup.out。仅对照单路 TPS54202，使用受保护 VIN 的标称斜坡。保留原厂 EN 引脚模型，外接 R11、R12、C21，16 ms 记录包含 EN 第五列。检查使能前输出、交越、禁用回落、14.2 ms 加载及 15 ms 卸载。合成波形仅用于测试解析器。

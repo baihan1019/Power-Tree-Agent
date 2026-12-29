@@ -22,8 +22,15 @@ NUMBER = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[EeDd][+-]?\d+)?"
 ROW = re.compile(r"\s*" + r"\s+".join([f"({NUMBER})"] * 4) + r"\s*")
 
 
-def read_trace(path, *, step=False, delayed=False):
-    offset = 0.002 if delayed else 0
+def read_trace(path, *, step=False, delayed=False, auto_en=False):
+    offset = 0.008 if auto_en else 0.002 if delayed else 0
+    header = ["TIME", "V(OUT)", "V(SW)", "I(L1)"]
+    pattern = ROW
+    crossing = None
+    max_en = 0
+    if auto_en:
+        header.append("V(EN)")
+        pattern = re.compile(r"\s*" + r"\s+".join([f"({NUMBER})"] * 5) + r"\s*")
     pre_enable_peak = 0.0
     before = []
     loaded = []
@@ -43,10 +50,10 @@ def read_trace(path, *, step=False, delayed=False):
                 re.IGNORECASE,
             ):
                 raise ValueError("PSPICE_ERROR")
-            if line.upper().split() == ["TIME", "V(OUT)", "V(SW)", "I(L1)"]:
+            if line.upper().split() == header:
                 active = True
                 continue
-            match = ROW.fullmatch(line) if active else None
+            match = pattern.fullmatch(line) if active else None
             if not match:
                 if (
                     active
@@ -55,7 +62,7 @@ def read_trace(path, *, step=False, delayed=False):
                 ):
                     raise ValueError("PSPICE_TRACE")
                 continue
-            t, v, sw, i = (float(x.upper().replace("D", "E")) for x in match.groups())
+            t, v, sw, i, *extra = (float(x.upper().replace("D", "E")) for x in match.groups())
             if (
                 not all(map(math.isfinite, (t, v, sw, i)))
                 or t < 0
@@ -63,7 +70,14 @@ def read_trace(path, *, step=False, delayed=False):
                 or (previous is not None and not 0 < t - previous <= 2e-7)
             ):
                 raise ValueError("PSPICE_TRACE")
-            if t < offset:
+            if auto_en:
+                en = extra[0]
+                if not math.isfinite(en) or en < -0.1 or en > 5.5 or (crossing is not None and en < 1.1):
+                    raise ValueError("PSPICE_EN_RANGE")
+                max_en = max(max_en, en)
+                if crossing is None and en >= 1.21:
+                    crossing = t
+            if (not auto_en and t < offset) or (auto_en and en < 1.1):
                 pre_enable_peak = max(pre_enable_peak, abs(v))
             if step:
                 if 0.0061 + offset <= t < 0.0062 + offset:
@@ -91,7 +105,16 @@ def read_trace(path, *, step=False, delayed=False):
         "passed": low >= 4.75 and high <= 5.25 and 0 < peak < 2.5 and swlow < 1 and swhigh > 10.8,
     }
 
-    if delayed:
+    if auto_en:
+        result["minAfter14msV"] = result.pop("minAfter6msV")
+        result.update(preEnablePeakV=pre_enable_peak, enPeakV=max_en, enCrossingS=crossing)
+        result["passed"] = (
+            result["passed"]
+            and crossing is not None
+            and 0.00155 < crossing < 0.008
+            and pre_enable_peak <= 0.05
+        )
+    elif delayed:
         result["minAfter8msV"] = result.pop("minAfter6msV")
         result["preEnablePeakV"] = pre_enable_peak
         result["passed"] = result["passed"] and pre_enable_peak <= 0.05
@@ -128,21 +151,23 @@ def find_cli():
     return None
 
 
-def run(*, step=False, protected=False):
+def run(*, step=False, protected=False, auto_en=False):
     data = library()
     report = verify(data) | {"bench": "12V 800mA 188uF standalone", "passed": False}
     bench = BENCH
-    if protected:
-        from packages.simulation.step_bench import protected_circuit
+    if protected or auto_en:
+        from packages.simulation.step_bench import auto_circuit, protected_circuit
 
         step = True
-        bench = protected_circuit()
+        bench = auto_circuit() if auto_en else protected_circuit()
         report["bench"] = "12V delayed EN, shunted trim, 160-800-160mA standalone"
     elif step:
         from packages.simulation.step_bench import circuit
 
         bench = circuit()
         report["bench"] = "12V 160-800-160mA low-C standalone"
+    if auto_en:
+        report["bench"] = "12V onboard RC EN, low-C standalone"
     exe = find_cli()
     if not exe or Path(exe).resolve().is_relative_to(Path.cwd().resolve()):
         return report | {"reason": "NO_INSTALLED_PSP_CMD"}
@@ -164,7 +189,7 @@ def run(*, step=False, protected=False):
                 raise ValueError("PSPICE_EXIT")
             return (
                 report
-                | read_trace(root / "startup.out", step=step, delayed=protected)
+                | read_trace(root / "startup.out", step=step, delayed=protected, auto_en=auto_en)
                 | {"simulation": "COMPLETED"}
             )
         except (OSError, subprocess.TimeoutExpired, ValueError) as exc:

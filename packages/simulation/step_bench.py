@@ -49,10 +49,39 @@ def protected_circuit():
     return deck
 
 
-def export(protected=False):
+def auto_circuit():
+    from packages.simulation.enable import RC
+
+    deck = protected_circuit()
+    for a, b in [
+        ("delayed EN", "onboard RC EN"),
+        ("Ven en 0 PWL(0 0 2m 0 2.001m 3.3)", RC),
+        ("8.2m 0 8.21m .64 9m .64 9.01m 0", "14.2m 0 14.21m .64 15m .64 15.01m 0"),
+        ("50n 10m", "50n 16m"),
+        (".PRINT TRAN V(out) V(sw) I(L1)", ".WIDTH OUT=132\n.PRINT TRAN V(out) V(sw) I(L1) V(en)"),
+    ]:
+        if deck.count(a) != 1:
+            raise ValueError("AUTO_EN_BENCH_DRIFT")
+        deck = deck.replace(a, b)
+    return deck
+
+
+def choose(protected, auto_en):
+    if protected and auto_en:
+        raise ValueError("BENCH_MODE")
+    return auto_circuit() if auto_en else protected_circuit() if protected else circuit()
+
+
+def export(protected=False, auto_en=False):
     data = library()
-    deck = (protected_circuit() if protected else circuit()).encode("ascii")
-    path = Path("outputs/TPS54202-protected.zip" if protected else "outputs/TPS54202-step.zip")
+    deck = choose(protected, auto_en).encode("ascii")
+    path = Path(
+        "outputs/TPS54202-auto-en.zip"
+        if auto_en
+        else "outputs/TPS54202-protected.zip"
+        if protected
+        else "outputs/TPS54202-step.zip"
+    )
     path.parent.mkdir(exist_ok=True)
     with ZipFile(path, "x") as z:
         z.writestr("TPS54202_TRANS.LIB", data)
@@ -63,14 +92,14 @@ def export(protected=False):
         return verify(z.read("TPS54202_TRANS.LIB"))
 
 
-def inspect(folder, protected=False):
+def inspect(folder, protected=False, auto_en=False):
     verify((folder / "TPS54202_TRANS.LIB").read_bytes())
-    if (folder / "startup.cir").read_text("ascii") != (protected_circuit() if protected else circuit()):
+    if (folder / "startup.cir").read_text("ascii") != choose(protected, auto_en):
         raise ValueError("STEP_BENCH_DRIFT")
     return {
         "origin": "EXTERNAL_UNVERIFIED",
         "productionReady": False,
-        "trace": read_trace(folder / "startup.out", step=True, delayed=protected),
+        "trace": read_trace(folder / "startup.out", step=True, delayed=protected, auto_en=auto_en),
     }
 
 
@@ -79,15 +108,17 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--read", type=Path)
     mode.add_argument("--export", action="store_true")
-    parser.add_argument("--protected", action="store_true")
+    profile = parser.add_mutually_exclusive_group()
+    profile.add_argument("--protected", action="store_true")
+    profile.add_argument("--auto-en", action="store_true")
     args = parser.parse_args()
     print(
         json.dumps(
-            inspect(args.read, args.protected)
+            inspect(args.read, args.protected, args.auto_en)
             if args.read
-            else export(args.protected)
+            else export(args.protected, args.auto_en)
             if args.export
-            else run(step=True, protected=args.protected),
+            else run(step=True, protected=args.protected, auto_en=args.auto_en),
             indent=2,
         )
     )
