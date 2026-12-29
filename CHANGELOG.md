@@ -242,3 +242,7 @@ Python 155 项通过。Ruff、契约、TypeScript、Vitest、生产构建及 Chr
 ## 增加与限流稿反馈网络一致的 10 ms 官方模型比较台架
 
 延迟使能、低容角与 PSpice D 指数回读。实际 Cadence 运行状态仍为 NOT_RUN，模型文件仅留本地。
+
+## BOM 补齐标称值与数量并核实全部无源元件
+
+逐位号输出 Value 与 Qty，重开工程时核对阻容感标称值，工作台与归档继续使用相同 CSV。

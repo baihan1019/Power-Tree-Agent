@@ -13,6 +13,8 @@ def test_protected_binding():
     s = plan(**args)
     assert plan(**s["request"]) == s
     rows = list(csv.DictReader(bom_csv(s).splitlines()))
+    assert all(r["Qty"] == "1" and r["Value"] for r in rows)
+    assert next(r for r in rows if r["Ref"] == "R10")["Value"] == "66.5kΩ"
     assert len(rows) == len(s["parts"]) == 38
     assert {x["ref"]: x["code"] for x in s["parts"]} == {x["Ref"]: x["LCSC"] for x in rows}
     assert s["pins"]["U4.5"] == s["pins"]["C1.1"] == "VIN"

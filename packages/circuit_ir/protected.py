@@ -105,6 +105,28 @@ def protected(fields, topology):
     c["buckRecheck"]["parts"].update(
         {r["ref"]: r["code"] for r in c["bom"] if r["ref"] in {*extra, "R3", "C4", "C6"}}
     )
+    base_values = {
+        "C1": "22uF",
+        "C3": "100nF",
+        "L1": "47uH",
+        "R1": "100kΩ",
+        "R2": "14kΩ",
+        "C7": "1uF",
+        "C9": "4.7uF",
+        "C10": "10uF",
+        "C11": "10pF",
+        "R4": "100kΩ",
+        "R5": "11.5kΩ",
+    }
+    for item in c["bom"]:
+        ref = item["ref"]
+        if ref.startswith(("C", "R", "L")):
+            if ref not in sheet["changedValues"]:
+                sheet["changedValues"][ref] = base_values[ref]
+            item["value"] = sheet["changedValues"][ref]
+        else:
+            item["value"] = item["mpn"]
+        item["qty"] = 1
     c["netlist"] = {}
     c["noConnects"] = []
     for key, net in pins.items():
@@ -149,11 +171,22 @@ def extra_routes(sheet, points):
 def bom_csv(sheet):
     out = io.StringIO()
     writer = csv.writer(out)
-    writer.writerow(["Ref", "LCSC", "MPN", "Package", "Nets", "Status"])
+    writer.writerow(["Ref", "LCSC", "MPN", "Package", "Value", "Qty", "Nets", "Status"])
     for part in sheet["calculation"]["candidates"][0]["bom"]:
         ref = part["ref"]
         nets = " ".join(
             k.split(".")[1] + "=" + v for k, v in sheet["pins"].items() if k.startswith(ref + ".")
         )
-        writer.writerow([ref, part["code"], part["mpn"], part["package"], nets, "DRAFT_ONLY"])
+        writer.writerow(
+            [
+                ref,
+                part["code"],
+                part["mpn"],
+                part["package"],
+                part["value"],
+                part["qty"],
+                nets,
+                "DRAFT_ONLY",
+            ]
+        )
     return out.getvalue()

@@ -3,7 +3,7 @@ import {Dialog} from "radix-ui";
 import "./tree.css";
 
 type Fields=Record<string,string>;
-type Candidate={id:string;schematic:string;buckRecheck:{initialRejection?:string;status:string};busA:string;sourceA:string;marginA:string;errors:string[];warnings:string[];ldo:{inputA:string;junctionEstimateC:string;junctionMarginC:string;currentCeilingA:string|null};boost:{inputA:string;nominalFeedbackV:string};bom:{ref:string;code:string;mpn:string;package:string}[];netlist:Record<string,string[]>;noConnects:string[]};
+type Candidate={id:string;schematic:string;buckRecheck:{initialRejection?:string;status:string};busA:string;sourceA:string;marginA:string;errors:string[];warnings:string[];ldo:{inputA:string;junctionEstimateC:string;junctionMarginC:string;currentCeilingA:string|null};boost:{inputA:string;nominalFeedbackV:string};bom:{ref:string;code:string;mpn:string;package:string;value?:string}[];netlist:Record<string,string[]>;noConnects:string[]};
 type Study={lock:string;fields:Fields;candidates:Candidate[];revision:string};
 type Trace={vin:number;fault:string|null;points:number;wave:number[][];metrics:{rise:{deviationV:number;recoverMs:number|null};fall:{deviationV:number;recoverMs:number|null};withinStudyLimits:boolean}};
 const initial={minV:"9",maxV:"16",directMA:"800",ldoMA:"120",boostMA:"20"};
@@ -78,7 +78,7 @@ function Circuit({c}:{c:Candidate}){
  {Object.keys(c.netlist).map(n=><button key={n} aria-pressed={n===selected} onClick={()=>pick(n)}>{n}</button>)}
  <p>{pins.join(" · ")}</p><p>留空　{c.noConnects.join(" · ")}</p></div>
  <div className="treeTable"><table><thead><tr><th>位号</th><th>候选型号</th><th>立创编号</th><th>封装</th></tr></thead>
- <tbody>{c.bom.map(b=><tr key={b.ref} className={pins.some(p=>p.startsWith(b.ref+"."))?"onNet":""}><td>{b.ref}</td><td>{b.mpn}</td><td>{b.code}</td><td>{b.package}</td></tr>)}</tbody></table></div></div>
+ <tbody>{c.bom.map(b=><tr key={b.ref} className={pins.some(p=>p.startsWith(b.ref+"."))?"onNet":""}><td>{b.ref}</td><td>{b.value&&b.value!==b.mpn&&<><b>{b.value}</b><br/></>}{b.mpn}</td><td>{b.code}</td><td>{b.package}</td></tr>)}</tbody></table></div></div>
  </>
 }
 type Selection={revision:string;choice:{nominalV:string;lowV:string;highV:string;code:string;r2Ohm:string;peakA:string;requiredEffectiveUF:string}};
