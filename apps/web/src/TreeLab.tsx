@@ -118,7 +118,34 @@ function VoltageLab(){
  <p role="status">{busy?"处理中，请保持页面打开…":msg||"仅作初筛，未验证偏压、温升和环路。"}</p>
  </details>
 }
+type JointReport={ticket:string;selected:string|null;trials:{cffPF:number;c8UF:string;passed:boolean;corners:{vin:string;stepNs:number;errors:string[];metrics:Record<string,number>}[]}[]};
+function JointPanel({report}:{report:JointReport}){
+ const {ticket:_,...publicReport}=report;
+ function save(){
+   const a=document.createElement("a");
+   a.href=URL.createObjectURL(new Blob([JSON.stringify(publicReport,null,2)],{type:"application/json"}));
+   a.download="joint-study.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ }
+ return <div className="treeTable">
+ <p>三路同时从 20% 升至满载再回落。表内为各输入工况的最低至最高电压。Buck 为 PWM 行为模型，LDO 与 Boost 使用 TI 模型。</p>
+ <table><thead><tr><th>C4/C6 各</th><th>C8</th><th>输入</th><th>5 V</th><th>3.3 V</th><th>12 V</th><th>初筛</th></tr></thead>
+ <tbody>{report.trials.map(t=>t.corners.map(x=><tr key={t.cffPF+"-"+x.vin} className={x.errors.length?"":"onNet"}>
+ <td>{t.cffPF} pF</td><td>{t.c8UF} µF</td><td>{x.vin} V</td>
+ {["v5","v33","out"].map(k=><td key={k}>{x.metrics[k+"low"].toFixed(3)}–{x.metrics[k+"high"].toFixed(3)}</td>)}
+ <td>{x.errors.join(", ")||"通过"}</td></tr>))}</tbody></table>
+ <button onClick={save}>下载联合仿真记录</button>
+ {report.selected?"全工况通过，导出使用最后一组参数。下方接线图与物料表保留原始候选。":"存在超限，已阻止修正稿导出。"}
+ </div>
+}
 export function TreeLab(){
+ const [joint,recordJoint]=useState<JointReport>(),[simulating,simulate]=useState(false);
+ async function tuneTree(){
+   if(!result||busy)return;
+   wait(true);simulate(true);recordJoint(undefined);complete("");warn("");
+   try{recordJoint(await post("joint",{fields:result.fields,lock:result.lock,revision:result.revision,candidate:result.candidates[idx].id}))}
+   catch(e){warn(String(e)+" · 请确认 TI 模型、ngspice 和输入参数，未签发修正稿。")}
+   finally{simulate(false);wait(false)}
+ }
  const [fields,edit]=useState<Fields>(initial),[text,type]=useState("输入 9-16V，5V 800mA，3.3V 120mA，12V 20mA");
  const [origin,describe]=useState("");
  const [pending,review]=useState<Fields>(),[lock,fix]=useState("auto"),[result,set]=useState<Study>(),[err,warn]=useState("");
@@ -126,7 +153,7 @@ export function TreeLab(){
  async function create(){
    if(!result||busy||exporting)return;
    startExport(true);wait(true);warn("");complete("");
-   try{complete(await post("native",{fields:result.fields,lock:result.lock,revision:result.revision,candidate:result.candidates[idx].id}))}
+   try{complete(await post("native",{ticket:joint?.ticket,fields:result.fields,lock:result.lock,revision:result.revision,candidate:result.candidates[idx].id}))}
    catch(e){warn(String(e)+" · 请检查本机嘉立创专业版连接和工程目录，未自动重试。")}
    finally{startExport(false);wait(false)}
  }
@@ -138,7 +165,7 @@ export function TreeLab(){
    if(mode==="parse"){describe("本地规则");review((await post("extract",{text})).fields)}
    else{const r=await post("local-model",{text});describe(r.model+" · 建议 "+r.proposal.architectures.map((k:string)=>names[k]).join(" / "));review(r.proposal.fields)}
  }
- if(mode==="calc"){complete("");set(undefined);display([]);choose(0);set(await post("study",{fields,lock}))}
+ if(mode==="calc"){recordJoint(undefined);complete("");set(undefined);display([]);choose(0);set(await post("study",{fields,lock}))}
  if(mode==="wave"){const res=await fetch("/api/v1/tree/waves");if(!res.ok)throw Error("未生成仿真数据");display(await res.json())}
  }catch(e){warn(String(e))}finally{wait(false)}
  }
@@ -162,10 +189,12 @@ export function TreeLab(){
  <div className="treeResults">
  {waves.length?<><button disabled={busy} onClick={()=>display([])}>返回多轨预算</button><Wave traces={waves}/></>:result?<>
  <button style={{float:"right"}} onClick={()=>download(result)}>导出候选 JSON</button>
- {result.candidates.map((c,i)=><button key={c.id} disabled={busy} aria-pressed={i===idx} onClick={()=>{choose(i);complete("")}}>{names[c.id]} · {fmt(c.sourceA)} A</button>)}
+ {result.candidates.map((c,i)=><button key={c.id} disabled={busy} aria-pressed={i===idx} onClick={()=>{choose(i);recordJoint(undefined);complete("")}}>{names[c.id]} · {fmt(c.sourceA)} A</button>)}
  <p className="treeNotice">{result.candidates[idx].errors.join(" · ")||"初筛待复核"}　·　候选物料仅供诊断。需复核母线选料、偏压、峰值、热条件及仿真。</p>
+ <button disabled={busy||!!pending||!!result.candidates[idx].errors.length||!!result.candidates[idx].warnings.length} onClick={tuneTree}>{simulating?"正在联合求解，可能需要数分钟…":"三轨联合仿真与修正"}</button>
+ {joint&&<JointPanel report={joint}/>}
  <div className="nativeExport">
- <button className="primary" disabled={busy||!!pending||!!result.candidates[idx].errors.length||!!result.candidates[idx].warnings.length||Number(fields.minV)<9||Number(fields.maxV)>16} onClick={create}>{exporting?"正在落图并重开校验…":"生成 .eprj3 工程"}</button>
+ <button className="primary" disabled={busy||(!!joint&&!joint.selected)||!!pending||!!result.candidates[idx].errors.length||!!result.candidates[idx].warnings.length||Number(fields.minV)<9||Number(fields.maxV)>16} onClick={create}>{exporting?"正在落图并重开校验…":joint?"导出联合仿真稿":"生成 .eprj3 工程"}</button>
  <span role="status">{file?file+" 已生成，完整解压后打开同名工程。":exporting?"请保持页面打开，完成后自动下载 ZIP。":"仅限 9–16 V 模板。新建本地草稿并下载完整工程包，不覆盖旧图。"}</span>
  </div>
  <Circuit c={result.candidates[idx]}/>

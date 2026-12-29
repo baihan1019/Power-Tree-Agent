@@ -262,6 +262,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/tree/joint": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Joint Run */
+        post: operations["joint_run_api_v1_tree_joint_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/tree/local-model": {
         parameters: {
             query?: never;
@@ -789,6 +806,8 @@ export interface components {
             lock: string;
             /** Revision */
             revision: string;
+            /** Ticket */
+            ticket?: string | null;
         };
         /** PartLock */
         PartLock: {
@@ -1497,6 +1516,39 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["TreeExcerpt"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    joint_run_api_v1_tree_joint_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NativeRequest"];
             };
         };
         responses: {

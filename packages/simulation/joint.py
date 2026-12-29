@@ -67,7 +67,15 @@ def corner(f, series, vin, pf, uf):
         metrics[f"sw{n}low"] = f"min v({sw}) from=300u to=600u"
         metrics[f"sw{n}high"] = f"max v({sw}) from=300u to=600u"
         metrics[f"peak{n}"] = f"max i(L{n}) from=200u to=899u"
-    r = _simulate(_deck(f, series, vin, pf, uf), metrics)
+    deck = _deck(f, series, vin, pf, uf)
+    step = 60
+    try:
+        r = _simulate(deck, metrics)
+    except RuntimeError as exc:
+        if str(exc) != "CHIP_NONCONVERGENCE":
+            raise
+        step = 30
+        r = _simulate(deck.replace("60n 900u", "30n 900u 0 30n"), metrics)
     errors = []
     for node, target in TARGETS.items():
         if (
@@ -80,7 +88,7 @@ def corner(f, series, vin, pf, uf):
         errors.append("SWITCH_ACTIVITY")
     if r["peak1"] >= 2.5 or r["peak2"] > 0.45:
         errors.append("CURRENT")
-    return {"vin": str(vin), "metrics": r, "errors": errors}
+    return {"vin": str(vin), "stepNs": step, "metrics": r, "errors": errors}
 
 
 def study(fields, topology, pf=39, uf="1"):

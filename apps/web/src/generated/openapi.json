@@ -1196,6 +1196,17 @@
           "revision": {
             "title": "Revision",
             "type": "string"
+          },
+          "ticket": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ticket"
           }
         },
         "required": [
@@ -2473,6 +2484,42 @@
           }
         },
         "summary": "Tree Extract"
+      }
+    },
+    "/api/v1/tree/joint": {
+      "post": {
+        "operationId": "joint_run_api_v1_tree_joint_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NativeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Joint Run"
       }
     },
     "/api/v1/tree/local-model": {

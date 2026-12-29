@@ -203,6 +203,7 @@ def tree_study(obj: TreeStudy):
 class NativeRequest(TreeStudy):
     revision: str
     candidate: str
+    ticket: str | None = None
 
 
 native_lock = threading.Lock()
@@ -232,10 +233,40 @@ def export_native(req, options):
         )
     except (RuntimeError, OSError, ValueError, KeyError, TimeoutError, subprocess.TimeoutExpired) as exc:
         import logging
+
         logging.getLogger(__name__).exception("Local EDA export failed")
         return error("EDA_EXPORT_FAILED", 503, type(exc).__name__)
     finally:
         native_lock.release()
+
+
+joint_results = {}
+
+
+@app.post(prefix + "/tree/joint")
+def joint_run(obj: NativeRequest):
+    from packages.healing.joint import optimize
+    from packages.planner.tree import solve
+
+    if not simulation_lock.acquire(blocking=False):
+        return error("SIMULATION_BUSY", 409)
+    try:
+        s = solve(obj.fields, obj.lock)
+        if obj.revision != s["revision"] or obj.candidate not in [c["id"] for c in s["candidates"]]:
+            return error("STALE_STUDY", 409)
+        report = optimize(s["fields"], obj.candidate)
+        ticket = secrets.token_hex(24)
+        if report["selected"]:
+            if len(joint_results) >= 32:
+                joint_results.pop(next(iter(joint_results)))
+            joint_results[ticket] = (obj.revision, obj.candidate, report["selected"])
+        return {**report, "ticket": ticket}
+    except ValueError as exc:
+        return error(str(exc))
+    except (RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
+        return error("JOINT_UNAVAILABLE", 503, type(exc).__name__)
+    finally:
+        simulation_lock.release()
 
 
 @app.post(prefix + "/tree/native", response_class=Response)
@@ -252,6 +283,12 @@ def native_tree(obj: NativeRequest, req: Request):
         f = study["fields"]
         if not 9 <= float(f["minV"]) <= float(f["maxV"]) <= 16:
             return error("BUCK_TEMPLATE_RANGE")
+        extra = {}
+        if obj.ticket is not None:
+            proof = joint_results.get(obj.ticket)
+            if not proof or proof[:2] != (obj.revision, obj.candidate):
+                return error("JOINT_NOT_VERIFIED", 409)
+            extra["joint_group"] = proof[2]
         return export_native(
             req,
             {
@@ -261,6 +298,7 @@ def native_tree(obj: NativeRequest, req: Request):
                 "ldo_ma": f["ldoMA"],
                 "boost_ma": f["boostMA"],
                 "topology": chosen["id"],
+                **extra,
             },
         )
     except ValueError:

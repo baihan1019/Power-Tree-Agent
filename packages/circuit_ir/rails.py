@@ -34,7 +34,7 @@ ALIASES = {
 }
 
 
-def tree(fields, topology):
+def tree(fields, topology, joint_group=None):
     data = solve(fields, topology)
     candidate = data["candidates"][0]
     if candidate["errors"] or candidate["warnings"]:
@@ -92,6 +92,39 @@ def tree(fields, topology):
         (55, 95, "NOT FOR PRODUCTION"),
         (55, 65, "VOUT = 5 V   /   V33 = 3.3 V   /   V12 = 12 V"),
     ]
+    if joint_group is not None:
+        from packages.circuit_ir.diagnostic import digest
+        from packages.healing.joint import GROUPS
+
+        if joint_group not in GROUPS:
+            raise ValueError("JOINT_GROUP")
+        sheet["request"]["joint_group"] = joint_group
+        pf, uf = GROUPS[joint_group]
+        sheet["texts"].append((560, 715, f"HYBRID STUDY   C4 / C6 {pf} pF EACH   C8 {uf} uF"))
+        changes = {}
+        if pf != 39:
+            cap = (
+                ("C1636", "0603CG102J500NT", "1nF")
+                if pf == 1000
+                else ("C880279", "0603CG152J500NT", "1.5nF")
+            )
+            changes.update(C4=cap, C6=cap)
+        if uf == "4.7":
+            changes["C8"] = ("C19666", "CL10A475KO8NNNC", "4.7uF")
+        sheet["changedValues"] = {}
+        for ref, (code, mpn, value) in changes.items():
+            part = next(p for p in sheet["parts"] if p["ref"] == ref)
+            part.update(code=code, mpn=mpn, device=mpn)
+            row = next(p for p in candidate["bom"] if p["ref"] == ref)
+            row.update(code=code, mpn=mpn, binding=digest([ref, code, mpn, value]))
+            sheet["changedValues"][ref] = value
+            if ref in ("C4", "C6"):
+                candidate["buckRecheck"]["parts"][ref] = code
+        if pf == 1500:
+            for wire in sheet["wires"]:
+                for pt in wire["line"]:
+                    if pt[0] in (800, 900):
+                        pt[1] = {655: 660, 625: 620}.get(pt[1], pt[1])
     return sheet
 
 

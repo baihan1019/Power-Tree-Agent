@@ -28,6 +28,8 @@ def audit(result, sheet=None):
             raise ValueError("REFERENCE " + ref)
         seen.add(ref)
         item = parts[ref]
+        if ref in sheet.get("changedValues", {}) and props.get("Value") != sheet["changedValues"][ref]:
+            raise ValueError("TREE_VALUE " + ref)
         if (
             (props["Supplier Part"], props["Manufacturer Part"], props["Supplier Footprint"])
             != (item["lcscId"], item["mpn"], item["package"])

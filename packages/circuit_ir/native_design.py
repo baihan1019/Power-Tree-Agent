@@ -19,6 +19,7 @@ def plan(
     topology="auto",
     output_v=None,
     cff_pf=None,
+    joint_group=None,
 ):
     if cff_pf is not None and output_v is None:
         raise ValueError("CFF_CONTEXT")
@@ -30,7 +31,10 @@ def plan(
         return tree(
             {"minV": min_v, "maxV": max_v, "directMA": load_ma, "ldoMA": ldo_ma, "boostMA": boost_ma},
             topology,
+            joint_group,
         )
+    if joint_group is not None:
+        raise ValueError("TREE_REQUIRED")
     values = (min_v, max_v, load_ma, cin_uf)
     if not all(isinstance(x, str) and re.fullmatch(NUM, x) and D(x) > 0 for x in values):
         raise ValueError("NUMBER")
