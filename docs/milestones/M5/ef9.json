@@ -1,0 +1,50 @@
+{
+  "vin": 9,
+  "metrics": {
+    "srcmin": -1.090074,
+    "enabled": 9.0,
+    "peak1": 1.272977,
+    "peak2": 0.4196855,
+    "v5max": 4.952938,
+    "v5min": 4.829532,
+    "v5end": 4.952607,
+    "v5initial": -8.843398e-29,
+    "v33max": 3.310049,
+    "v33min": 3.309961,
+    "v33end": 3.309977,
+    "v33initial": -1.032815e-39,
+    "outmax": 11.97504,
+    "outmin": 11.9525,
+    "outend": 11.95867,
+    "outinitial": 6.951059e-25
+  },
+  "errors": [],
+  "passed": true,
+  "proposal": {
+    "bank": {
+      "code": "C2932477",
+      "mpn": "CL32A476KOJNNNE",
+      "source": "https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do",
+      "count": 6,
+      "nominalUF": 282,
+      "ratedV": 16,
+      "tolerancePct": 10,
+      "lowUF": 143.655685,
+      "typicalUF": 165.877922,
+      "highUF": 189.658016,
+      "chargeEnvelopeUF": 315.221952,
+      "typicalCurveOnly": true
+    },
+    "trimOhm": 4020,
+    "trimCode": "C23040",
+    "eachPF": 3300,
+    "eachCode": "C190576",
+    "minPM": 50.65061848405789,
+    "minGM": 25.281779090795553,
+    "minHz": 6112.769891564857,
+    "loopPassed": true
+  },
+  "productionReady": false,
+  "source": "https://www.ti.com/lit/ds/symlink/tps2595.pdf",
+  "model": "TPS259570 behavioral + PWM buck + TI branches"
+}

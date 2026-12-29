@@ -158,3 +158,13 @@ python -m packages.simulation.startup 复算 docs/milestones/M5/cold2200.json �
 **输入浪涌**　python -m packages.simulation.inrush。输入 C1 为 22 µF，按 +20% 取 26.4 µF，串联 50 mΩ，控制器在斜坡结束后才开始软启动。峰值按 C × ΔV / T × (1 − exp(−T / RC)) 计算并同 ngspice 输入支路比对。内部瞬时预算为 2 A。250 µs 是对照假设，硬件未增加限流器件。输出侧按偏压曲线积分估计 0–5 V 充电量，以 [TI 数据手册](https://www.ti.com/lit/ds/symlink/tps54202.pdf) 的典型 5 ms 软启动计算均值，不能用均值替代峰值。独立三轨启动用 211 µF 固定上界场景，覆盖采样曲线最大正偏差和 +10% 公差。输入电流由输入 RC 电流与理想 PWM 功率折算叠加，未计器件损耗。电容支路电流按 @cout[i] 提取，并用电荷守恒复核。见[输入端仿真](docs/milestones/M5/inrush.json)。
 
 **原生 PSpice**　python -m packages.simulation.native_cases 在本机生成仅供本地使用的四工况包，拒绝覆盖。解压后在授权 Cadence 环境分别运行 nominal、typical、low、charge 四个 .cir，分别保留同名 .out。执行 python -m packages.simulation.native_cases --read 目录路径 可读取，拒绝模型或网表不符，标记外部结果来源未认证。探测 PATH、CDSROOT 和常见 Cadence 安装目录。原始 TI 模型不提交到仓库。用本地原版库做单路比较，不等同于三轨联合仿真。
+
+### 自动补偿与限流联合复核
+
+在仓库根目录用项目虚拟环境执行。默认并联负载为 5 V 800 mA、3.3 V 120 mA、12 V 20 mA。所有命令均为研究台架，独立于现有工作台落图许可，不会覆盖工程。
+
+- `python -m packages.simulation.banks` 读取两组离线曲线点。新增[三星 100 µF](https://product.samsungsem.com/mlcc/CL32A107MPVNNN.do) 的 120 Hz、0.5 Vrms 典型数据。每款枚举 1–6 颗，最大化低容角与耐压，最小化颗数和充电上界。默认低容下限 95 µF、充电上限 320 µF 是筛选预算。100 µF 三颗的充电上界超预算，未进入默认补偿搜索。
+- `python -m packages.simulation.compensate --validate` 需要 ngspice 及前述两份 TI 支路模型。固定 100 kΩ + 4.02 kΩ 上臂，14 kΩ 下臂，在非支配电容组上分别测试 5 种双并联前馈电容。相位裕量另留 5°，按前馈容量降序、颗数升序、最低交越频率降序选取。仅对首选执行阶跃验证，不宣称全局最优。参见[四角记录](docs/milestones/M5/compensation.json)与[限步复核](docs/milestones/M5/compensation-strict.json)。电容组统一采用 10 mΩ、1 nH 等效寄生假设，待布局提取。
+- `python -m packages.simulation.efuse 12` 可换 9 或 16。依据 [TPS2595 数据手册](https://www.ti.com/lit/ds/symlink/tps2595.pdf) 的无钳位 TPS259570 引脚与限流表建立[连接与过载记录](docs/milestones/M5/input-limit.json)。3900 pF 设置典型斜率，1780 Ω 设置限流，EN 分压为 100 kΩ 与 22 kΩ。仿真用 100 µs 输入斜坡、335 µs 延时假设、53 mΩ 通路、26.4 µF 输入电容及 315.222 µF 输出充电包络。过载单测另用电容 −5%、斜率增快 20% 情景。联合启动取 1.09 A 瞬时限幅，外部时序器在 2 ms 使能 Buck，9 ms 完成仿真，8–8.99 ms 核对下限。硬件须另核时序器、慢启动角、故障延迟、热关断、输入尖峰及功耗。100 nF 前置旁路在限流器之前。仿真未覆盖理想阶跃热插拔。
+- `python -m packages.simulation.step_bench` 尝试本机 Cadence。加 `--export` 在 outputs 新建 TPS54202-step.zip，加 `--read 目录` 读取授权环境生成的 startup.out。单路 12 V 输入，31.25 Ω 基载上叠加 640 mA 阶跃，6.2 ms 加载、7 ms 卸载，边沿各 10 µs。回读验证原始库哈希、网表、时间覆盖和电压电流窗口，外部文件不授予落图许可。
+- `python -m packages.simulation.qualification` 顺序重跑上述联合审查。只核对提交记录可用 `python -m pytest -q tests/test_sim_qualification.py`。官方模型未运行时 NATIVE_STEP 会阻断总验收。所有路径保持 productionReady 为 false。
