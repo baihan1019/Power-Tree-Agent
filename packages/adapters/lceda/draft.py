@@ -153,7 +153,7 @@ for (const item of parts){
  ensure(d.libraryUuid===library && d.name===(item.device||item.mpn) &&
    d.otherProperty?.['Manufacturer Part']===item.mpn && d.otherProperty?.['Supplier Part']===item.code,'identity '+item.ref);
  const g=await eda.lib_Symbol.getGeometry(d.symbol.uuid,d.symbol.libraryUuid);
- ensure(g?.pins.length===(item.ref==='U4'?9:item.ref==='J1'?3:item.ref==='U1'?6:['U2','U3'].includes(item.ref)?5:2),'symbol '+item.ref);
+ ensure(g?.pins.length===(item.ref==='U4'?9:item.ref==='U1'?6:['U2','U3'].includes(item.ref)?5:2),'symbol '+item.ref);
  resolved.push(item);
 }
 const points={},ids={};
@@ -279,7 +279,7 @@ def _deliver(project, work, result, geometry):
             {
                 "audit": report,
                 "design": sheet["protection"],
-                "externalEnable": "J1.3 at 2 ms; external sequencer required",
+                "enable": "Onboard RC on VIN; J1.1 RAW, J1.2 GND",
             },
             indent=2,
         ).encode()

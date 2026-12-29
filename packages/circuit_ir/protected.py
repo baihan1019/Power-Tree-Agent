@@ -16,7 +16,10 @@ PARTS = {
         "DV_DT UVLO RAW RAW VIN NC ILM GND GND",
         "WSON-8-EP(2x2)",
     ),
-    "J1": (355, 680, "C131339", "B3B-PH-K-S(LF)(SN)", None, "RAW GND BUCK_EN", "插件,P=2mm"),
+    "J1": (335, 705, "C474881", "KF301-5.0-2P", None, "RAW GND", "插件,P=5mm"),
+    "R11": (305, 630, "C25803", "0603WAF1003T5E", "100kΩ", "VIN BUCK_EN", "0603"),
+    "R12": (425, 625, "C31850", "0603WAF2202T5E", "22kΩ", "BUCK_EN GND", "0603"),
+    "C21": (535, 610, "C73142", "CL21B334KBFNNNE", "330nF", "BUCK_EN GND", "0805"),
     "R7": (240, 415, "C25803", "0603WAF1003T5E", "100kΩ", "RAW UVLO", "0603"),
     "R8": (330, 415, "C31850", "0603WAF2202T5E", "22kΩ", "UVLO GND", "0603"),
     "R9": (420, 415, "C22849", "0603WAF1781T5E", "1.78kΩ", "ILM GND", "0603"),
@@ -36,9 +39,7 @@ CAPS = {
 def protected(fields, topology):
     from .rails import tree
 
-    if topology != "parallel":
-        raise ValueError("PROTECTED_PARALLEL_ONLY")
-    design = select_design(fields)
+    design = select_design(fields, topology)
     p = design["proposal"]
     bank = p["bank"]
     if bank["count"] not in (4, 5, 6) or p["eachPF"] not in CAPS or p["shuntCode"] != PARTS["R10"][2]:
@@ -137,8 +138,7 @@ def protected(fields, topology):
     sheet["texts"] = [t for t in sheet["texts"] if t[1] not in (715, 160, 95, 65)]
     sheet["texts"] += [
         (40, 730, "INPUT / TPS259570"),
-        (255, 735, "J1  RAW / GND / BUCK_EN"),
-        (255, 610, "EXTERNAL EN AT 2 ms"),
+        (255, 735, "J1  RAW / GND   |   RC AUTO EN"),
         (620, 785, f"VOUT {bank['nominalUF']}uF   C4/C6 {p['eachPF']}pF EACH"),
         (60, 165, "SW2 RC 22R + 1nF"),
     ]
