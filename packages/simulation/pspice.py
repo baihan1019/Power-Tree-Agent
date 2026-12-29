@@ -2,6 +2,7 @@
 
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -15,7 +16,7 @@ BENCH = (
     DECK.replace("44u", "188u")
     .replace("103.4k", "103.74k")
     .replace("78p", "6600p")
-    .replace(".PROBE", ".PRINT TRAN")
+    .replace(".PROBE", ".OPTIONS NUMDGT=8\n.PRINT TRAN")
 )
 NUMBER = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?"
 ROW = re.compile(r"\s*" + r"\s+".join([f"({NUMBER})"] * 4) + r"\s*")
@@ -71,10 +72,29 @@ def read_trace(path):
     }
 
 
+def find_cli():
+    choices = [shutil.which("psp_cmd.exe")]
+    if os.environ.get("CDSROOT"):
+        choices.append(Path(os.environ["CDSROOT"]) / "tools" / "pspice" / "psp_cmd.exe")
+    for base in (
+        "C:/Cadence",
+        "D:/Cadence",
+        "C:/Program Files/Cadence",
+        "C:/Program Files (x86)/Cadence",
+    ):
+        choices.extend(sorted(Path(base).glob("*/tools/pspice/psp_cmd.exe")))
+    for candidate in choices:
+        if candidate:
+            path = Path(candidate).resolve()
+            if path.is_file() and not path.is_relative_to(Path.cwd().resolve()):
+                return str(path)
+    return None
+
+
 def run():
     data = library()
     report = verify(data) | {"bench": "12V 800mA 188uF standalone", "passed": False}
-    exe = shutil.which("psp_cmd.exe")
+    exe = find_cli()
     if not exe or Path(exe).resolve().is_relative_to(Path.cwd().resolve()):
         return report | {"reason": "NO_INSTALLED_PSP_CMD"}
     with TemporaryDirectory() as tmp:

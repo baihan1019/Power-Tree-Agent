@@ -22,6 +22,22 @@ def test_trace(tmp_path):
 def test_missing_backend(monkeypatch):
     monkeypatch.setattr(p, "library", lambda: b"fixture")
     monkeypatch.setattr(p, "verify", lambda x: {"simulation": "NOT_RUN"})
-    monkeypatch.setattr(p.shutil, "which", lambda x: None)
+    monkeypatch.setattr(p, "find_cli", lambda: None)
     assert p.run()["simulation"] == "NOT_RUN"
     assert all(x in p.BENCH for x in ["188u", "6600p", "103.74k", ".PRINT TRAN"])
+
+
+def test_external_cases(tmp_path, monkeypatch):
+    from packages.simulation import native_cases as n
+
+    monkeypatch.setattr(n, "verify", lambda data: {})
+    (tmp_path / "TPS54202_TRANS.LIB").write_bytes(b"fixture")
+    monkeypatch.setattr(n, "read_trace", lambda path: {"passed": True})
+    assert len(set(n.cases().values())) == 4
+    for key, deck in n.cases().items():
+        assert "NUMDGT=8" in deck
+        (tmp_path / (key + ".cir")).write_text(deck, encoding="ascii")
+    assert n.read_results(tmp_path)["origin"] == "EXTERNAL_UNVERIFIED"
+    (tmp_path / "low.cir").write_text("changed")
+    with pytest.raises(ValueError, match="BENCH_DRIFT"):
+        n.read_results(tmp_path)
