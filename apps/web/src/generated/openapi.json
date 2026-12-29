@@ -2589,6 +2589,42 @@
         "summary": "Native Tree"
       }
     },
+    "/api/v1/tree/protected": {
+      "post": {
+        "operationId": "protected_preview_api_v1_tree_protected_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NativeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Protected Preview"
+      }
+    },
     "/api/v1/tree/select": {
       "post": {
         "operationId": "select_buck_api_v1_tree_select_post",

@@ -168,3 +168,11 @@ python -m packages.simulation.startup 复算 docs/milestones/M5/cold2200.json �
 - `python -m packages.simulation.efuse 12` 可换 9 或 16。依据 [TPS2595 数据手册](https://www.ti.com/lit/ds/symlink/tps2595.pdf) 的无钳位 TPS259570 引脚与限流表建立[连接与过载记录](docs/milestones/M5/input-limit.json)。3900 pF 设置典型斜率，1780 Ω 设置限流，EN 分压为 100 kΩ 与 22 kΩ。仿真用 100 µs 输入斜坡、335 µs 延时假设、53 mΩ 通路、26.4 µF 输入电容及 315.222 µF 输出充电包络。过载单测另用电容 −5%、斜率增快 20% 情景。联合启动取 1.09 A 瞬时限幅，外部时序器在 2 ms 使能 Buck，9 ms 完成仿真，8–8.99 ms 核对下限。硬件须另核时序器、慢启动角、故障延迟、热关断、输入尖峰及功耗。100 nF 前置旁路在限流器之前。仿真未覆盖理想阶跃热插拔。
 - `python -m packages.simulation.step_bench` 尝试本机 Cadence。加 `--export` 在 outputs 新建 TPS54202-step.zip，加 `--read 目录` 读取授权环境生成的 startup.out。单路 12 V 输入，31.25 Ω 基载上叠加 640 mA 阶跃，6.2 ms 加载、7 ms 卸载，边沿各 10 µs。回读验证原始库哈希、网表、时间覆盖和电压电流窗口，外部文件不授予落图许可。
 - `python -m packages.simulation.qualification` 顺序重跑上述联合审查。只核对提交记录可用 `python -m pytest -q tests/test_sim_qualification.py`。官方模型未运行时 NATIVE_STEP 会阻断总验收。所有路径保持 productionReady 为 false。
+
+### 多轨实验台的限流审查稿
+
+在多轨实验台点击「计算多轨预算」，选「5 V 并联供电」再点「限流与补偿选料」。当前预览与 BOM 取自同一冻结方案，可下载 CSV 或点击「生成限流稿 .eprj3 + BOM」。完整解压后打开同名目录下的工程。切换候选或重新计算将清除该预览。仅限 9–16 V 范围内通过静态预算与小信号筛选的并联方案。工作台每次选料不自动重跑长时间仿真，不签发量产许可。
+
+默认参数选择 6 颗 C2932477、两颗 C190576 前馈电容和 R3 4.02 kΩ 并联 R10 66.5 kΩ。直载改为 630 mA 时选择 5 颗及两颗 2.2 nF。C18–C20 并联形成 3.9 nF 定时电容。J1 的 1、2、3 脚分别为 RAW、GND、BUCK_EN，第三脚需要外部时序控制，仿真假设在 2 ms 后使能。U4 的 5 脚是受保护的 VIN，勿把外部输入接到该网。物料库身份校验不含实时库存。
+
+构建前端后执行 python -m scripts.protected_browser 验证动态预览与下载。追加 --create 在本机新建独立工程并比对工作台 CSV 与重开审计后的包内 CSV。默认工况见 [联合仿真](docs/milestones/M5/protected-warm.json)、[原生回读](docs/milestones/M5/protected-audit.json) 和同目录 protected9、protected12、protected16 三份冷启动记录。

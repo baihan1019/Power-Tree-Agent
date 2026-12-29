@@ -52,13 +52,14 @@ function Wave({traces}:{traces:Trace[]}){
  <p>上跳恢复 {t.metrics.rise.recoverMs?.toFixed(3)??"未恢复"} ms　·　下跳恢复 {t.metrics.fall.recoverMs?.toFixed(3)??"未恢复"} ms　·　{t.metrics.withinStudyLimits?"模型窗口内":"模型超限"}，禁止自动放行。</p>
  </div>
 }
+type Protection={candidate:Candidate;ticket:string;bomCsv:string;selection:{eachPF:number;minPM:number;bank:{count:number;lowUF:number;nominalUF:number}}};
 function Circuit({c}:{c:Candidate}){
- const [selected,pick]=useState("rail_5");
+ const [selected,pick]=useState(c.netlist.VOUT?"VOUT":"rail_5");
  const pins=c.netlist[selected]||[];
  const cascade=c.id==="cascade";
  return <>
  <div className="railMap">
- <div className="railSource">直流输入<b>{fmt(c.sourceA)} A</b></div><span>→</span>
+ <div className="railSource">{c.netlist.RAW?"TPS259570 限流":"直流输入"}<b>{fmt(c.sourceA)} A</b></div><span>→</span>
  <div className="railBuck">Buck · 5 V<b>{fmt(c.busA)} A</b>TPS54202</div><span>→</span>
  <div className="railLdo">LDO · 3.3 V<b>{fmt(c.ldo.inputA)} A 输入</b>TLV75533P</div><span>{cascade?"→":"＋"}</span>
  <div className="railBoost">Boost · 12 V<b>{fmt(c.boost.inputA)} A 输入</b>来自 {cascade?"3.3":"5"} V</div>
@@ -69,10 +70,10 @@ function Circuit({c}:{c:Candidate}){
    LDO 结温余量 {fmt(c.ldo.junctionMarginC)} °C　·　估算总输出电流上限 {c.ldo.currentCeilingA===null?"输入条件不满足":c.ldo.currentCeilingA+" A"}　·　按 DBV 热阻估算，未实测。
  </p>
  {c.buckRecheck.initialRejection==="NO_CANDIDATE_L"&&c.buckRecheck.status==="DRAFT"&&<p>首选电感未匹配，已按库内电感重新计算。当前结果仍为草稿。</p>}
- <details className="studyMap"><summary>展开三模块接线图</summary>
+ {c.schematic&&<details className="studyMap"><summary>展开三模块接线图</summary>
  <a download={c.id+"-draft.svg"} href={"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(c.schematic)}>下载 SVG 草稿</a>
  <img alt="三模块接线图草稿" src={"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(c.schematic)}/>
- </details>
+ </details>}
  <div className="treeSplit"><div><h4>网络追踪</h4>
  {Object.keys(c.netlist).map(n=><button key={n} aria-pressed={n===selected} onClick={()=>pick(n)}>{n}</button>)}
  <p>{pins.join(" · ")}</p><p>留空　{c.noConnects.join(" · ")}</p></div>
@@ -168,10 +169,18 @@ function JointPanel({report}:{report:JointReport}){
  </div>
 }
 export function TreeLab(){
+ const [protectedDraft,showProtected]=useState<Protection>();
+ async function protect(){
+   if(!result||busy)return;
+   wait(true);warn("");complete("");recordJoint(undefined);showProtected(undefined);
+   try{showProtected(await post("protected",{fields:result.fields,lock:result.lock,revision:result.revision,candidate:result.candidates[idx].id}))}
+   catch(e){warn(String(e)+" · 无满足当前输入、容差和电流余量的限流组合。")}
+   finally{wait(false)}
+ }
  const [joint,recordJoint]=useState<JointReport>(),[simulating,simulate]=useState(false);
  async function tuneTree(){
    if(!result||busy)return;
-   wait(true);simulate(true);recordJoint(undefined);complete("");warn("");
+   wait(true);simulate(true);showProtected(undefined);recordJoint(undefined);complete("");warn("");
    try{recordJoint(await post("joint",{fields:result.fields,lock:result.lock,revision:result.revision,candidate:result.candidates[idx].id}))}
    catch(e){warn(String(e)+" · 请确认 TI 模型、ngspice 和输入参数，未签发修正稿。")}
    finally{simulate(false);wait(false)}
@@ -183,7 +192,7 @@ export function TreeLab(){
  async function create(){
    if(!result||busy||exporting)return;
    startExport(true);wait(true);warn("");complete("");
-   try{complete(await post("native",{ticket:joint?.ticket,fields:result.fields,lock:result.lock,revision:result.revision,candidate:result.candidates[idx].id}))}
+   try{complete(await post("native",{ticket:protectedDraft?.ticket??joint?.ticket,fields:result.fields,lock:result.lock,revision:result.revision,candidate:result.candidates[idx].id}))}
    catch(e){warn(String(e)+" · 请检查本机嘉立创专业版连接和工程目录，未自动重试。")}
    finally{startExport(false);wait(false)}
  }
@@ -195,7 +204,7 @@ export function TreeLab(){
    if(mode==="parse"){describe("本地规则");review((await post("extract",{text})).fields)}
    else{const r=await post("local-model",{text});describe(r.model+" · 建议 "+r.proposal.architectures.map((k:string)=>names[k]).join(" / "));review(r.proposal.fields)}
  }
- if(mode==="calc"){recordJoint(undefined);complete("");set(undefined);display([]);choose(0);set(await post("study",{fields,lock}))}
+ if(mode==="calc"){showProtected(undefined);recordJoint(undefined);complete("");set(undefined);display([]);choose(0);set(await post("study",{fields,lock}))}
  if(mode==="wave"){const res=await fetch("/api/v1/tree/waves");if(!res.ok)throw Error("未生成仿真数据");display(await res.json())}
  }catch(e){warn(String(e))}finally{wait(false)}
  }
@@ -218,16 +227,25 @@ export function TreeLab(){
  </fieldset>
  <div className="treeResults">
  {waves.length?<><button disabled={busy} onClick={()=>display([])}>返回多轨预算</button><Wave traces={waves}/></>:result?<>
- <button style={{float:"right"}} onClick={()=>download(result)}>导出候选 JSON</button>
- {result.candidates.map((c,i)=><button key={c.id} disabled={busy} aria-pressed={i===idx} onClick={()=>{choose(i);recordJoint(undefined);complete("")}}>{names[c.id]} · {fmt(c.sourceA)} A</button>)}
+ {!protectedDraft&&<button style={{float:"right"}} onClick={()=>download(result)}>导出候选 JSON</button>}
+ {result.candidates.map((c,i)=><button key={c.id} disabled={busy} aria-pressed={i===idx} onClick={()=>{choose(i);showProtected(undefined);recordJoint(undefined);complete("")}}>{names[c.id]} · {fmt(c.sourceA)} A</button>)}
  <p className="treeNotice">{result.candidates[idx].errors.join(" · ")||"初筛待复核"}　·　候选物料仅供诊断。需复核母线选料、偏压、峰值、热条件及仿真。</p>
  <button disabled={busy||!!pending||!!result.candidates[idx].errors.length||!!result.candidates[idx].warnings.length} onClick={tuneTree}>{simulating?"正在求解阶跃、寄生与容差工况，请保持服务运行…":"三轨联合仿真与修正"}</button>
+ {result.candidates[idx].id==="parallel"&&<button disabled={busy||!!pending||!!result.candidates[idx].errors.length||!!result.candidates[idx].warnings.length} aria-pressed={!!protectedDraft} onClick={protect}>限流与补偿选料</button>}
+ {protectedDraft&&<section className="protectedStudy">
+ <h4>TPS259570 · 限流审查稿　{protectedDraft.candidate.bom.length} 个器件</h4>
+ <p>输入 J1　1 原始电源　2 地　3 外部 BUCK_EN，需外部时序器在 2 ms 使能。R3 与 R10 并联微调。</p>
+ <p>{protectedDraft.selection.bank.count} × 47 µF　低容角 {protectedDraft.selection.bank.lowUF.toFixed(2)} µF　·　C4 / C6 各 {protectedDraft.selection.eachPF} pF　·　模型最小相位裕量 {protectedDraft.selection.minPM.toFixed(2)}°</p>
+ <p>本次仅执行选料与小信号筛查。未运行官方模型，禁止量产。下方物料与网络对应限流稿。</p>
+ <a download="PowerTree-BOM.csv" href={"data:text/csv;charset=utf-8,%EF%BB%BF"+encodeURIComponent(protectedDraft.bomCsv)}>下载 BOM.csv</a>
+ <button disabled={busy} onClick={()=>{showProtected(undefined);complete("")}}>恢复原始候选</button>
+ </section>}
  {joint&&<JointPanel report={joint}/>}
  <div className="nativeExport">
- <button className="primary" disabled={busy||(!!joint&&!joint.selected)||!!pending||!!result.candidates[idx].errors.length||!!result.candidates[idx].warnings.length||Number(fields.minV)<9||Number(fields.maxV)>16} onClick={create}>{exporting?"正在落图并重开校验…":joint?"导出联合仿真稿":"生成 .eprj3 工程"}</button>
+ <button className="primary" disabled={busy||(!!joint&&!joint.selected)||!!pending||!!result.candidates[idx].errors.length||!!result.candidates[idx].warnings.length||Number(fields.minV)<9||Number(fields.maxV)>16} onClick={create}>{exporting?"正在落图并重开校验…":protectedDraft?"生成限流稿 .eprj3 + BOM":joint?"导出联合仿真稿":"生成 .eprj3 工程"}</button>
  <span role="status">{file?file+" 已生成，完整解压后打开同名工程。":exporting?"请保持页面打开，完成后自动下载 ZIP。":"仅限 9–16 V 模板。新建本地草稿并下载完整工程包，不覆盖旧图。"}</span>
  </div>
- <Circuit c={result.candidates[idx]}/>
+ <Circuit key={protectedDraft?.ticket??result.candidates[idx].id} c={protectedDraft?.candidate??result.candidates[idx]}/>
  </>:<><h3>5 V 母线与两条支路</h3><p>确认左侧电压与负载，计算母线预算，比较并联及级联供电。也可单独回放 TB2 的启动和负载阶跃波形。</p></>}
  </div></div>
  </Dialog.Content></Dialog.Portal></Dialog.Root>

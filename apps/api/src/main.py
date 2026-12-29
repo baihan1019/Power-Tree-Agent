@@ -270,6 +270,33 @@ def joint_run(obj: NativeRequest):
         simulation_lock.release()
 
 
+@app.post(prefix + "/tree/protected")
+def protected_preview(obj: NativeRequest):
+    from packages.circuit_ir.protected import bom_csv, protected
+    from packages.planner.tree import solve
+
+    try:
+        study = solve(obj.fields, obj.lock)
+        if study["revision"] != obj.revision or obj.candidate not in [
+            c["id"] for c in study["candidates"]
+        ]:
+            return error("STALE_STUDY", 409)
+        sheet = protected(study["fields"], obj.candidate)
+        key = "draft-" + secrets.token_hex(24)
+        if len(joint_results) >= 32:
+            joint_results.pop(next(iter(joint_results)))
+        joint_results[key] = (obj.revision, obj.candidate, "protected", digest(sheet))
+        return {
+            "ticket": key,
+            "candidate": sheet["calculation"]["candidates"][0],
+            "bomCsv": bom_csv(sheet),
+            "selection": sheet["protection"]["proposal"],
+            "productionReady": False,
+        }
+    except ValueError as exc:
+        return error(str(exc))
+
+
 @app.post(prefix + "/tree/native", response_class=Response)
 def native_tree(obj: NativeRequest, req: Request):
     from packages.planner.tree import solve
@@ -289,6 +316,11 @@ def native_tree(obj: NativeRequest, req: Request):
             proof = joint_results.get(obj.ticket)
             if not proof or proof[:2] != (obj.revision, obj.candidate):
                 return error("JOINT_NOT_VERIFIED", 409)
+            if proof[2] == "protected":
+                from packages.circuit_ir.protected import protected
+
+                if len(proof) != 4 or proof[3] != digest(protected(f, obj.candidate)):
+                    return error("STALE_PROTECTED_BOM", 409)
             extra["joint_group"] = proof[2]
         return export_native(
             req,

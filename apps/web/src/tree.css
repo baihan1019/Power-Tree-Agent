@@ -44,3 +44,8 @@
 .trialBar b{color:var(--trial)}
 .trialBar span:nth-child(2){background:#eeeee9}
 .trialBar i{display:block;height:8px;background:var(--trial)}
+
+.protectedStudy{margin:12px 0;padding:12px 18px;background:#edf7f2;border-left:4px solid #18765c;font-variant-numeric:tabular-nums}
+.protectedStudy h4{color:#155746;margin:0}
+.protectedStudy a{color:#1250a6;margin-right:18px}
+.protectedStudy p{margin:6px 0;line-height:1.55}

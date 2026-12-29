@@ -1,0 +1,76 @@
+"""Run after web build. Only --create writes a fresh local EDA project."""
+
+import argparse
+import os
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from zipfile import ZipFile
+
+from playwright.sync_api import sync_playwright
+
+
+def smoke(create):
+    with tempfile.TemporaryDirectory() as t:
+        server = subprocess.Popen(
+            [
+                sys.executable,
+                "-m",
+                "uvicorn",
+                "apps.api.src.main:app",
+                "--port",
+                "18767",
+                "--log-level",
+                "error",
+            ],
+            env={**os.environ, "PT_HOME": t},
+        )
+        try:
+            url = "http://127.0.0.1:18767/"
+            for _ in range(300):
+                if server.poll() is not None:
+                    raise RuntimeError("SERVER")
+                try:
+                    urllib.request.urlopen(url, timeout=2).close()
+                    break
+                except OSError:
+                    time.sleep(0.2)
+            else:
+                raise RuntimeError("STARTUP")
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch(channel="chrome")
+                page = browser.new_page(viewport={"width": 1550, "height": 980})
+                page.set_default_timeout(45000)
+                page.on("pageerror", lambda e: print(e))
+                page.goto(url)
+                page.get_by_text("多轨实验台", exact=True).click()
+                page.get_by_text("计算多轨预算").click()
+                page.get_by_text("限流与补偿选料").click()
+                page.get_by_text("38 个器件", exact=False).wait_for()
+                page.get_by_text("C1849463", exact=True).wait_for()
+                with page.expect_download() as csv:
+                    page.get_by_text("下载 BOM.csv").click()
+                data = csv.value.path().read_bytes()
+                assert b"TPS259570DSGR" in data and b"BUCK_EN" in data
+                if create:
+                    with page.expect_download(timeout=420000) as package:
+                        page.get_by_text("生成限流稿 .eprj3 + BOM").click()
+                    with ZipFile(package.value.path()) as archive:
+                        assert archive.read("BOM.csv") == data
+                        assert any(n.endswith(".eprj3") for n in archive.namelist())
+                    print(package.value.suggested_filename)
+                page.get_by_text("恢复原始候选").click()
+                assert not page.get_by_text("下载 BOM.csv").count()
+                browser.close()
+                print("PROTECTED_BROWSER_PASS")
+        finally:
+            server.terminate()
+            server.wait()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--create", action="store_true")
+    smoke(parser.parse_args().create)
