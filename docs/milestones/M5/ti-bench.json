@@ -1,0 +1,14 @@
+{
+  "models": {
+    "slim251a": "8c5f83819975515f198e1d48bc152c2c668f57d6c2e4c1729efa87a9f22e496e",
+    "sbvm831": "965b1877f574dab28e6e0a3ee9098a75325cf104ddf7cd103fc6307c2a918d34"
+  },
+  "metrics": {
+    "last": 11.95514,
+    "ldo": 3.310381,
+    "hi": 12.44163,
+    "lo": -0.02191997,
+    "period": 6.602497e-06
+  },
+  "productionReady": false
+}

@@ -90,3 +90,7 @@ work/同名目录保留空白备份、几何、回读、预览和审计。失败
 模型负载由 100 mA 在 10 µs 内升至请求值再回落。对输入上下限和中点去重，逐项评估 C4、C6 各 39、100、470、1000 pF。每个输入点须满足稳态 ±3%、阶跃峰值偏差不超过 5%、回到 ±3% 且保持的时间不超过 1 ms、启动过冲不超过 5%。采用首组全通过的料号。全部失败时阻止修正稿导出。用 1.8 V / 800 mA 可复现阻断。检查命令为 python -m pytest tests/test_voltage_heal.py -q。缺少模拟器时真实仿真测试会跳过。
 
 [实测软件仿真报告](docs/milestones/M5/buck-study.json)来自教育用平均模型，采用标称器件值，没有芯片内部控制器、容差瞬态、寄生参数、PCB 或实测数据。通过仅表示此模型达到筛选目标。三轨导出仍采用预算和网表验收，不能用单级仿真结论替代。
+
+## 厂商开关模型
+
+本地创建 work/ti，将 TI 官方归档 [SLIM251A](https://www.ti.com/lit/zip/slim251a) 与 [SBVM831](https://www.ti.com/lit/zip/sbvm831) 分别原样保存为 slim251a.zip 和 sbvm831.zip。使用 ngspice 45.2 和 python -m packages.simulation.chips。工具只读取哈希固定的 LIB，在临时副本去掉重复 PARAMS 标记并隔离 LDO 子电路名称。仓库不分发模型。5 V 源在 100 µs 内上升，30 Ω 和 600 Ω 分别加载 LDO 和升压级，检查 SW 高低、两个上升沿间隔和输出。实测见 docs/milestones/M5/ti-bench.json。TPS54202 的 SLVMBJ5C 实际库标有 ENCRYPTED_LIB，ngspice 无法加载。没有用其他型号冒充。
