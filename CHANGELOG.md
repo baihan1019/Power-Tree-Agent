@@ -238,3 +238,7 @@ Python 155 项通过。Ruff、契约、TypeScript、Vitest、生产构建及 Chr
 ## 多轨工作台接入限流选料与 BOM 下载
 
 独立草稿凭据绑定请求、拓扑和选料摘要。实测 Chrome 下载的 CSV 与真实工程 ZIP 中 BOM 字节一致。
+
+## 增加与限流稿反馈网络一致的 10 ms 官方模型比较台架
+
+延迟使能、低容角与 PSpice D 指数回读。实际 Cadence 运行状态仍为 NOT_RUN，模型文件仅留本地。

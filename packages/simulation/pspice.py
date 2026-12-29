@@ -18,11 +18,13 @@ BENCH = (
     .replace("78p", "6600p")
     .replace(".PROBE", ".OPTIONS NUMDGT=8\n.PRINT TRAN")
 )
-NUMBER = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?"
+NUMBER = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[EeDd][+-]?\d+)?"
 ROW = re.compile(r"\s*" + r"\s+".join([f"({NUMBER})"] * 4) + r"\s*")
 
 
-def read_trace(path, *, step=False):
+def read_trace(path, *, step=False, delayed=False):
+    offset = 0.002 if delayed else 0
+    pre_enable_peak = 0.0
     before = []
     loaded = []
     released = []
@@ -53,7 +55,7 @@ def read_trace(path, *, step=False):
                 ):
                     raise ValueError("PSPICE_TRACE")
                 continue
-            t, v, sw, i = map(float, match.groups())
+            t, v, sw, i = (float(x.upper().replace("D", "E")) for x in match.groups())
             if (
                 not all(map(math.isfinite, (t, v, sw, i)))
                 or t < 0
@@ -61,22 +63,24 @@ def read_trace(path, *, step=False):
                 or (previous is not None and not 0 < t - previous <= 2e-7)
             ):
                 raise ValueError("PSPICE_TRACE")
+            if t < offset:
+                pre_enable_peak = max(pre_enable_peak, abs(v))
             if step:
-                if 0.0061 <= t < 0.0062:
+                if 0.0061 + offset <= t < 0.0062 + offset:
                     before.append(v)
-                elif 0.0062 <= t < 0.007:
+                elif 0.0062 + offset <= t < 0.007 + offset:
                     loaded.append(v)
-                elif 0.007 <= t:
+                elif 0.007 + offset <= t:
                     released.append(v)
             count += 1
             previous = t
             high = max(high, v)
             peak = max(peak, i)
-            if t >= 0.006:
+            if t >= 0.006 + offset:
                 low = min(low, v)
                 swlow = min(swlow, sw)
                 swhigh = max(swhigh, sw)
-    if previous is None or abs(previous - 0.008) > 1e-7:
+    if previous is None or abs(previous - (0.008 + offset)) > 1e-7:
         raise ValueError("PSPICE_INCOMPLETE")
     result = {
         "samples": count,
@@ -87,6 +91,10 @@ def read_trace(path, *, step=False):
         "passed": low >= 4.75 and high <= 5.25 and 0 < peak < 2.5 and swlow < 1 and swhigh > 10.8,
     }
 
+    if delayed:
+        result["minAfter8msV"] = result.pop("minAfter6msV")
+        result["preEnablePeakV"] = pre_enable_peak
+        result["passed"] = result["passed"] and pre_enable_peak <= 0.05
     if step:
         if not before or not loaded or not released:
             raise ValueError("PSPICE_WINDOWS")
@@ -120,11 +128,17 @@ def find_cli():
     return None
 
 
-def run(*, step=False):
+def run(*, step=False, protected=False):
     data = library()
     report = verify(data) | {"bench": "12V 800mA 188uF standalone", "passed": False}
     bench = BENCH
-    if step:
+    if protected:
+        from packages.simulation.step_bench import protected_circuit
+
+        step = True
+        bench = protected_circuit()
+        report["bench"] = "12V delayed EN, shunted trim, 160-800-160mA standalone"
+    elif step:
         from packages.simulation.step_bench import circuit
 
         bench = circuit()
@@ -148,7 +162,11 @@ def run(*, step=False):
             )
             if proc.returncode:
                 raise ValueError("PSPICE_EXIT")
-            return report | read_trace(root / "startup.out", step=step) | {"simulation": "COMPLETED"}
+            return (
+                report
+                | read_trace(root / "startup.out", step=step, delayed=protected)
+                | {"simulation": "COMPLETED"}
+            )
         except (OSError, subprocess.TimeoutExpired, ValueError) as exc:
             return report | {
                 "simulation": "FAILED",

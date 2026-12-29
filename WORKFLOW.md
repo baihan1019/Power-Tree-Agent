@@ -176,3 +176,7 @@ python -m packages.simulation.startup 复算 docs/milestones/M5/cold2200.json �
 默认参数选择 6 颗 C2932477、两颗 C190576 前馈电容和 R3 4.02 kΩ 并联 R10 66.5 kΩ。直载改为 630 mA 时选择 5 颗及两颗 2.2 nF。C18–C20 并联形成 3.9 nF 定时电容。J1 的 1、2、3 脚分别为 RAW、GND、BUCK_EN，第三脚需要外部时序控制，仿真假设在 2 ms 后使能。U4 的 5 脚是受保护的 VIN，勿把外部输入接到该网。物料库身份校验不含实时库存。
 
 构建前端后执行 python -m scripts.protected_browser 验证动态预览与下载。追加 --create 在本机新建独立工程并比对工作台 CSV 与重开审计后的包内 CSV。默认工况见 [联合仿真](docs/milestones/M5/protected-warm.json)、[原生回读](docs/milestones/M5/protected-audit.json) 和同目录 protected9、protected12、protected16 三份冷启动记录。
+
+### TPS54202 限流稿官方对照
+
+执行 python -m packages.simulation.step_bench --protected --export 在 outputs 生成 TPS54202-protected.zip，仅在本机授权环境使用。去掉 --export 可自动探测 Cadence 并尝试运行，改用 --read 目录 可回读同一套库、网表和 startup.out。10 ms 台架采用 12 V 预设输入斜坡、2 ms 后的 3.3 V EN、R3 与 R10 分立并联、两颗前馈电容及低容角。单轨基载上叠加 8.2–9.01 ms 阶跃。检查使能前残压、起始和结束时间、输出窗口与开关活动。该输入源仅复现标称上升时序，未模拟 eFuse 内部限流或下游两轨。缺少原生后端时保留 NOT_RUN。
