@@ -1,0 +1,46 @@
+{
+  "rampUs": 250,
+  "chargeModelUF": 211,
+  "vin": "12",
+  "metrics": {
+    "v5initial": 1.630823e-27,
+    "v5max": 4.910173,
+    "v5rise": 0.005436593,
+    "v5min": 4.743417,
+    "v5final": 4.909374,
+    "v33initial": -1.031224e-39,
+    "v33max": 3.310045,
+    "v33rise": 0.004047066,
+    "v33min": 3.309939,
+    "v33final": 3.309973,
+    "outinitial": 7.000841e-25,
+    "outmax": 11.97488,
+    "outrise": 0.00364013,
+    "outmin": 11.95244,
+    "outfinal": 11.95473,
+    "i1": 1.173164,
+    "i2": 0.4193517,
+    "srcmin": -1.2672,
+    "capmax": 0.6021992,
+    "capcharge": 0.00103597,
+    "inputPeakA": 1.2672
+  },
+  "errors": [
+    "v5"
+  ],
+  "passed": false,
+  "fields": {
+    "minV": "9",
+    "maxV": "16",
+    "directMA": "800",
+    "ldoMA": "120",
+    "boostMA": "20"
+  },
+  "topology": "parallel",
+  "cffPF": 3300,
+  "coutUF": 188,
+  "c8UF": "4.7",
+  "productionReady": false,
+  "model": "PWM surrogate + TI TLV75533P + TI TPS61040; resistive loads",
+  "elapsedS": 73.64
+}

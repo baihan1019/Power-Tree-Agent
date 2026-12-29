@@ -3,6 +3,7 @@
 import hashlib
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -48,7 +49,7 @@ def _simulate(deck, measures, *, timeout=180):
                 "let supply = i(vsrc) - i(l1)*v(sw1)/(v(vin)+1e-9)\nlet banki = @cout[i]\n" + commands
             )
         (root / "run.cir").write_text(
-            "runner\n.control\nset ngbehavior=ps\nsource deck.cir\nrun\n"
+            "runner\n.control\nset num_threads=1\nset ngbehavior=ps\nsource deck.cir\nrun\n"
             + commands
             + "\nquit\n.endc\n.end\n",
             encoding="ascii",
@@ -56,6 +57,7 @@ def _simulate(deck, measures, *, timeout=180):
         proc = subprocess.run(
             [exe, "-n", "-b", "-o", "log", "run.cir"],
             cwd=root,
+            env={**os.environ, "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"},
             timeout=timeout,
             capture_output=True,
             check=False,
