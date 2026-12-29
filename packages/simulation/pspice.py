@@ -22,7 +22,10 @@ NUMBER = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?"
 ROW = re.compile(r"\s*" + r"\s+".join([f"({NUMBER})"] * 4) + r"\s*")
 
 
-def read_trace(path):
+def read_trace(path, *, step=False):
+    before = []
+    loaded = []
+    released = []
     if not path.is_file() or path.stat().st_size > 64 * 1024 * 1024:
         raise ValueError("PSPICE_OUTPUT")
     count = 0
@@ -43,6 +46,12 @@ def read_trace(path):
                 continue
             match = ROW.fullmatch(line) if active else None
             if not match:
+                if (
+                    active
+                    and re.match(r"\s*(?:[+-]?(?:\d|\.\d)|nan\b|inf\b)", line, re.IGNORECASE)
+                    and re.search(r"\b(?:NaN|Inf(?:inity)?)\b|\*{3,}", line, re.IGNORECASE)
+                ):
+                    raise ValueError("PSPICE_TRACE")
                 continue
             t, v, sw, i = map(float, match.groups())
             if (
@@ -52,6 +61,13 @@ def read_trace(path):
                 or (previous is not None and not 0 < t - previous <= 2e-7)
             ):
                 raise ValueError("PSPICE_TRACE")
+            if step:
+                if 0.0061 <= t < 0.0062:
+                    before.append(v)
+                elif 0.0062 <= t < 0.007:
+                    loaded.append(v)
+                elif 0.007 <= t:
+                    released.append(v)
             count += 1
             previous = t
             high = max(high, v)
@@ -62,7 +78,7 @@ def read_trace(path):
                 swhigh = max(swhigh, sw)
     if previous is None or abs(previous - 0.008) > 1e-7:
         raise ValueError("PSPICE_INCOMPLETE")
-    return {
+    result = {
         "samples": count,
         "minAfter6msV": low,
         "maxV": high,
@@ -70,6 +86,19 @@ def read_trace(path):
         "switchRangeV": [swlow, swhigh],
         "passed": low >= 4.75 and high <= 5.25 and 0 < peak < 2.5 and swlow < 1 and swhigh > 10.8,
     }
+
+    if step:
+        if not before or not loaded or not released:
+            raise ValueError("PSPICE_WINDOWS")
+        base = sum(before) / len(before)
+        result.update(
+            droopMV=1000 * (base - min(loaded)),
+            overshootMV=1000 * (max(released) - base),
+            marginMV=1000 * min(low - 4.75, 5.25 - high),
+            endV=released[-1],
+        )
+        result["passed"] = result["passed"] and result["marginMV"] >= 10 and abs(released[-1] - 5) <= 0.15
+    return result
 
 
 def find_cli():
@@ -91,9 +120,15 @@ def find_cli():
     return None
 
 
-def run():
+def run(*, step=False):
     data = library()
     report = verify(data) | {"bench": "12V 800mA 188uF standalone", "passed": False}
+    bench = BENCH
+    if step:
+        from packages.simulation.step_bench import circuit
+
+        bench = circuit()
+        report["bench"] = "12V 160-800-160mA low-C standalone"
     exe = find_cli()
     if not exe or Path(exe).resolve().is_relative_to(Path.cwd().resolve()):
         return report | {"reason": "NO_INSTALLED_PSP_CMD"}
@@ -101,7 +136,7 @@ def run():
         root = Path(tmp)
         (root / "TPS54202_TRANS.LIB").write_bytes(data)
         deck = root / "startup.cir"
-        deck.write_text(BENCH, encoding="ascii")
+        deck.write_text(bench, encoding="ascii")
         try:
             proc = subprocess.run(
                 [str(Path(exe).resolve()), "-r", str(deck)],
@@ -113,7 +148,7 @@ def run():
             )
             if proc.returncode:
                 raise ValueError("PSPICE_EXIT")
-            return report | read_trace(root / "startup.out") | {"simulation": "COMPLETED"}
+            return report | read_trace(root / "startup.out", step=step) | {"simulation": "COMPLETED"}
         except (OSError, subprocess.TimeoutExpired, ValueError) as exc:
             return report | {
                 "simulation": "FAILED",
