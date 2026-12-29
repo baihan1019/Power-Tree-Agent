@@ -220,7 +220,7 @@ export function TreeLab(){
  <h4>输入与负载</h4>
  {Object.keys(fields).map(k=><label key={k}>{labels[k]}<input value={fields[k]} onChange={e=>{edit({...fields,[k]:e.target.value});set(undefined);review(undefined)}}/></label>)}
  <label>架构锁定<select value={lock} onChange={e=>{fix(e.target.value);set(undefined)}}><option value="auto">自动比较</option>{Object.keys(names).map(k=><option key={k} value={k}>{names[k]}</option>)}</select></label>
- <button onClick={()=>{edit({...initial,ldoMA:"60",boostMA:"15"});fix("cascade");review(undefined);set(undefined);warn("");complete("");display([]);showProtected(undefined);recordJoint(undefined)}}>填入级联示例 · 60 / 15 mA</button>
+ <button onClick={()=>{type("输入 9-16V，5V 800mA，3.3V 60mA，12V 15mA");edit({...initial,ldoMA:"60",boostMA:"15"});fix("cascade");review(undefined);set(undefined);warn("");complete("");display([]);showProtected(undefined);recordJoint(undefined)}}>填入级联示例 · 60 / 15 mA</button>
  <button className="primary" disabled={!!pending} onClick={()=>run("calc")}>计算多轨预算</button>
  <button onClick={()=>run("wave")}>仿真回放</button>
  <p>假设 Buck 效率 85%，Boost 80%，5 V 母线 ±3%，源上限 2 A，环境 50 °C。地电流按 40 µA 估算。</p>
