@@ -42,6 +42,11 @@ def _simulate(deck, measures, *, timeout=180):
         prepare(root)
         (root / "deck.cir").write_text(deck, encoding="ascii")
         commands = "\n".join(f"meas tran {k} {v}" for k, v in measures.items())
+        if " i(Vsrc) v(vin) @cout[i]" in deck:
+            # Observe PWM input power after solving. No controlled-source feedback.
+            commands = (
+                "let supply = i(vsrc) - i(l1)*v(sw1)/(v(vin)+1e-9)\nlet banki = @cout[i]\n" + commands
+            )
         (root / "run.cir").write_text(
             "runner\n.control\nset ngbehavior=ps\nsource deck.cir\nrun\n"
             + commands

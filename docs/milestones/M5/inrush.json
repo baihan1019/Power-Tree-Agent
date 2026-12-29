@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "vin": "9",
+      "rampUs": 100,
+      "inputPeakA": 2.376,
+      "passed": false,
+      "spicePeakA": 2.376
+    },
+    {
+      "vin": "9",
+      "rampUs": 250,
+      "inputPeakA": 0.9504,
+      "passed": true,
+      "spicePeakA": 0.9504
+    },
+    {
+      "vin": "12.5",
+      "rampUs": 100,
+      "inputPeakA": 3.3,
+      "passed": false,
+      "spicePeakA": 3.3
+    },
+    {
+      "vin": "12.5",
+      "rampUs": 250,
+      "inputPeakA": 1.32,
+      "passed": true,
+      "spicePeakA": 1.32
+    },
+    {
+      "vin": "16",
+      "rampUs": 100,
+      "inputPeakA": 4.224,
+      "passed": false,
+      "spicePeakA": 4.224
+    },
+    {
+      "vin": "16",
+      "rampUs": 250,
+      "inputPeakA": 1.6896,
+      "passed": true,
+      "spicePeakA": 1.6896
+    }
+  ],
+  "limitA": 2,
+  "cinUF": 26.4,
+  "seriesOhm": 0.05,
+  "minLinearRampUs": 211.2,
+  "typicalChargeUC": 794.2631342834,
+  "typicalMeanA": 0.15885262685668,
+  "upperMeanA": 0.211,
+  "passed": false,
+  "productionReady": false
+}

@@ -9,13 +9,22 @@ from packages.simulation.joint import TARGETS, _deck
 from packages.simulation.recipes import capacity
 
 
-def cold_deck(f, series, vin, pf, uf, *, bank=False):
+def cold_deck(f, series, vin, pf, uf, *, bank=False, ramp_us=100):
+    if ramp_us not in (100, 250):
+        raise ValueError("RAMP")
     lines = []
     for line in _deck(f, series, vin, pf, uf, bank=bank).splitlines():
         if line.startswith(".ic"):
             continue
         if line.startswith("Vsrc"):
-            line = f"Vsrc vin 0 PWL(0 0 100u {vin})\nVss ss 0 PWL(0 0 100u 0 5.1m 1)"
+            line = f"Vsrc vin 0 PWL(0 0 {ramp_us}u {vin})\nVss ss 0 PWL(0 0 {ramp_us}u 0 {D(ramp_us + 5000) / 1000}m 1)"
+            if bank == "wide":
+                line += "\nRcin vin ci 50m\nCin ci 0 26.4u"
+        elif line.startswith("Cout ") and bank == "wide":
+            # Fixed upper envelope for charging (not the biased small signal value).
+            line = "Cout v5 0 211u"
+        elif line.startswith(".save") and bank == "wide":
+            line += " i(Vsrc) v(vin) @cout[i]"
         elif line.startswith("Bcontrol"):
             line = "Bcontrol ctl 0 V=min(.96,max(0,(4.99*v(ss)+20*(.596*v(ss)-v(bfb))-1.5*i(L1)+v(integ))/max(1,v(vin))))"
         elif line.startswith("Bi "):
@@ -32,7 +41,7 @@ def cold_deck(f, series, vin, pf, uf, *, bank=False):
     return "\n".join(lines) + "\n"
 
 
-def startup(fields, series, vin, pf, uf, *, bank=False):
+def startup(fields, series, vin, pf, uf, *, bank=False, ramp_us=100):
     if (
         type(series) is not bool
         or type(vin) not in (int, D)
@@ -66,7 +75,13 @@ def startup(fields, series, vin, pf, uf, *, bank=False):
             }
         )
     measures.update(i1="max i(L1)", i2="max i(L2)")
-    data = _simulate(cold_deck(fields, series, vin, int(pf), uf, bank=bank), measures, timeout=360)
+    if bank == "wide":
+        measures.update(srcmin="min supply", capmax="max banki", capcharge="integ banki from=0 to=6.99m")
+    data = _simulate(
+        cold_deck(fields, series, vin, int(pf), uf, bank=bank, ramp_us=ramp_us),
+        measures,
+        timeout=600 if bank == "wide" else 360,
+    )
     errors = [
         n
         for n, v in TARGETS.items()
@@ -77,7 +92,15 @@ def startup(fields, series, vin, pf, uf, *, bank=False):
     ]
     if data["i1"] >= 2.5 or data["i2"] > 0.45:
         errors.append("CURRENT")
+    if bank == "wide":
+        data["inputPeakA"] = -data["srcmin"]
+        if data["inputPeakA"] > 2:
+            errors.append("INPUT_INRUSH")
+        if data["capmax"] <= 0 or abs(data["capcharge"] - 211e-6 * data["v5final"]) > 1e-5:
+            errors.append("CHARGE_BALANCE")
     return {
+        "rampUs": ramp_us,
+        "chargeModelUF": 211 if bank == "wide" else capacity(bank),
         "vin": str(vin),
         "metrics": data,
         "errors": errors,
