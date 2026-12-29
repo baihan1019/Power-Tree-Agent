@@ -1,5 +1,7 @@
 # Power-Tree Agent · M6 离线研究版
 
+**第一次使用？** [跟着 5 张图生成第一个三路电源工程](docs/quickstart/README.md)
+
 面向嵌入式硬件开发者的本地设计工作台。输入电源范围和三路负载，比较架构，检查电流预算、候选物料及引脚网络。模型仅负责提取需求和建议拓扑，外围参数由 Python 计算。
 
 [AI 设计工作流与真实运行记录](WORKFLOW.md) · [目标验收表](ACCEPTANCE.md) · [开发记录](CHANGELOG.md) · [架构计划](PLAN.md) · [数据契约](SCHEMA.md)
