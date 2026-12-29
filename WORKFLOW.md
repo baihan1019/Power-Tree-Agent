@@ -196,3 +196,5 @@ python -m packages.simulation.step_bench --auto-en --export 生成本地 TPS5420
 ### 板载使能的联合验收
 
 执行 python -m packages.simulation.qualification --cascade 复算级联示例，省略 --cascade 则复算并联示例。单次冷启动可用 python -m packages.simulation.efuse 12 --cascade，输入可换成 9 或 16。使能时刻由电路阈值决定，末段电压检查窗口相对预测 EN 交越后移 6–6.99 ms，仿真同时测量实际交越并校验偏差。两个拓扑的启动结果不可混用。官方单路对照未执行时保持 NATIVE_STEP 拦截，工作台仅可生成审查稿。
+
+低负载换料复验可运行 python -m scripts.protected_browser --cascade --reduced --create，核对 680 mA 下从 6 颗 47 µF 与两颗 3.3 nF 切换到 5 颗 47 µF 与两颗 2.2 nF，工程包和工作台 BOM 须逐字节一致。这项核验不包括该负载的完整瞬态仿真。

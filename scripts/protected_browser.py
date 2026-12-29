@@ -12,7 +12,7 @@ from zipfile import ZipFile
 from playwright.sync_api import sync_playwright
 
 
-def smoke(create, cascade):
+def smoke(create, cascade, reduced=False):
     with tempfile.TemporaryDirectory() as t:
         server = subprocess.Popen(
             [
@@ -48,9 +48,11 @@ def smoke(create, cascade):
                 page.get_by_text("多轨实验台", exact=True).click()
                 if cascade:
                     page.get_by_text("填入级联示例", exact=False).click()
+                if reduced:
+                    page.get_by_label("5 V 负载 mA", exact=True).fill("680" if cascade else "630")
                 page.get_by_text("计算多轨预算").click()
                 page.get_by_text("限流与补偿选料").click()
-                page.get_by_text("41 个器件", exact=False).wait_for()
+                page.get_by_text("40 个器件" if reduced else "41 个器件", exact=False).wait_for()
                 page.get_by_text("C1849463", exact=True).wait_for()
                 with page.expect_download() as csv:
                     page.get_by_text("下载 BOM.csv").click()
@@ -58,6 +60,8 @@ def smoke(create, cascade):
                 assert b"TPS259570DSGR" in data and b"BUCK_EN" in data
                 assert b"C73142" in data and b"KF301-5.0-2P" in data
                 assert (b"4=V33" in data) == cascade
+                assert data.count(b",C2932477,") == (5 if reduced else 6)
+                assert data.count(b",C2991172,") == (2 if reduced else 0)
                 if create:
                     with page.expect_download(timeout=420000) as package:
                         page.get_by_text("生成限流稿 .eprj3 + BOM").click()
@@ -78,5 +82,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--create", action="store_true")
     parser.add_argument("--cascade", action="store_true")
+    parser.add_argument("--reduced", action="store_true")
     args = parser.parse_args()
-    smoke(args.create, args.cascade)
+    smoke(args.create, args.cascade, args.reduced)
