@@ -33,7 +33,7 @@ def prepare(root):
         (root / (model + ".inc")).write_text(s, encoding="latin1", newline="")
 
 
-def _simulate(deck, measures):
+def _simulate(deck, measures, *, timeout=180):
     exe = shutil.which("ngspice_con") or shutil.which("ngspice")
     if not exe:
         raise RuntimeError("NO_SIMULATOR")
@@ -51,7 +51,7 @@ def _simulate(deck, measures):
         proc = subprocess.run(
             [exe, "-n", "-b", "-o", "log", "run.cir"],
             cwd=root,
-            timeout=180,
+            timeout=timeout,
             capture_output=True,
             check=False,
         )

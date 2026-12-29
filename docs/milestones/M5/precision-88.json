@@ -1,0 +1,61 @@
+[
+  {
+    "vin": "16",
+    "stepNs": 25,
+    "metrics": {
+      "v5low": 4.754571,
+      "v5high": 4.952634,
+      "v5end": 4.890071,
+      "v33low": 3.301755,
+      "v33high": 3.321912,
+      "v33end": 3.313947,
+      "outlow": 11.84667,
+      "outhigh": 11.87307,
+      "outend": 11.85803,
+      "sw1low": -8.184798e-07,
+      "sw1high": 16.0,
+      "peak1": 1.262167,
+      "sw2low": -0.9859559,
+      "sw2high": 12.2234,
+      "peak2": 0.4231328,
+      "snrms": 0.0215629,
+      "snmin": -0.2051086,
+      "snmax": 0.4229072,
+      "snWattsBound": 0.010331381345430199
+    },
+    "errors": [],
+    "side": -1,
+    "settings": "reltol=.001 itl4=120 cshunt=1e-14",
+    "retries": []
+  },
+  {
+    "vin": "16",
+    "stepNs": 12.5,
+    "metrics": {
+      "v5low": 4.755404,
+      "v5high": 4.953255,
+      "v5end": 4.890626,
+      "v33low": 3.301755,
+      "v33high": 3.321913,
+      "v33end": 3.31395,
+      "outlow": 11.84667,
+      "outhigh": 11.87308,
+      "outend": 11.85852,
+      "sw1low": -8.219695e-07,
+      "sw1high": 16.0,
+      "peak1": 1.26368,
+      "sw2low": -0.9872893,
+      "sw2high": 12.22342,
+      "peak2": 0.4231585,
+      "snrms": 0.0213181,
+      "snmin": -0.2051166,
+      "snmax": 0.4229352,
+      "snWattsBound": 0.010098132032694199
+    },
+    "errors": [],
+    "side": -1,
+    "settings": "reltol=.001 itl4=120 cshunt=1e-14",
+    "retries": [],
+    "v5DeltaMV": 0.8330000000000837
+  }
+]

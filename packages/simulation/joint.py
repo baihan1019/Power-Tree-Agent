@@ -65,7 +65,7 @@ def corner(f, series, vin, pf, uf, *, bank=False):
     return _measure(_deck(f, series, vin, pf, uf, bank=bank), vin)
 
 
-def _measure(deck, vin, *, fine=False):
+def _measure(deck, vin, *, fine=False, strict_step=None, timeout=None):
     metrics = {}
     for node in TARGETS:
         for name, op in [("low", "min"), ("high", "max")]:
@@ -81,11 +81,18 @@ def _measure(deck, vin, *, fine=False):
             snmin="min i(Lsn) from=200u to=899u",
             snmax="max i(Lsn) from=200u to=899u",
         )
-    step = 25 if fine else 60
+    if strict_step is not None:
+        if strict_step not in (25, 12.5) or deck.count("60n 900u") != 1 or not timeout:
+            raise ValueError("STRICT_STEP")
+        deck = deck.replace("60n 900u", f"{strict_step}n 900u 0 {strict_step}n")
+    step = strict_step or (25 if fine else 60)
     try:
-        r = _simulate(deck.replace("60n 900u", "25n 900u 0 25n") if fine else deck, metrics)
+        if strict_step:
+            r = _simulate(deck, metrics, timeout=timeout)
+        else:
+            r = _simulate(deck.replace("60n 900u", "25n 900u 0 25n") if fine else deck, metrics)
     except RuntimeError as exc:
-        if fine or str(exc) != "CHIP_NONCONVERGENCE":
+        if strict_step or fine or str(exc) != "CHIP_NONCONVERGENCE":
             raise
         step = 30
         r = _simulate(deck.replace("60n 900u", "30n 900u 0 30n"), metrics)
