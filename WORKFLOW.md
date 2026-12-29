@@ -110,3 +110,6 @@ work/同名目录保留空白备份、几何、回读、预览和审计。失败
 ## TPS54202 官方模型
 
 将 https://www.ti.com/lit/zip/slvmbj5c 原包放在 work/ti/slvmbj5c.zip，执行 python -m packages.simulation.official。核验 SHA256 和端口顺序后生成独立 PSpice 台架。保留原始库字节，拒绝覆盖已有输出。解压后在 PSpice 环境加载 startup.cir。未在 PSpice 实跑，不能视为官方模型已通过，ngspice 联合分析始终明确使用替代模型。
+
+### 三轨冷启动
+python -m packages.simulation.startup 复算 docs/milestones/M5/cold2200.json 的 metrics。默认并联树，12 V 在 100 µs 内上升，去掉预充初值，Buck 行为模型按 5 ms 软启动，C4/C6 各 2200 pF，C8 4.7 µF。三轨为额定功率点等效电阻。rise 为首次达到目标 90% 的秒数，min 为 6–6.99 ms 最低值，max 覆盖全程。初始偏差上限 50 mV，过冲及后段欠压限 5%，终值限 3%。不代表恒流、短路或真实芯片启动保证。
