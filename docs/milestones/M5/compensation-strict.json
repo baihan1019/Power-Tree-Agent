@@ -1,0 +1,66 @@
+[
+  {
+    "vin": "16",
+    "stepNs": 25,
+    "metrics": {
+      "v5low": 4.767492,
+      "v5high": 4.959298,
+      "v5end": 4.892509,
+      "v33low": 3.302037,
+      "v33high": 3.321611,
+      "v33end": 3.313926,
+      "outlow": 11.84668,
+      "outhigh": 11.87311,
+      "outend": 11.86,
+      "sw1low": -9.803469e-07,
+      "sw1high": 16.0,
+      "peak1": 1.142695,
+      "sw2low": -0.9654438,
+      "sw2high": 12.2235,
+      "peak2": 0.4231217,
+      "snrms": 0.0213318,
+      "snmin": -0.2053735,
+      "snmax": 0.4229089,
+      "snWattsBound": 0.010111115259352802
+    },
+    "errors": [],
+    "side": -1,
+    "settings": "reltol=.001 itl4=120 cshunt=0",
+    "retries": [
+      {
+        "cshunt": "1e-14",
+        "reason": "CHIP_NONCONVERGENCE"
+      }
+    ]
+  },
+  {
+    "vin": "16",
+    "stepNs": 12.5,
+    "metrics": {
+      "v5low": 4.767863,
+      "v5high": 4.957705,
+      "v5end": 4.892741,
+      "v33low": 3.302042,
+      "v33high": 3.321619,
+      "v33end": 3.313933,
+      "outlow": 11.84668,
+      "outhigh": 11.87311,
+      "outend": 11.86033,
+      "sw1low": -8.170306e-07,
+      "sw1high": 16.0,
+      "peak1": 1.131399,
+      "sw2low": -0.9648238,
+      "sw2high": 12.22351,
+      "peak2": 0.4232052,
+      "snrms": 0.0213182,
+      "snmin": -0.2053046,
+      "snmax": 0.4229802,
+      "snWattsBound": 0.010098226770552799
+    },
+    "errors": [],
+    "side": -1,
+    "settings": "reltol=.001 itl4=120 cshunt=1e-14",
+    "retries": [],
+    "v5DeltaMV": 1.5930000000006217
+  }
+]
