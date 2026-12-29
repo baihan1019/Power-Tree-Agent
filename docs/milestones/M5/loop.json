@@ -1,0 +1,123 @@
+{
+  "model": "linearized PWM surrogate",
+  "fields": {
+    "minV": "9",
+    "maxV": "16",
+    "directMA": "800",
+    "ldoMA": "120",
+    "boostMA": "20"
+  },
+  "topology": "parallel",
+  "cases": [
+    {
+      "side": -1,
+      "delayCycles": 0.5,
+      "effectiveUF": 95.770457,
+      "unity": [
+        {
+          "hz": 10888.798366561825,
+          "pmDeg": 42.61824293479387
+        }
+      ],
+      "phase": [
+        {
+          "hz": 89627.87819370102,
+          "gmDB": 34.4007318287686
+        }
+      ],
+      "passed": false
+    },
+    {
+      "side": -1,
+      "delayCycles": 1,
+      "effectiveUF": 95.770457,
+      "unity": [
+        {
+          "hz": 11095.20362087035,
+          "pmDeg": 38.92681847148124
+        }
+      ],
+      "phase": [
+        {
+          "hz": 34643.40607619558,
+          "gmDB": 18.404149942397733
+        }
+      ],
+      "passed": false
+    },
+    {
+      "side": 0,
+      "delayCycles": 0.5,
+      "effectiveUF": 110.585282,
+      "unity": [
+        {
+          "hz": 9111.467226284505,
+          "pmDeg": 42.73681357271133
+        }
+      ],
+      "phase": [
+        {
+          "hz": 111823.19264615196,
+          "gmDB": 40.574891520063375
+        }
+      ],
+      "passed": false
+    },
+    {
+      "side": 0,
+      "delayCycles": 1,
+      "effectiveUF": 110.585282,
+      "unity": [
+        {
+          "hz": 9249.185775670518,
+          "pmDeg": 39.64693267348345
+        }
+      ],
+      "phase": [
+        {
+          "hz": 33643.610918362974,
+          "gmDB": 21.074836029947246
+        }
+      ],
+      "passed": false
+    },
+    {
+      "side": 1,
+      "delayCycles": 0.5,
+      "effectiveUF": 126.438678,
+      "unity": [
+        {
+          "hz": 7797.719283762752,
+          "pmDeg": 43.22540373843279
+        }
+      ],
+      "phase": [
+        {
+          "hz": 137740.52796505118,
+          "gmDB": 45.63737259122242
+        }
+      ],
+      "passed": false
+    },
+    {
+      "side": 1,
+      "delayCycles": 1,
+      "effectiveUF": 126.438678,
+      "unity": [
+        {
+          "hz": 7895.721255744005,
+          "pmDeg": 40.58227242497541
+        }
+      ],
+      "phase": [
+        {
+          "hz": 33781.085455633,
+          "gmDB": 23.841945200599273
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "productionReady": false
+}
