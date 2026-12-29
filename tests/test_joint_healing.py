@@ -24,7 +24,7 @@ def stress(*args):
 
 
 def test_gate(monkeypatch):
-    monkeypatch.setattr(joint, "study", lambda *a: sample(True))
+    monkeypatch.setattr(joint, "study", lambda *a, **kw: sample(True))
     monkeypatch.setattr(joint, "check", lambda *args: dict(stress(), corners=stress()["corners"][:-1]))
     assert joint.optimize(DEFAULT, "parallel")["selected"] is None
     monkeypatch.setattr(joint, "check", lambda f, t, g: dict(stress(), passed=g == "damped"))
@@ -34,23 +34,30 @@ def test_gate(monkeypatch):
     assert joint.optimize(DEFAULT, "parallel")["selected"] == "damped"
 
 
+def test_buffered_fallback(monkeypatch):
+    monkeypatch.setattr(joint, "study", lambda *a, **kw: sample(True))
+    monkeypatch.setattr(joint, "check", lambda f, t, g: dict(stress(), passed=g == "buffered"))
+    monkeypatch.setattr(joint, "startup", lambda *a, **kw: {"passed": kw.get("bank", False)})
+    assert joint.optimize(DEFAULT, "parallel")["selected"] == "buffered"
+
+
 def test_search(monkeypatch):
     monkeypatch.setattr(joint, "check", stress)
-    monkeypatch.setattr(joint, "study", lambda f, t, p, u: sample(p == 1000))
+    monkeypatch.setattr(joint, "study", lambda f, t, p, u, **kw: sample(p == 1000))
     result = joint.optimize(DEFAULT, "parallel")
     assert result["selected"] == "feedforward" and len(result["trials"]) == 2
-    monkeypatch.setattr(joint, "study", lambda *a: sample(False))
+    monkeypatch.setattr(joint, "study", lambda *a, **kw: sample(False))
     assert joint.optimize(DEFAULT, "parallel")["selected"] is None
 
 
 def test_upper_guard(monkeypatch):
-    monkeypatch.setattr(joint, "study", lambda *args: sample(True, hi=5.22))
+    monkeypatch.setattr(joint, "study", lambda *args, **kw: sample(True, hi=5.22))
     assert joint.optimize(DEFAULT, "parallel")["selected"] is None
 
 
 def test_ticket_and_bom(monkeypatch):
     monkeypatch.setattr(
-        joint, "study", lambda f, t, p, u: sample(u == "4.7", 4.767 if p == 1500 else 4.8)
+        joint, "study", lambda f, t, p, u, **kw: sample(u == "4.7", 4.767 if p == 1500 else 4.8)
     )
     client = TestClient(app)
     body = {

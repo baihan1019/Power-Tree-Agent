@@ -42,7 +42,11 @@ def _stress(deck, side, pf, uf):
     else:
         changes["103.4k"] = f"{scale('103.4', '.0005')}k"
         changes.update({"lx 10u": f"lx {scale(10, '.2')}u", "lx sw .12": "lx sw .18"})
-    for name, node, c in [("Cout", "v5", 44), ("C8", "v33", uf), ("C10", "out", 10)]:
+    for name, node, c in [
+        ("Cout", "v5", 88 if "Cout v5 0 88u" in deck else 44),
+        ("C8", "v33", uf),
+        ("C10", "out", 10),
+    ]:
         changes[f"{name} {node} 0 {c}u"] = (
             f"R{name} {node} e{name} 10m\nL{name} e{name} n{name} 1n\n{name} n{name} 0 {scale(c, '.2')}u"
         )
@@ -65,11 +69,11 @@ def check(fields=DEFAULT, topology="parallel", group="reserve"):
     lo, hi = D(fields["minV"]), D(fields["maxV"])
     if candidate["errors"] or candidate["warnings"] or not 9 <= lo <= hi <= 16:
         raise ValueError("STATIC_BLOCK")
-    if group == "damped":
+    if pf == 3300:
         recheck(fields, topology == "cascade")
     runs = []
     for vin in sorted({lo, hi}):
-        deck = _deck(fields, topology == "cascade", vin, pf, uf)
+        deck = _deck(fields, topology == "cascade", vin, pf, uf, bank=group == "buffered")
         for side in (0, -1, 1):
             try:
                 run = _measure(_stress(deck, side, pf, uf), vin)
@@ -79,15 +83,50 @@ def check(fields=DEFAULT, topology="parallel", group="reserve"):
                     "errors": ["TIMEOUT" if isinstance(exc, TimeoutExpired) else str(exc)],
                 }
             runs.append(dict(run, side=side))
+    reviews = []
+    if all(not x["errors"] for x in runs) and pf == 3300:
+        critical = min(
+            runs, key=lambda x: min(x["metrics"]["v5low"] - 4.75, 5.25 - x["metrics"]["v5high"])
+        )
+        vin, side = D(critical["vin"]), critical["side"]
+        deck = _stress(
+            _deck(fields, topology == "cascade", vin, pf, uf, bank=group == "buffered"), side, pf, uf
+        )
+        reviews = refine(deck, vin, side)
     return {
+        "reviews": reviews,
         "model": "PWM surrogate + TI TLV75533P + TI TPS61040",
         "fields": fields,
         "group": group,
         "topology": topology,
         "corners": runs,
-        "passed": all(not x["errors"] for x in runs),
+        "passed": (pf != 3300 or len(reviews) == 2) and all(not x["errors"] for x in runs + reviews),
         "productionReady": False,
     }
+
+
+def refine(deck, vin, side):
+    """Repeat the limiting 5 V case. Retry solver failures only, never electrical failures."""
+    if deck.count("reltol=.005") != 1:
+        raise ValueError("DECK_DRIFT")
+    results = []
+    for rel in (".003", ".0025"):
+        for fallback in (False, True):
+            settings = "reltol=" + rel + (" itl4=100 gmin=1e-10" if fallback else "")
+            try:
+                result = _measure(deck.replace("reltol=.005", settings), vin, fine=rel == ".0025")
+            except (RuntimeError, TimeoutExpired) as exc:
+                if str(exc) == "CHIP_NONCONVERGENCE" and not fallback:
+                    continue
+                result = {
+                    "vin": str(vin),
+                    "errors": ["TIMEOUT" if isinstance(exc, TimeoutExpired) else str(exc)],
+                }
+            results.append(dict(result, side=side, settings=settings))
+            break
+        if results[-1]["errors"]:
+            break
+    return results
 
 
 if __name__ == "__main__":

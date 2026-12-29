@@ -16,7 +16,7 @@ def loads(node, ma):
     return f"I{node} {node} 0 PWL(0 {low} 300u {low} 310u {high} 600u {high} 610u {low})"
 
 
-def _deck(f, series, vin, pf, uf):
+def _deck(f, series, vin, pf, uf, *, bank=False):
     feed = "v33" if series else "v5"
     damped = pf == 3300
     network = "Rsn sw ns 22\nLsn ns nx 1n\nCsn nx 0 1000p" if damped else ""
@@ -32,7 +32,7 @@ Ri integ 0 1meg
 Bswitch sw1 0 V=time<1n ? 5.016 : v(vin)*.5*(1+tanh(150*(v(ctl)-v(ramp))))
 L1 sw1 ln 47u
 Rd1 ln v5 .08
-Cout v5 0 44u
+Cout v5 0 {88 if bank else 44}u
 Rtop v5 bfb {"103.74" if damped else "103.4"}k
 Rbot bfb 0 14k
 Cff v5 bfb {2 * pf}p
@@ -61,11 +61,11 @@ C11 out fb 10p
 """
 
 
-def corner(f, series, vin, pf, uf):
-    return _measure(_deck(f, series, vin, pf, uf), vin)
+def corner(f, series, vin, pf, uf, *, bank=False):
+    return _measure(_deck(f, series, vin, pf, uf, bank=bank), vin)
 
 
-def _measure(deck, vin):
+def _measure(deck, vin, *, fine=False):
     metrics = {}
     for node in TARGETS:
         for name, op in [("low", "min"), ("high", "max")]:
@@ -81,11 +81,11 @@ def _measure(deck, vin):
             snmin="min i(Lsn) from=200u to=899u",
             snmax="max i(Lsn) from=200u to=899u",
         )
-    step = 60
+    step = 25 if fine else 60
     try:
-        r = _simulate(deck, metrics)
+        r = _simulate(deck.replace("60n 900u", "25n 900u 0 25n") if fine else deck, metrics)
     except RuntimeError as exc:
-        if str(exc) != "CHIP_NONCONVERGENCE":
+        if fine or str(exc) != "CHIP_NONCONVERGENCE":
             raise
         step = 30
         r = _simulate(deck.replace("60n 900u", "30n 900u 0 30n"), metrics)
@@ -108,8 +108,8 @@ def _measure(deck, vin):
     return {"vin": str(vin), "stepNs": step, "metrics": r, "errors": errors}
 
 
-def study(fields, topology, pf=39, uf="1"):
-    if (pf, uf) not in GROUPS.values():
+def study(fields, topology, pf=39, uf="1", *, bank=False):
+    if (pf, uf) not in GROUPS.values() or (bank and pf != 3300):
         raise ValueError("UNSUPPORTED_PARTS")
     data = solve(fields, topology)
     c = data["candidates"][0]
@@ -119,11 +119,15 @@ def study(fields, topology, pf=39, uf="1"):
         raise ValueError("STATIC_BLOCK")
     if pf == 3300:
         recheck(f, c["id"] == "cascade")
-    runs = [corner(f, c["id"] == "cascade", v, int(pf), uf) for v in sorted({lo, hi, (lo + hi) / 2})]
+    runs = [
+        corner(f, c["id"] == "cascade", v, int(pf), uf, bank=bank)
+        for v in sorted({lo, hi, (lo + hi) / 2})
+    ]
     return {
         "fields": f,
         "topology": c["id"],
         "cffPF": pf,
+        "coutUF": 88 if bank else 44,
         "c8UF": uf,
         "corners": runs,
         "passed": all(not x["errors"] for x in runs),

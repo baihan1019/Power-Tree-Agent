@@ -20,6 +20,8 @@ POSITIONS = {
     "C11": (1095, 245),
     "R6": (695, 95),
     "C12": (795, 95),
+    "C13": (915, 95),
+    "C14": (1025, 95),
 }
 ALIASES = {
     "rail_in": "VIN",
@@ -115,7 +117,7 @@ def tree(fields, topology, joint_group=None):
             changes.update(C4=cap, C6=cap)
         if uf == "4.7":
             changes["C8"] = ("C19666", "CL10A475KO8NNNC", "4.7uF")
-        if joint_group == "damped":
+        if joint_group in ("damped", "buffered"):
             checked = recheck(req, candidate["id"] == "cascade")
             candidate["originalBoost"] = candidate["boost"]
             candidate["boost"] = checked["boostByUH"]["22"]
@@ -148,6 +150,21 @@ def tree(fields, topology, joint_group=None):
                     pins[pin] = "SNUB" if n == "snubber" else ALIASES[n]
                     candidate["netlist"].setdefault(n, []).append(pin)
             sheet["texts"].append((405, 95, "SW2 RC   22R + 1nF"))
+            if joint_group == "buffered":
+                sheet["texts"].append((860, 160, "VOUT   88uF TOTAL"))
+                template = next(row for row in candidate["bom"] if row["ref"] == "C2")
+                if template["code"] != "C53084530":
+                    raise ValueError("BANK_DRIFT")
+                for ref in ("C13", "C14"):
+                    x, y = POSITIONS[ref]
+                    sheet["parts"].append({"ref": ref, "x": x, "y": y, "rotation": 270})
+                    candidate["bom"].append({**template, "ref": ref})
+                    changes[ref] = (template["code"], template["mpn"], "22uF")
+                    for i, n in enumerate(("rail_5", "GND"), 1):
+                        pin = f"{ref}.{i}"
+                        pins[pin] = ALIASES[n]
+                        candidate["netlist"][n].append(pin)
+                    candidate["buckRecheck"]["parts"][ref] = template["code"]
         sheet["changedValues"] = {}
         for ref, (code, mpn, value) in changes.items():
             part = next(p for p in sheet["parts"] if p["ref"] == ref)

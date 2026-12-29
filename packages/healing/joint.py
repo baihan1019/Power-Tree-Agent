@@ -13,7 +13,8 @@ MIN_MARGIN_MV = 40
 def optimize(fields, topology):
     trials = []
     for key, (pf, uf) in GROUPS.items():
-        result = study(fields, topology, pf, uf)
+        extra = {"bank": True} if key == "buffered" else {}
+        result = study(fields, topology, pf, uf, **extra)
         metrics = [x["metrics"] for x in result["corners"]]
         margin = min(min(m["v5low"] - 4.75, 5.25 - m["v5high"]) for m in metrics)
         result.update(group=key, marginMV=round(1000 * margin, 4))
@@ -32,9 +33,9 @@ def optimize(fields, topology):
             or any(c["errors"] or not c.get("metrics") for c in runs)
         ):
             continue
-        if key == "damped":
+        if pf == 3300:
             vin = min(D(fields["maxV"]), max(D(12), D(fields["minV"])))
-            result["cold"] = startup(fields, topology == "cascade", vin, pf, uf)
+            result["cold"] = startup(fields, topology == "cascade", vin, pf, uf, **extra)
             if not result["cold"]["passed"]:
                 continue
         return {"selected": key, "trials": trials, "productionReady": False}

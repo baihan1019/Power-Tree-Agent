@@ -118,7 +118,8 @@ function VoltageLab(){
  <p role="status">{busy?"处理中，请保持页面打开…":msg||"仅作初筛，未验证偏压、温升和环路。"}</p>
  </details>
 }
-type JointReport={ticket:string|null;selected:string|null;trials:{stress?:{passed:boolean;corners:{vin:string;side:number;errors:string[];metrics?:Record<string,number>}[]};cold?:{vin:string;passed:boolean;metrics:Record<string,number>};group:string;marginMV:number;cffPF:number;c8UF:string;passed:boolean;corners:{vin:string;stepNs:number;errors:string[];metrics:Record<string,number>}[]}[]};
+type StressPoint={vin:string;side:number;stepNs?:number;settings?:string;errors:string[];metrics?:Record<string,number>};
+type JointReport={ticket:string|null;selected:string|null;trials:{coutUF:number;stress?:{passed:boolean;corners:StressPoint[];reviews:StressPoint[]};cold?:{vin:string;passed:boolean;metrics:Record<string,number>};group:string;marginMV:number;cffPF:number;c8UF:string;passed:boolean;corners:{vin:string;stepNs:number;errors:string[];metrics:Record<string,number>}[]}[]};
 function JointPanel({report}:{report:JointReport}){
  const {ticket:_,...publicReport}=report;
  function save(){
@@ -128,20 +129,21 @@ function JointPanel({report}:{report:JointReport}){
  }
  return <div className="treeTable">
  <p>三路同时从 20% 升至满载再回落。表内为各输入工况的最低至最高电压。Buck 为 PWM 行为模型，LDO 与 Boost 使用 TI 模型。</p>
- <table><thead><tr><th>C4/C6 各</th><th>C8</th><th>输入</th><th>5 V</th><th>3.3 V</th><th>12 V</th><th>初筛</th><th>5 V 组内最小余量</th></tr></thead>
- <tbody>{report.trials.map(t=>t.corners.map(x=><tr key={t.cffPF+"-"+x.vin} className={x.errors.length?"":"onNet"}>
- <td>{t.cffPF} pF</td><td>{t.c8UF} µF</td><td>{x.vin} V</td>
+ <table><thead><tr><th>C4/C6 各</th><th>5 V 电容组</th><th>C8</th><th>输入</th><th>5 V</th><th>3.3 V</th><th>12 V</th><th>初筛</th><th>5 V 组内最小余量</th></tr></thead>
+ <tbody>{report.trials.map(t=>t.corners.map(x=><tr key={t.group+"-"+x.vin} className={x.errors.length?"":"onNet"}>
+ <td>{t.cffPF} pF</td><td>{t.coutUF} µF</td><td>{t.c8UF} µF</td><td>{x.vin} V</td>
  {["v5","v33","out"].map(k=><td key={k}>{x.metrics[k+"low"].toFixed(3)}–{x.metrics[k+"high"].toFixed(3)}</td>)}
  <td>{x.errors.join(", ")||"通过"}</td><td>{t.marginMV.toFixed(2)} mV {report.selected===t.group?"· 选中":""}</td></tr>))}</tbody></table>
  {report.trials.map(t=>t.stress&&<section key={t.group}>
- <h4>寄生与容差复核 · C4/C6 各 {t.cffPF} pF · {t.stress.passed?"通过":"未通过"}</h4>
- {t.group==="damped"&&<p>修正方案　R3 3.74 kΩ · L2 22 µH · SW2 至地串联 R6 22 Ω、C12 1 nF</p>}
+ <h4>寄生与容差复核 · C4/C6 各 {t.cffPF} pF · 输出电容 {t.coutUF} µF · {t.stress.passed?"通过":"未通过"}</h4>
+ {t.group==="buffered"&&<p>5 V 输出端新增 C13、C14，各 22 µF，立创编号 C53084530。</p>}
+ {t.cffPF===3300&&<p>修正方案　R3 3.74 kΩ · L2 22 µH · SW2 至地串联 R6 22 Ω、C12 1 nF</p>}
  <table><thead><tr><th>输入</th><th>偏差</th><th>5 V 最低</th><th>5 V 余量</th><th>12 V 范围</th><th>L2 峰值</th><th>判定</th></tr></thead>
- <tbody>{t.stress.corners.map(x=>{
+ <tbody>{[...t.stress.corners,...t.stress.reviews].map(x=>{
    const m=x.metrics;
    const margin=m?1000*Math.min(m.v5low-4.75,5.25-m.v5high):null;
-   return <tr key={x.vin+"/"+x.side} className={x.errors.length?"":"onNet"}>
-   <td>{x.vin} V</td><td>{["负偏差","仅寄生","正偏差"][x.side+1]}</td>
+   return <tr key={x.vin+"/"+x.side+"/"+(x.settings||"default")} className={x.errors.length?"":"onNet"}>
+   <td>{x.vin} V</td><td>{["负偏差","仅寄生","正偏差"][x.side+1]}{x.settings&&<small> · {x.settings} {x.stepNs&&x.stepNs+" ns"}</small>}</td>
    <td>{m?m.v5low.toFixed(5)+" V":"—"}</td><td>{margin===null?"—":margin.toFixed(2)+" mV"}</td>
    <td>{m?m.outlow.toFixed(3)+"–"+m.outhigh.toFixed(3)+" V":"—"}</td>
    <td>{m?(1000*m.peak2).toFixed(2)+" mA":"—"}</td>
@@ -149,7 +151,7 @@ function JointPanel({report}:{report:JointReport}){
  })}</tbody></table>
  {t.cold&&<p>{t.cold.vin} V 冷启动 · {t.cold.passed?"通过":"未通过"} · 6 ms 后母线最低 {t.cold.metrics.v5min.toFixed(5)} V</p>}
  </section>)}
- <p>40 mV 门槛适用于标称阶跃。容差复核要求各轨保持在 ±5% 内，末值偏差不超过 3%，L2 峰值不超过 450 mA。小余量对模型和数值精度敏感，仅供工程复核。</p>
+ <p>40 mV 门槛适用于标称阶跃。容差复核要求各轨保持在 ±5% 内，末值偏差不超过 3%，L2 峰值不超过 450 mA。阻尼组还会收紧最不利母线工况的求解误差。小余量对模型和数值精度敏感，仅供工程复核。</p>
  <button onClick={save}>下载联合仿真记录</button>
  {report.selected?"标称阶跃及所列寄生工况通过。导出使用选中组。下方接线图与物料表保留原始候选。":"没有候选通过全部筛选，已阻止修正稿导出。"}
  </div>

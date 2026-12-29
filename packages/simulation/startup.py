@@ -8,9 +8,9 @@ from packages.simulation.chips import _simulate
 from packages.simulation.joint import TARGETS, _deck
 
 
-def cold_deck(f, series, vin, pf, uf):
+def cold_deck(f, series, vin, pf, uf, *, bank=False):
     lines = []
-    for line in _deck(f, series, vin, pf, uf).splitlines():
+    for line in _deck(f, series, vin, pf, uf, bank=bank).splitlines():
         if line.startswith(".ic"):
             continue
         if line.startswith("Vsrc"):
@@ -31,7 +31,7 @@ def cold_deck(f, series, vin, pf, uf):
     return "\n".join(lines) + "\n"
 
 
-def startup(fields, series, vin, pf, uf):
+def startup(fields, series, vin, pf, uf, *, bank=False):
     if (
         type(series) is not bool
         or type(vin) not in (int, D)
@@ -65,7 +65,7 @@ def startup(fields, series, vin, pf, uf):
             }
         )
     measures.update(i1="max i(L1)", i2="max i(L2)")
-    data = _simulate(cold_deck(fields, series, vin, int(pf), uf), measures)
+    data = _simulate(cold_deck(fields, series, vin, int(pf), uf, bank=bank), measures)
     errors = [
         n
         for n, v in TARGETS.items()
@@ -84,6 +84,7 @@ def startup(fields, series, vin, pf, uf):
         "fields": fields,
         "topology": topology,
         "cffPF": pf,
+        "coutUF": 88 if bank else 44,
         "c8UF": uf,
         "productionReady": False,
         "model": "PWM surrogate + TI TLV75533P + TI TPS61040; resistive loads",
