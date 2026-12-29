@@ -190,10 +190,19 @@ return true;
 
 READ = """
 const {id,name}=cfg;
-if(!await project.waitForReady(id,30000)){
- if(!await project.getCurrentProjectInfo()) await project.openProject(id);
- await check(id,name);
+// An opened manifest can be ready before the active project becomes visible.
+// Poll empty sessions only. Never navigate away from an unexpected project.
+for(let n=0;n<150;n++){
+ const p=await project.getCurrentProjectInfo();
+ if(p){
+   ensure(p.uuid===id && p.friendlyName===name,'wrong project');
+   break;
+ }
+ if(n===75 && !await project.getCurrentProjectInfo()) await project.openProject(id);
+ await new Promise(r=>setTimeout(r,200));
 }
+await check(id,name);
+ensure(await project.waitForReady(id,30000),'project pending');
 const page=await pageInfo(id,name);
 ensure(page.uuid===cfg.page,'page drift');
 await activate(page);

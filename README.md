@@ -71,7 +71,11 @@ pnpm e2e
 
 默认并联案例使用 9–16 V 输入，负载为 5 V / 800 mA、3.3 V / 120 mA 和 12 V / 20 mA。在多轨实验台计算后选择并联候选，点击「三轨联合仿真与修正」。需本机 ngspice 与 TI 模型，配置见[工作流](WORKFLOW.md)。求解可能超过 15 分钟。通过后下载联合报告并导出工程。原始接线图与表格展示基准候选，实际修正值见报告和导出稿。
 
-[完整仿真报告](docs/milestones/M5/validated-loop.json)记录六组候选。初始 reserve 在寄生条件下最高 18.11583 V，damped 在精细复核时出现 4.749885 V，最终选用 buffered。下表统计各组寄生与容差工况，并纳入已执行的临界点精度复核。
+[当前精度复核](docs/milestones/M5/precision-loop.json)首选 wide，C2/C5/C13/C14 各 47 µF。标称余量 101.168 mV，六组寄生工况与四次精细复核合计最小余量 10.887 mV。16 V 负偏差点的 RELTOL 0.001 复算最低 4.762378 V 和 4.762385 V，最大极值差 0.304 mV。25 ns 求解首次不收敛，调整数值并联电容后通过。12 V 电阻负载冷启动 6 ms 后最低 4.777818 V。参见[工程回读](docs/milestones/M5/precision-audit.json)。结果不包含官方 Buck 模型或实板背书，188 µF 还需复查偏压退容、环路稳定性和浪涌。
+
+### 历史对照
+
+[前版仿真报告](docs/milestones/M5/validated-loop.json)记录六组候选。初始 reserve 在寄生条件下最高 18.11583 V，damped 在精细复核时出现 4.749885 V，最终选用 buffered。下表统计各组寄生与容差工况，并纳入已执行的临界点精度复核。
 
 | 检查项 | reserve | buffered | 筛选边界 |
 |---|---:|---:|---:|
