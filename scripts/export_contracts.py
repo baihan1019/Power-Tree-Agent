@@ -14,7 +14,9 @@ def export():
         tmp = Path(t)
         for n, data in [("openapi.json", app.openapi()), ("design.json", Design.model_json_schema())]:
             (tmp / n).write_text(
-                json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf8"
+                json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
+                encoding="utf8",
+                newline="\n",
             )
         subprocess.run(
             [
