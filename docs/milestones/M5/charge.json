@@ -1,0 +1,200 @@
+{
+  "assumption": "linear 0 to 5 V over 5 ms, capacitor branch only",
+  "profiles": [
+    {
+      "model": "typical curve",
+      "peakA": 0.191043607,
+      "meanA": 0.15885262685668,
+      "samples": [
+        {
+          "ms": 0.0,
+          "volts": 0.0,
+          "chargeUC": 0.0,
+          "chargeCurrentA": 0.188
+        },
+        {
+          "ms": 0.5,
+          "volts": 0.5,
+          "chargeUC": 94.65395325,
+          "chargeCurrentA": 0.190615813
+        },
+        {
+          "ms": 0.719,
+          "volts": 0.719,
+          "chargeUC": 136.44565974,
+          "chargeCurrentA": 0.191043607
+        },
+        {
+          "ms": 1.0,
+          "volts": 1.0,
+          "chargeUC": 189.867327597,
+          "chargeCurrentA": 0.18918178700000002
+        },
+        {
+          "ms": 1.469,
+          "volts": 1.469,
+          "chargeUC": 277.0569196285,
+          "chargeCurrentA": 0.18262884
+        },
+        {
+          "ms": 2.0,
+          "volts": 2.0,
+          "chargeUC": 371.6040035605,
+          "chargeCurrentA": 0.173480704
+        },
+        {
+          "ms": 2.5,
+          "volts": 2.5,
+          "chargeUC": 455.6643260605,
+          "chargeCurrentA": 0.16276058599999998
+        },
+        {
+          "ms": 3.0,
+          "volts": 3.0,
+          "chargeUC": 534.1757860605,
+          "chargeCurrentA": 0.151285254
+        },
+        {
+          "ms": 3.5,
+          "volts": 3.5,
+          "chargeUC": 607.0499720605,
+          "chargeCurrentA": 0.14021149
+        },
+        {
+          "ms": 4.0,
+          "volts": 4.0,
+          "chargeUC": 674.4884718105,
+          "chargeCurrentA": 0.129542509
+        },
+        {
+          "ms": 4.481,
+          "volts": 4.481,
+          "chargeUC": 734.489832444,
+          "chargeCurrentA": 0.119943398
+        },
+        {
+          "ms": 4.67795,
+          "volts": 4.67795,
+          "chargeUC": 757.74875397075,
+          "chargeCurrentA": 0.11624773199999999
+        },
+        {
+          "ms": 4.7808,
+          "volts": 4.7808,
+          "chargeUC": 769.60914712085,
+          "chargeCurrentA": 0.11438704
+        },
+        {
+          "ms": 4.88785,
+          "volts": 4.88785,
+          "chargeUC": 781.75344743095,
+          "chargeCurrentA": 0.112503204
+        },
+        {
+          "ms": 5.0,
+          "volts": 5.0,
+          "chargeUC": 794.2631342834,
+          "chargeCurrentA": 0.11058528200000001
+        }
+      ]
+    },
+    {
+      "model": "211uF bound",
+      "peakA": 0.211,
+      "meanA": 0.211,
+      "samples": [
+        {
+          "ms": 0.0,
+          "volts": 0.0,
+          "chargeUC": 0.0,
+          "chargeCurrentA": 0.211
+        },
+        {
+          "ms": 0.5,
+          "volts": 0.5,
+          "chargeUC": 105.5,
+          "chargeCurrentA": 0.211
+        },
+        {
+          "ms": 0.719,
+          "volts": 0.719,
+          "chargeUC": 151.709,
+          "chargeCurrentA": 0.211
+        },
+        {
+          "ms": 1.0,
+          "volts": 1.0,
+          "chargeUC": 211.0,
+          "chargeCurrentA": 0.211
+        },
+        {
+          "ms": 1.469,
+          "volts": 1.469,
+          "chargeUC": 309.959,
+          "chargeCurrentA": 0.211
+        },
+        {
+          "ms": 2.0,
+          "volts": 2.0,
+          "chargeUC": 422.0,
+          "chargeCurrentA": 0.211
+        },
+        {
+          "ms": 2.5,
+          "volts": 2.5,
+          "chargeUC": 527.5,
+          "chargeCurrentA": 0.211
+        },
+        {
+          "ms": 3.0,
+          "volts": 3.0,
+          "chargeUC": 633.0,
+          "chargeCurrentA": 0.211
+        },
+        {
+          "ms": 3.5,
+          "volts": 3.5,
+          "chargeUC": 738.5,
+          "chargeCurrentA": 0.211
+        },
+        {
+          "ms": 4.0,
+          "volts": 4.0,
+          "chargeUC": 844.0,
+          "chargeCurrentA": 0.211
+        },
+        {
+          "ms": 4.481,
+          "volts": 4.481,
+          "chargeUC": 945.491,
+          "chargeCurrentA": 0.211
+        },
+        {
+          "ms": 4.67795,
+          "volts": 4.67795,
+          "chargeUC": 987.04745,
+          "chargeCurrentA": 0.211
+        },
+        {
+          "ms": 4.7808,
+          "volts": 4.7808,
+          "chargeUC": 1008.7488,
+          "chargeCurrentA": 0.211
+        },
+        {
+          "ms": 4.88785,
+          "volts": 4.88785,
+          "chargeUC": 1031.33635,
+          "chargeCurrentA": 0.211
+        },
+        {
+          "ms": 5.0,
+          "volts": 5.0,
+          "chargeUC": 1055.0,
+          "chargeCurrentA": 0.211
+        }
+      ]
+    }
+  ],
+  "productionReady": false
+}

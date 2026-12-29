@@ -38,3 +38,12 @@ def test_envelope():
     assert not r["passed"] and r["minLinearRampUs"] == 211.2
     assert [x["inputPeakA"] for x in r["cases"][-2:]] == [4.224, 1.6896]
     assert 0 < r["typicalMeanA"] < r["upperMeanA"]
+
+
+def test_charge_profile():
+    from packages.simulation.charge import trace
+
+    a, b = trace()["profiles"]
+    assert a["peakA"] > a["meanA"]
+    assert b["samples"][-1]["chargeUC"] == 1055
+    assert b["peakA"] == b["meanA"] == 0.211
