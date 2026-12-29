@@ -13,12 +13,12 @@ PAIRS = {680: "C327426", 1000: "C1636", 1500: "C880279", 2200: "C2991172", 3300:
 KEYS = ("lowUF", "typicalUF", "highUF")
 
 
-def optimize(max_charge_uf=320, *, trim=4020, fields=DEFAULT):
+def optimize(max_charge_uf=320, *, trim=4020, fields=DEFAULT, series=False):
     rows = []
     for b in select(max_charge_uf=max_charge_uf)["front"]:
         for pf, code in PAIRS.items():
             cases = [
-                sweep(s, False, float(fields["boostMA"]) * 0.015, d, trim=trim, cff_pf=2 * pf, uf=b[k])
+                sweep(s, series, float(fields["boostMA"]) * 0.015, d, trim=trim, cff_pf=2 * pf, uf=b[k])
                 for s, k in enumerate(KEYS, -1)
                 for d in (0.5, 1)
             ]
@@ -42,14 +42,14 @@ def optimize(max_charge_uf=320, *, trim=4020, fields=DEFAULT):
         "proposal": best,
         "screen": rows,
         "productionReady": False,
-        "model": "parallel PWM linearized",
+        "model": "cascade PWM linearized" if series else "parallel PWM linearized",
     }
 
 
-def transient_deck(row, vin, side, *, fields=DEFAULT):
+def transient_deck(row, vin, side, *, fields=DEFAULT, series=False):
     if vin not in (9, 16) or side not in (-1, 0, 1) or row["eachPF"] not in PAIRS:
         raise ValueError("COMPENSATION_DOMAIN")
-    base = _deck(fields, False, vin, 3300, "4.7", bank="wide")
+    base = _deck(fields, series, vin, 3300, "4.7", bank="wide")
     net = _stress(base, side, 3300, "4.7")
     factor = 1 + Decimal(side) * Decimal(".05")
     old = Decimal(100) * (1 + side * Decimal(".0005"))
@@ -68,12 +68,12 @@ def transient_deck(row, vin, side, *, fields=DEFAULT):
     return net
 
 
-def refine(row, runs):
+def refine(row, runs, **context):
     from packages.simulation.precision import strict
 
     limiting = min(runs, key=lambda x: x["marginMV"])
     v, s = int(limiting["vin"]), limiting["side"]
-    return strict(transient_deck(row, v, s), v, s)
+    return strict(transient_deck(row, v, s, **context), v, s)
 
 
 def validate(result=None):
@@ -81,14 +81,15 @@ def validate(result=None):
     row = result["proposal"]
     if not row:
         return result
+    context = {"fields": result.get("fields", DEFAULT), "series": result.get("topology") == "cascade"}
     runs = []
     for side in (-1, 1):
         for vin in (9, 16):
-            run = _measure(transient_deck(row, vin, side), vin)
+            run = _measure(transient_deck(row, vin, side, **context), vin)
             m = run["metrics"]
             run["marginMV"] = 1000 * min(m["v5low"] - 4.75, 5.25 - m["v5high"])
             runs.append(run | {"side": side})
-    refined = refine(row, runs)
+    refined = refine(row, runs, **context)
     ok = all(not r["errors"] and r["marginMV"] >= 10 for r in runs)
     verified = len(refined) == 2 and all(
         not r["errors"] and r["metrics"]["v5low"] >= 4.76 and r["metrics"]["v5high"] <= 5.24
