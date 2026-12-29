@@ -100,16 +100,20 @@ function VoltageLab(){
  return <details className="voltageLab">
  <summary>单级 Buck · 自定义电压</summary>
  <p>独立草稿，输入 9–16 V，输出 1.2–6 V，负载 200–1100 mA。部分组合会被拦截。</p>
- <fieldset disabled={busy}>
+ <fieldset disabled={busy} className="voltageGrid">
+ <div><h4>01　输入与目标</h4>
  {Object.entries({min_v:"输入下限 V",max_v:"输入上限 V",output_v:"目标输出 V",load_ma:"单路负载 mA"}).map(([k,label])=><label key={k}>{label}<input value={form[k]} onChange={e=>{edit({...form,[k]:e.target.value});set(undefined);record(undefined);note("")}}/></label>)}
- <button onClick={()=>action("select")}>计算并选料</button>
- {c&&<><p>R2　{c.r2Ohm} Ω　·　{c.code}<br/>标称 {fmt(c.nominalV)} V<br/>静态范围 {fmt(c.lowV)} – {fmt(c.highV)} V<br/>峰值 {fmt(c.peakA)} A<br/>所需有效容量 ≥ {fmt(c.requiredEffectiveUF)} µF</p>
- <button onClick={()=>action("tune")}>自动仿真与修正</button>
- {trial&&<div><p>ngspice 平均模型 · 最坏阶跃偏差</p>
- {trial.trials.map(t=><p key={t.pf}>{t.pf} pF × 2　{fmt(t.worstV)} V　{t.passed?"通过":"未通过"}</p>)}
+ <button className="primary" onClick={()=>action("select")}>计算并选料</button></div>
+ <div><h4>02　反馈与器件选型</h4>
+ {c?<><p>R2　{c.r2Ohm} Ω　·　{c.code}<br/>标称 {fmt(c.nominalV)} V<br/>静态范围 {fmt(c.lowV)} – {fmt(c.highV)} V<br/>峰值 {fmt(c.peakA)} A<br/>所需有效容量 ≥ {fmt(c.requiredEffectiveUF)} µF</p>
+ <button onClick={()=>action("tune")}>自动仿真与修正</button></>:<p>计算后显示 E96 下臂电阻、立创编号与电压范围。</p>}</div>
+ <div><h4>03　阶跃响应与工程</h4>
+ {!trial&&<p>按输入电压下限、中点和上限检查负载变化。未仿真时只能生成初始草稿。</p>}
+ {trial&&<div><p>ngspice 平均模型 · 最坏阶跃偏差 · 限值 {fmt(Number(form.output_v)*0.05)} V</p>
+ {trial.trials.map(t=><div className="trialBar" key={t.pf} data-pass={t.passed}><span>{t.pf} pF × 2</span><span><i style={{width:100*t.worstV/Math.max(...trial.trials.map(x=>x.worstV),0.001)+"%"}}/></span><span>{fmt(t.worstV)} V</span><b>{t.passed?"通过":"未通过"}</b></div>)}
  <p>{trial.selectedPF?"模型通过 · C4 / C6 各 "+trial.selectedPF+" pF · "+trial.trials[trial.trials.length-1].code:"全部超限，已阻止修正稿导出"}</p>
  <button onClick={()=>downloadReport(trial,form)}>下载仿真记录</button></div>}
- <button disabled={!!trial&&!trial.selectedPF} onClick={()=>action("buck-native")}>{trial?"复算并导出修正稿":"生成单级 .eprj3"}</button></>}
+ {c&&<button className="primary" disabled={!!trial&&!trial.selectedPF} onClick={()=>action("buck-native")}>{trial?"复算并导出修正稿":"生成单级 .eprj3"}</button>}</div>
  </fieldset>
  <p role="status">{busy?"处理中，请保持页面打开…":msg||"仅作初筛，未验证偏压、温升和环路。"}</p>
  </details>
@@ -142,8 +146,7 @@ export function TreeLab(){
  <Dialog.Close style={{float:"right"}}>关闭</Dialog.Close>
  <Dialog.Title>多轨实验台　/　工程草稿</Dialog.Title>
  <Dialog.Description>默认规则解析 · 可选本机 Ollama · 独立于当前项目 · 仅新建独立工程</Dialog.Description>
- <div className="treeBody"><fieldset disabled={busy}>
- <VoltageLab/>
+ <div className="treeBody"><VoltageLab/><fieldset disabled={busy}>
  <h4>需求摘录</h4><textarea aria-label="多轨需求" value={text} onChange={e=>{type(e.target.value);review(undefined)}}/>
  <button onClick={()=>run("parse")}>解析并核对</button><button onClick={()=>run("model")} title="仅请求本机 Ollama，需已有 qwen3:8b">本机模型解析</button>
  {busy&&<p role="status">处理中，请稍候…</p>}

@@ -34,3 +34,13 @@
 .studyMap summary{cursor:pointer;font-weight:600;color:var(--pt-text-link);padding:10px 0}
 .studyMap img{display:block;width:100%;margin:10px 0}
 .treeResults>button{white-space:nowrap;max-width:none}
+.treeBody .voltageLab{grid-column:1/-1;margin:0;padding:14px 18px}
+.treeBody .voltageGrid{display:grid;grid-template-columns:1fr 1.1fr 1.6fr;gap:24px;background:white}
+.treeBody .voltageGrid h4{margin:0 0 12px;color:#354235}
+.voltageGrid>div+div{border-left:1px solid var(--pt-border-default);padding-left:20px}
+.voltageGrid p,.trialBar{font-variant-numeric:tabular-nums}
+.trialBar{display:grid;grid-template-columns:86px 1fr 78px 44px;align-items:center;gap:8px;margin:10px 0;font-size:13px;--trial:#c25b22}
+.trialBar[data-pass=true]{--trial:#147760}
+.trialBar b{color:var(--trial)}
+.trialBar span:nth-child(2){background:#eeeee9}
+.trialBar i{display:block;height:8px;background:var(--trial)}
