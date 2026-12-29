@@ -5,6 +5,7 @@ from decimal import Decimal as D
 from subprocess import TimeoutExpired
 
 from packages.planner.tree import DEFAULT, solve
+from packages.simulation.bias import corner_uf, summary
 from packages.simulation.joint import _deck, _measure
 from packages.simulation.precision import strict
 
@@ -48,8 +49,9 @@ def _stress(deck, side, pf, uf):
         ("C8", "v33", uf),
         ("C10", "out", 10),
     ]:
+        value = corner_uf(side) if name == "Cout" and c == 188 else scale(c, ".2")
         changes[f"{name} {node} 0 {c}u"] = (
-            f"R{name} {node} e{name} 10m\nL{name} e{name} n{name} 1n\n{name} n{name} 0 {scale(c, '.2')}u"
+            f"R{name} {node} e{name} 10m\nL{name} e{name} n{name} 1n\n{name} n{name} 0 {value}u"
         )
     for old, new in changes.items():
         if deck.count(old) != (2 if old.startswith("(") else 1):
@@ -96,6 +98,7 @@ def check(fields=DEFAULT, topology="parallel", group="reserve"):
         if len(reviews) == 2 and all(not r["errors"] for r in reviews):
             reviews.extend(strict(deck, vin, side))
     return {
+        "bias": summary() if group == "wide" else None,
         "reviews": reviews,
         "model": "PWM surrogate + TI TLV75533P + TI TPS61040",
         "fields": fields,

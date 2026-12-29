@@ -7,7 +7,7 @@ def test_capacity_and_bindings():
     args = (joint.DEFAULT, False, 16, 3300, "4.7")
     deck = joint._deck(*args, bank="wide")
     assert "Cout v5 0 188u" in startup.cold_deck(*args, bank="wide")
-    assert "Cout nCout 0 150.4u" in robust._stress(deck, -1, 3300, "4.7")
+    assert "Cout nCout 0 95.770457u" in robust._stress(deck, -1, 3300, "4.7")
     sheet = plan(ldo_ma="120", boost_ma="20", topology="parallel", joint_group="wide")
     assert sheet == plan(**sheet["request"])
     c = sheet["calculation"]["candidates"][0]
