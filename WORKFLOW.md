@@ -94,3 +94,9 @@ work/同名目录保留空白备份、几何、回读、预览和审计。失败
 ## 厂商开关模型
 
 本地创建 work/ti，将 TI 官方归档 [SLIM251A](https://www.ti.com/lit/zip/slim251a) 与 [SBVM831](https://www.ti.com/lit/zip/sbvm831) 分别原样保存为 slim251a.zip 和 sbvm831.zip。使用 ngspice 45.2 和 python -m packages.simulation.chips。工具只读取哈希固定的 LIB，在临时副本去掉重复 PARAMS 标记并隔离 LDO 子电路名称。仓库不分发模型。5 V 源在 100 µs 内上升，30 Ω 和 600 Ω 分别加载 LDO 和升压级，检查 SW 高低、两个上升沿间隔和输出。实测见 docs/milestones/M5/ti-bench.json。TPS54202 的 SLVMBJ5C 实际库标有 ENCRYPTED_LIB，ngspice 无法加载。没有用其他型号冒充。
+
+## 三轨联合瞬态
+
+安装上述两个 TI 模型后执行 python -m packages.simulation.joint。5 V 级是独立设计的 500 kHz PWM 行为模型，含电感电流反馈、积分项和软化开关边沿。接入同一网表的两个 TI 模型分别驱动 3.3 V 和 12 V。L1 和 L2 串联电阻假设为 80 mΩ 和 120 mΩ，二极管为通用模型。预置输出电压与电感初始工作点，仅分析运行中负载变化，不评估冷启动。并联时 Boost 由 5 V 供电，级联由 LDO 供电。
+
+三路同步在 300–310 µs 从 20% 升至请求负载，在 600–610 µs 回落。检查 200–899 µs 全窗 ±5%、899 µs 时 ±3%、双开关活动和电感峰值上限。只检查分立输入工况、标称无源件，未验证峰值应力、器差、开关振铃、效率、限流保护与硬件稳定性。不开启生产权限。
