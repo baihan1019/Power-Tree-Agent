@@ -5,6 +5,7 @@ from decimal import Decimal as D
 
 from packages.planner.tree import DEFAULT, solve
 from packages.simulation.chips import OPTIONS, _simulate
+from packages.simulation.recipes import GROUPS, recheck
 
 TARGETS = {"v5": 5, "v33": 3.3, "out": 12}
 
@@ -17,6 +18,8 @@ def loads(node, ma):
 
 def _deck(f, series, vin, pf, uf):
     feed = "v33" if series else "v5"
+    damped = pf == 3300
+    network = "Rsn sw ns 22\nLsn ns nx 1n\nCsn nx 0 1000p" if damped else ""
     return f"""Hybrid switching study
 .include slim251a.inc
 .include sbvm831.inc
@@ -30,7 +33,7 @@ Bswitch sw1 0 V=time<1n ? 5.016 : v(vin)*.5*(1+tanh(150*(v(ctl)-v(ramp))))
 L1 sw1 ln 47u
 Rd1 ln v5 .08
 Cout v5 0 44u
-Rtop v5 bfb 103.4k
+Rtop v5 bfb {"103.74" if damped else "103.4"}k
 Rbot bfb 0 14k
 Cff v5 bfb {2 * pf}p
 C7 v5 0 1u
@@ -41,8 +44,9 @@ X2 v5 0 v5 v33 nc TLV75533P_TRANS
 C8 v33 0 {uf}u
 {loads("v33", f["ldoMA"])}
 X3 {feed} fb sw {feed} 0 TPS61040_TRANS
-L2 {feed} lx 10u
-Rd lx sw .12
+L2 {feed} lx {22 if damped else 10}u
+Rd lx sw {".24" if damped else ".12"}
+{network}
 D1 sw out ss
 .model ss D(Is=1u Rs=.1)
 C10 out 0 10u
@@ -51,7 +55,7 @@ R5 fb 0 11.5k
 C11 out fb 10p
 {loads("out", f["boostMA"])}
 {OPTIONS}
-.save v(out) v(sw) v(v33) v(v5) v(sw1) i(L1) i(L2)
+.save v(out) v(sw) v(v33) v(v5) v(sw1) i(L1) i(L2) {"i(Lsn)" if damped else ""}
 .tran 60n 900u
 .end
 """
@@ -71,6 +75,12 @@ def _measure(deck, vin):
         metrics[f"sw{n}low"] = f"min v({sw}) from=300u to=600u"
         metrics[f"sw{n}high"] = f"max v({sw}) from=300u to=600u"
         metrics[f"peak{n}"] = f"max i(L{n}) from=200u to=899u"
+    if "Rsn sw" in deck:
+        metrics.update(
+            snrms="rms i(Lsn) from=310u to=600u",
+            snmin="min i(Lsn) from=200u to=899u",
+            snmax="max i(Lsn) from=200u to=899u",
+        )
     step = 60
     try:
         r = _simulate(deck, metrics)
@@ -80,6 +90,10 @@ def _measure(deck, vin):
         step = 30
         r = _simulate(deck.replace("60n 900u", "30n 900u 0 30n"), metrics)
     errors = []
+    if "snrms" in r:
+        r["snWattsBound"] = r["snrms"] ** 2 * 22.22
+        if r["snWattsBound"] > 0.05:
+            errors.append("SNUBBER_POWER")
     for node, target in TARGETS.items():
         if (
             r[node + "low"] < 0.95 * target
@@ -95,7 +109,7 @@ def _measure(deck, vin):
 
 
 def study(fields, topology, pf=39, uf="1"):
-    if (pf, uf) not in [(39, "1"), (1000, "1"), (1500, "4.7"), (2200, "4.7")]:
+    if (pf, uf) not in GROUPS.values():
         raise ValueError("UNSUPPORTED_PARTS")
     data = solve(fields, topology)
     c = data["candidates"][0]
@@ -103,6 +117,8 @@ def study(fields, topology, pf=39, uf="1"):
     lo, hi = D(f["minV"]), D(f["maxV"])
     if c["errors"] or c["warnings"] or not 9 <= lo <= hi <= 16:
         raise ValueError("STATIC_BLOCK")
+    if pf == 3300:
+        recheck(f, c["id"] == "cascade")
     runs = [corner(f, c["id"] == "cascade", v, int(pf), uf) for v in sorted({lo, hi, (lo + hi) / 2})]
     return {
         "fields": f,

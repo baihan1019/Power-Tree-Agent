@@ -32,7 +32,11 @@ def cold_deck(f, series, vin, pf, uf):
 
 
 def startup(fields, series, vin, pf, uf):
-    if type(series) is not bool or type(vin) is not int or (pf, uf) not in [(1500, "4.7"), (2200, "4.7")]:
+    if (
+        type(series) is not bool
+        or type(vin) is not int
+        or (pf, uf) not in [(1500, "4.7"), (2200, "4.7"), (3300, "4.7")]
+    ):
         raise ValueError("STARTUP_INPUT")
     topology = "cascade" if series else "parallel"
     plan = solve(fields, topology)
@@ -44,6 +48,10 @@ def startup(fields, series, vin, pf, uf):
         or not 9 <= D(fields["minV"]) <= vin <= D(fields["maxV"]) <= 16
     ):
         raise ValueError("STATIC_BLOCK")
+    if pf == 3300:
+        from packages.simulation.recipes import recheck
+
+        recheck(fields, series)
     measures = {}
     for name, target in TARGETS.items():
         measures.update(

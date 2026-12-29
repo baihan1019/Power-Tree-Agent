@@ -23,15 +23,25 @@ def _stress(deck, side, pf, uf):
     ref = D(".596") + s * D(".015")
     changes = {
         "(.596-v(bfb))": f"({ref}-v(bfb))",
-        "103.4k": f"{scale('103.4', '.0005')}k",
         "14k": f"{scale(14, '-.0005')}k",
         "11.5k": f"{scale('11.5', '-.01')}k",
         f" {2 * pf}p": f" {scale(2 * pf, '.05')}p",
         "ln 47u": f"ln {scale(47, '.2')}u",
-        "lx 10u": f"lx {scale(10, '.2')}u",
         "ln v5 .08": "ln v5 .12",
-        "lx sw .12": "lx sw .18",
     }
+    if pf == 3300:
+        changes["103.74k"] = f"{scale(100, '.0005') + scale('3.74', '.01')}k"
+        changes.update(
+            {
+                "lx 22u": f"lx {scale(22, '.2')}u",
+                "lx sw .24": "lx sw .36",
+                "Rsn sw ns 22": f"Rsn sw ns {scale(22, '.01')}",
+                "Csn nx 0 1000p": f"Csn nx 0 {scale(1000, '.05')}p",
+            }
+        )
+    else:
+        changes["103.4k"] = f"{scale('103.4', '.0005')}k"
+        changes.update({"lx 10u": f"lx {scale(10, '.2')}u", "lx sw .12": "lx sw .18"})
     for name, node, c in [("Cout", "v5", 44), ("C8", "v33", uf), ("C10", "out", 10)]:
         changes[f"{name} {node} 0 {c}u"] = (
             f"R{name} {node} e{name} 10m\nL{name} e{name} n{name} 1n\n{name} n{name} 0 {scale(c, '.2')}u"
@@ -44,7 +54,7 @@ def _stress(deck, side, pf, uf):
 
 
 def check(fields=DEFAULT, topology="parallel", group="reserve"):
-    from packages.healing.joint import GROUPS
+    from packages.simulation.recipes import GROUPS, recheck
 
     if group not in GROUPS or topology not in ("parallel", "cascade"):
         raise ValueError("STRESS_CASE")
@@ -55,6 +65,8 @@ def check(fields=DEFAULT, topology="parallel", group="reserve"):
     lo, hi = D(fields["minV"]), D(fields["maxV"])
     if candidate["errors"] or candidate["warnings"] or not 9 <= lo <= hi <= 16:
         raise ValueError("STATIC_BLOCK")
+    if group == "damped":
+        recheck(fields, topology == "cascade")
     runs = []
     for vin in sorted({lo, hi}):
         deck = _deck(fields, topology == "cascade", vin, pf, uf)

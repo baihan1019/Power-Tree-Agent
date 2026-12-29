@@ -119,7 +119,7 @@ def ldo(lo, hi, load, ambient):
     }
 
 
-def boost(lo, hi, vo, load):
+def boost(lo, hi, vo, load, *, inductance=D("0.000010")):
     if not all(D(x).is_finite() for x in (lo, hi, vo, load)) or not 0 < lo <= hi < vo or load < 0:
         raise ValueError("BOOST_DOMAIN")
     errors = []
@@ -129,7 +129,8 @@ def boost(lo, hi, vo, load):
     current = vo * load / (lo * D(".80"))
     if current >= D(".350"):
         errors.append("CURRENT_LIMIT")
-    inductance = D("0.000010")
+    if not inductance.is_finite() or inductance <= 0:
+        raise ValueError("BOOST_INDUCTANCE")
     turn = inductance * D(".450") / lo
     if turn > D(".000004"):
         errors.append("ON_TIME")
