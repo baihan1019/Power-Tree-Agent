@@ -211,7 +211,9 @@ def _deliver(project, work, result, geometry):
     report["request"] = sheet["request"]
     for component in result["net"]["components"].values():
         props = component["props"]
-        if props["Designator"] in NOTES:
+        if props["Designator"] == "R2" and sheet["kind"] == "VARIABLE_DRAFT":
+            require(props["Value"] == sheet["calculation"]["label"], "DIVIDER_VALUE")
+        elif props["Designator"] in NOTES:
             require(props["Value"] == NOTES[props["Designator"]][2], "VALUE_LABEL")
     validate(sheet, geometry["points"])
     (page,) = project.rglob("*.esch2")
@@ -333,6 +335,6 @@ def _reopen(project, work, dest, geometry):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    for key in ("min-v", "max-v", "load-ma", "cin-uf", "ldo-ma", "boost-ma", "topology"):
+    for key in ("min-v", "max-v", "load-ma", "cin-uf", "ldo-ma", "boost-ma", "topology", "output-v"):
         parser.add_argument("--" + key, default=argparse.SUPPRESS)
     generate(**vars(parser.parse_args()))

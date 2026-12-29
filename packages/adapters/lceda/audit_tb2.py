@@ -9,6 +9,9 @@ def audit(result, sheet=None):
     parts = compile_tb2()["identities"]
     if "C12.1" in sheet["pins"]:
         parts = parts | {"C12": parts["C1"]}
+    if sheet["kind"] == "VARIABLE_DRAFT":
+        calc = sheet["calculation"]
+        parts = parts | {"R2": {"lcscId": calc["code"], "mpn": calc["mpn"], "package": "0603"}}
     if sheet["kind"] == "TREE_DRAFT":
         parts = {
             row["ref"]: {"lcscId": row["code"], "mpn": row["mpn"], "package": row["package"]}

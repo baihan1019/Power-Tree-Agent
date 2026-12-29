@@ -9,11 +9,20 @@ from packages.circuit_ir.tb2_sheet import build
 from packages.planner.tree import CTX, NUM, fmt, resize
 
 
-def plan(min_v="9", max_v="16", load_ma="800", cin_uf="22", ldo_ma=None, boost_ma=None, topology="auto"):
+def plan(
+    min_v="9",
+    max_v="16",
+    load_ma="800",
+    cin_uf="22",
+    ldo_ma=None,
+    boost_ma=None,
+    topology="auto",
+    output_v=None,
+):
     if ldo_ma is not None or boost_ma is not None or topology != "auto":
         from .rails import tree
 
-        if cin_uf != "22" or not ldo_ma or not boost_ma:
+        if output_v is not None or cin_uf != "22" or not ldo_ma or not boost_ma:
             raise ValueError("TREE_ARGUMENTS")
         return tree(
             {"minV": min_v, "maxV": max_v, "directMA": load_ma, "ldoMA": ldo_ma, "boostMA": boost_ma},
@@ -26,12 +35,14 @@ def plan(min_v="9", max_v="16", load_ma="800", cin_uf="22", ldo_ma=None, boost_m
         lo, hi, ma, cin = map(D, values)
         if not 9 <= lo <= hi <= 16 or ma > 1100 or cin > 44:
             raise ValueError("BUCK_TEMPLATE_RANGE")
-        result = resize(lo, hi, ma / 1000)
-        if result["status"] != "DRAFT" or result["electrical"] == "FAIL":
+        from packages.engineering.variable import select
+
+        result = resize(lo, hi, ma / 1000) if output_v is None else select(output_v, lo, hi, ma)
+        if output_v is None and (result["status"] != "DRAFT" or result["electrical"] == "FAIL"):
             raise ValueError("BUCK_BLOCKED " + result["status"])
         sheet = build()
         parts = sheet["parts"]
-        if result["parts"] != {i["ref"]: i["code"] for i in parts}:
+        if output_v is None and result["parts"] != {i["ref"]: i["code"] for i in parts}:
             raise ValueError("REFERENCE_GROUP_CHANGED")
         c = next(i for i in compile_tb2()["ir"]["instances"] if i["refdes"] == "C1")["value"]
         if c["unit"] != "F" or D(c["value"]) != D("0.000022"):
@@ -56,4 +67,13 @@ def plan(min_v="9", max_v="16", load_ma="800", cin_uf="22", ldo_ma=None, boost_m
         )
         sheet["calculation"] = result
         sheet["request"] = {"min_v": fmt(lo), "max_v": fmt(hi), "load_ma": fmt(ma), "cin_uf": fmt(cin)}
+        if output_v is not None:
+            sheet["request"]["output_v"] = result["targetV"]
+            sheet["kind"] = "VARIABLE_DRAFT"
+            next(i for i in parts if i["ref"] == "R2").update(code=result["code"], mpn=result["mpn"])
+            sheet["texts"][0] = (
+                85,
+                755,
+                f"POWER TREE    /    {result['targetV']} V   {fmt(ma)} mA   |   ENGINEERING DRAFT",
+            )
         return sheet

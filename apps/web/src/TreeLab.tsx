@@ -75,6 +75,32 @@ function Circuit({c}:{c:Candidate}){
  <tbody>{c.bom.map(b=><tr key={b.ref} className={pins.some(p=>p.startsWith(b.ref+"."))?"onNet":""}><td>{b.ref}</td><td>{b.mpn}</td><td>{b.code}</td><td>{b.package}</td></tr>)}</tbody></table></div></div>
  </>
 }
+type Selection={revision:string;choice:{nominalV:string;lowV:string;highV:string;code:string;r2Ohm:string;peakA:string;requiredEffectiveUF:string}};
+function VoltageLab(){
+ const [form,edit]=useState<Fields>({min_v:"9",max_v:"16",output_v:"3.3",load_ma:"600"});
+ const [selection,set]=useState<Selection>(),[busy,wait]=useState(false),[msg,note]=useState("");
+ async function action(path:string){
+   if(busy)return;
+   wait(true);note("");
+   try{
+     if(path==="select"){set(undefined);set(await post(path,form))}
+     else note("已生成 "+await post(path,{...form,revision:selection?.revision}));
+   }catch(e){note(String(e)+" · 请核对模板范围、元件约束和本机服务。")}
+   finally{wait(false)}
+ }
+ const c=selection?.choice;
+ return <details className="voltageLab">
+ <summary>单级 Buck · 自定义电压</summary>
+ <p>独立草稿，输入 9–16 V，输出 1.2–6 V，负载 200–1100 mA。部分组合会被拦截。</p>
+ <fieldset disabled={busy}>
+ {Object.entries({min_v:"输入下限 V",max_v:"输入上限 V",output_v:"目标输出 V",load_ma:"单路负载 mA"}).map(([k,label])=><label key={k}>{label}<input value={form[k]} onChange={e=>{edit({...form,[k]:e.target.value});set(undefined);note("")}}/></label>)}
+ <button onClick={()=>action("select")}>计算并选料</button>
+ {c&&<><p>R2　{c.r2Ohm} Ω　·　{c.code}<br/>标称 {fmt(c.nominalV)} V<br/>静态范围 {fmt(c.lowV)} – {fmt(c.highV)} V<br/>峰值 {fmt(c.peakA)} A<br/>所需有效容量 ≥ {fmt(c.requiredEffectiveUF)} µF</p>
+ <button onClick={()=>action("buck-native")}>生成单级 .eprj3</button></>}
+ </fieldset>
+ <p role="status">{busy?"处理中，请保持页面打开…":msg||"仅作初筛，未验证偏压、温升和环路。"}</p>
+ </details>
+}
 export function TreeLab(){
  const [fields,edit]=useState<Fields>(initial),[text,type]=useState("输入 9-16V，5V 800mA，3.3V 120mA，12V 20mA");
  const [origin,describe]=useState("");
@@ -104,6 +130,7 @@ export function TreeLab(){
  <Dialog.Title>多轨实验台　/　工程草稿</Dialog.Title>
  <Dialog.Description>默认规则解析 · 可选本机 Ollama · 独立于当前项目 · 仅新建独立工程</Dialog.Description>
  <div className="treeBody"><fieldset disabled={busy}>
+ <VoltageLab/>
  <h4>需求摘录</h4><textarea aria-label="多轨需求" value={text} onChange={e=>{type(e.target.value);review(undefined)}}/>
  <button onClick={()=>run("parse")}>解析并核对</button><button onClick={()=>run("model")} title="仅请求本机 Ollama，需已有 qwen3:8b">本机模型解析</button>
  {busy&&<p role="status">处理中，请稍候…</p>}

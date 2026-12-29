@@ -228,6 +228,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/tree/buck-native": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Export Buck */
+        post: operations["export_buck_api_v1_tree_buck_native_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/tree/extract": {
         parameters: {
             query?: never;
@@ -273,6 +290,23 @@ export interface paths {
         put?: never;
         /** Native Tree */
         post: operations["native_tree_api_v1_tree_native_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tree/select": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Select Buck */
+        post: operations["select_buck_api_v1_tree_select_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -913,6 +947,30 @@ export interface components {
             /** Error Type */
             type: string;
         };
+        /** VoltageExport */
+        VoltageExport: {
+            /** Load Ma */
+            load_ma: string;
+            /** Max V */
+            max_v: string;
+            /** Min V */
+            min_v: string;
+            /** Output V */
+            output_v: string;
+            /** Revision */
+            revision: string;
+        };
+        /** VoltageRequest */
+        VoltageRequest: {
+            /** Load Ma */
+            load_ma: string;
+            /** Max V */
+            max_v: string;
+            /** Min V */
+            min_v: string;
+            /** Output V */
+            output_v: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -1379,6 +1437,37 @@ export interface operations {
             };
         };
     };
+    export_buck_api_v1_tree_buck_native_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoltageExport"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     tree_extract_api_v1_tree_extract_post: {
         parameters: {
             query?: never;
@@ -1464,6 +1553,39 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    select_buck_api_v1_tree_select_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoltageRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
             };
             /** @description Validation Error */
             422: {

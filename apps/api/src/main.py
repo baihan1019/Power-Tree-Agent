@@ -265,6 +265,41 @@ def native_tree(obj: NativeRequest, req: Request):
         return error("INVALID_STUDY")
 
 
+class VoltageRequest(Model):
+    min_v: str
+    max_v: str
+    load_ma: str
+    output_v: str
+
+
+@app.post(prefix + "/tree/select")
+def select_buck(obj: VoltageRequest):
+    from packages.circuit_ir.native_design import plan
+
+    try:
+        s = plan(**obj.model_dump())
+        return {"revision": digest(s), "choice": s["calculation"], "parts": s["parts"]}
+    except ValueError as exc:
+        return error(str(exc))
+
+
+class VoltageExport(VoltageRequest):
+    revision: str
+
+
+@app.post(prefix + "/tree/buck-native", response_class=Response)
+def export_buck(obj: VoltageExport, req: Request):
+    from packages.circuit_ir.native_design import plan
+
+    options = obj.model_dump(exclude={"revision"})
+    try:
+        if digest(plan(**options)) != obj.revision:
+            return error("STALE_STUDY", 409)
+        return export_native(req, options)
+    except ValueError as exc:
+        return error(str(exc))
+
+
 @app.get(prefix + "/tree/waves")
 def tree_waves():
     source = Path("docs/milestones/M5/simulation.json")

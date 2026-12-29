@@ -1,3 +1,4 @@
+.voltageLab{padding:12px;background:#f3f7ef;border-left:3px solid #56833a;margin-bottom:18px}.voltageLab summary{cursor:pointer;font-weight:650;color:#355923}.voltageLab p{overflow-wrap:anywhere}
 .nativeExport{display:flex;gap:14px;align-items:center;margin:14px 0;padding:12px;background:#e9f5ef;color:#175a42;border-left:3px solid #208263;font-size:13px}
 .nativeExport button{white-space:nowrap}
 .treeLab{position:fixed;inset:3vh 3vw;overflow:auto;background:var(--pt-background-panel);padding:24px;border-radius:10px;color:var(--pt-text-primary);font-size:14px}
