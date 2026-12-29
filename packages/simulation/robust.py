@@ -1,16 +1,20 @@
-"""Fixed correlated sensitivity points for the reserve BOM, not yield estimates."""
+"""Correlated sensitivity points for screened three-rail candidates, not yield estimates."""
 
 import json
 from decimal import Decimal as D
 from subprocess import TimeoutExpired
 
-from packages.simulation.joint import DEFAULT, _deck, _measure
+from packages.planner.tree import DEFAULT, solve
+from packages.simulation.joint import _deck, _measure
 
 
 def stressed(vin, side):
     if side not in (-1, 0, 1) or vin not in (9, 16):
         raise ValueError("STRESS_CASE")
-    deck = _deck(DEFAULT, False, int(vin), 2200, "4.7")
+    return _stress(_deck(DEFAULT, False, int(vin), 2200, "4.7"), side, 2200, "4.7")
+
+
+def _stress(deck, side, pf, uf):
     s = D(int(side))
 
     def scale(x, t):
@@ -22,13 +26,13 @@ def stressed(vin, side):
         "103.4k": f"{scale('103.4', '.0005')}k",
         "14k": f"{scale(14, '-.0005')}k",
         "11.5k": f"{scale('11.5', '-.01')}k",
-        "4400p": f"{scale(4400, '.05')}p",
+        f" {2 * pf}p": f" {scale(2 * pf, '.05')}p",
         "ln 47u": f"ln {scale(47, '.2')}u",
         "lx 10u": f"lx {scale(10, '.2')}u",
         "ln v5 .08": "ln v5 .12",
         "lx sw .12": "lx sw .18",
     }
-    for name, node, c in [("Cout", "v5", 44), ("C8", "v33", "4.7"), ("C10", "out", 10)]:
+    for name, node, c in [("Cout", "v5", 44), ("C8", "v33", uf), ("C10", "out", 10)]:
         changes[f"{name} {node} 0 {c}u"] = (
             f"R{name} {node} e{name} 10m\nL{name} e{name} n{name} 1n\n{name} n{name} 0 {scale(c, '.2')}u"
         )
@@ -39,12 +43,24 @@ def stressed(vin, side):
     return deck
 
 
-def check():
+def check(fields=DEFAULT, topology="parallel", group="reserve"):
+    from packages.healing.joint import GROUPS
+
+    if group not in GROUPS or topology not in ("parallel", "cascade"):
+        raise ValueError("STRESS_CASE")
+    pf, uf = GROUPS[group]
+    plan = solve(fields, topology)
+    candidate = plan["candidates"][0]
+    fields = plan["fields"]
+    lo, hi = D(fields["minV"]), D(fields["maxV"])
+    if candidate["errors"] or candidate["warnings"] or not 9 <= lo <= hi <= 16:
+        raise ValueError("STATIC_BLOCK")
     runs = []
-    for vin in (9, 16):
+    for vin in sorted({lo, hi}):
+        deck = _deck(fields, topology == "cascade", vin, pf, uf)
         for side in (0, -1, 1):
             try:
-                run = _measure(stressed(vin, side), vin)
+                run = _measure(_stress(deck, side, pf, uf), vin)
             except (RuntimeError, TimeoutExpired) as exc:
                 run = {
                     "vin": str(vin),
@@ -53,9 +69,9 @@ def check():
             runs.append(dict(run, side=side))
     return {
         "model": "PWM surrogate + TI TLV75533P + TI TPS61040",
-        "fields": DEFAULT,
-        "group": "reserve",
-        "topology": "parallel",
+        "fields": fields,
+        "group": group,
+        "topology": topology,
         "corners": runs,
         "passed": all(not x["errors"] for x in runs),
         "productionReady": False,
