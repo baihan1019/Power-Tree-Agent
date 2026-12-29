@@ -7,7 +7,7 @@ from packages.simulation.compensate import optimize
 from packages.simulation.startup import DEFAULT, TARGETS, cold_deck
 
 SOURCE = "https://www.ti.com/lit/ds/symlink/tps2595.pdf"
-# Separate sequencer holds buck off until 2 ms. Timing is a design requirement.
+# Historical 2 ms fixture is retained only for comparison.
 PINS = {
     "1": "dvdt",
     "2": "uvlo",
@@ -23,12 +23,12 @@ CD_PF = 3900
 R_ILM = 1780
 
 
-def stage(vin, limit=1.09, fast=False):
+def stage(vin, limit=1.09, fast=False, *, rate=None):
     if vin not in (9, 12, 16) or limit not in (1.09, 1.17, 1.24):
         raise ValueError("EFUSE_DOMAIN")
     # Ramp starts after source reaches nominal plus assumed 335 us enable delay.
     # Additional +20% slew sensitivity is an assumption, not a TI bound.
-    rate = 42000 / (CD_PF * (0.95 if fast else 1)) * (1.2 if fast else 1)
+    rate = rate or 42000 / (CD_PF * (0.95 if fast else 1)) * (1.2 if fast else 1)
     return f"""Vsrc raw 0 PWL(0 0 100u {vin})
 Cpre raw 0 100n
 Ruv1 raw uvlo 100k
@@ -94,10 +94,10 @@ Btest vin 0 I=v(vin)*min(.5,max(0,(time-.002)*50000))
     }
 
 
-def coupled(vin, row=None):
+def coupled(vin, row=None, *, fields=DEFAULT, series=False):
     row = row or optimize()["proposal"]
     uf = row["bank"]["chargeEnvelopeUF"]
-    net = cold_deck(DEFAULT, False, vin, 3300, "4.7", bank="wide")
+    net = cold_deck(fields, series, vin, 3300, "4.7", bank="wide")
     head = net[net.index("Vsrc") : net.index("Vramp")]
     # Return PWM input power to the protected bus so C_in can buffer pulses.
     net = net.replace(
@@ -123,8 +123,36 @@ Bdraw vin 0 I=max(0,i(Vsense)*v(sw1)/max(1,v(vin)))
     return net, row
 
 
-def run(vin, row=None):
-    net, row = coupled(vin, row)
+def run(vin, row=None, *, design_case=None):
+    start = 2.0
+    if design_case is None:
+        net, row = coupled(vin, row)
+    else:
+        from packages.simulation.enable import RC, timing
+
+        f = design_case["fields"]
+        if not float(f["minV"]) <= vin <= float(f["maxV"]):
+            raise ValueError("COLD_DOMAIN")
+        net, row = coupled(
+            vin, design_case["proposal"], fields=f, series=design_case["topology"] == "cascade"
+        )
+        start = timing(vin)["enableMS"]
+        # Integrate SS only while the physical EN network is high.
+        net = (
+            net.replace(
+                "Vss ss 0 PWL(0 0 2m 0 7m 1)",
+                RC
+                + """
+Bpull 0 en I=v(vin)>.01 ? (v(en)>1.21 ? 2.25u : .7u) : 0
+Bss 0 soft I=v(en)>1.21 ? 200u : 0
+Css soft 0 1u
+Rsoft soft 0 1G
+Blimit ss 0 V=min(1,max(0,v(soft)))
+""",
+            )
+            .replace(".save v(out)", ".save v(en) v(out)")
+            .replace("60n 9m", f"60n {start + 7.05}m")
+        )
     measures = {
         "srcmin": "min i(vsrc)",
         "enabled": "find v(vin) at=2m",
@@ -136,6 +164,16 @@ def run(vin, row=None):
         measures[node + "min"] = f"min v({node}) from=8m to=8.99m"
         measures[node + "end"] = f"find v({node}) at=8.99m"
         measures[node + "initial"] = f"find v({node}) at=1u"
+    if design_case is not None:
+        measures.update(
+            enrise="when v(en)=1.21 rise=1",
+            enabled="find v(vin) when v(en)=1.21 rise=1",
+            enmax="max v(en)",
+            enmin=f"min v(en) from={start + 0.1}m to={start + 7}m",
+        )
+        for n in TARGETS:
+            measures[n + "min"] = f"min v({n}) from={start + 6}m to={start + 6.99}m"
+            measures[n + "end"] = f"find v({n}) at={start + 6.99}m"
     m = _simulate(net, measures, timeout=600)
     errors = [
         n
@@ -145,6 +183,10 @@ def run(vin, row=None):
         or m[n + "max"] > 1.05 * t
         or abs(m[n + "end"] - t) > 0.03 * t
     ]
+    if design_case is not None and (
+        abs(m["enrise"] * 1000 - start) > 0.05 or m["enmax"] >= 5.5 or m["enmin"] < 1.19
+    ):
+        errors.append("ENABLE")
     if not 0 < -m["srcmin"] <= 2 or m["enabled"] < 0.98 * vin or m["peak1"] >= 2.5 or m["peak2"] > 0.45:
         errors.append("INPUT_OR_CURRENT")
     return {
@@ -153,6 +195,9 @@ def run(vin, row=None):
         "errors": errors,
         "passed": not errors,
         "proposal": row,
+        "enable": "RC" if design_case else "legacy",
+        "topology": design_case["topology"] if design_case else "parallel",
+        "fields": design_case["fields"] if design_case else DEFAULT,
         "productionReady": False,
         "source": SOURCE,
         "model": "TPS259570 behavioral + PWM buck + TI branches",

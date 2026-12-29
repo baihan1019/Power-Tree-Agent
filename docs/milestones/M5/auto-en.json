@@ -1,0 +1,187 @@
+{
+  "cases": [
+    {
+      "vin": 9,
+      "side": -1,
+      "capNF": 198,
+      "thresholdV": 1.1,
+      "pullUA": 1.4,
+      "top": 99000.0,
+      "bottom": 22220.0,
+      "rate": 8.615384615384617,
+      "readyMS": 1.479642857142857,
+      "enableMS": 4.80361721709155,
+      "headroomMS": 3.323974359948693,
+      "peakV": 1.7032614337568057,
+      "passed": true,
+      "simulation": {
+        "enrise": 0.004805016,
+        "supply": 8.999996
+      },
+      "deltaMS": 0.001398782908449192
+    },
+    {
+      "vin": 9,
+      "side": 0,
+      "capNF": 330,
+      "thresholdV": 1.21,
+      "pullUA": 0.7,
+      "top": 100000.0,
+      "bottom": 22000.0,
+      "rate": 10.76923076923077,
+      "readyMS": 1.2707142857142857,
+      "enableMS": 8.866248129267161,
+      "headroomMS": 7.595533843552876,
+      "peakV": 1.6635245901639348,
+      "passed": true,
+      "simulation": {
+        "enrise": 0.008867653,
+        "supply": 8.999996
+      },
+      "deltaMS": 0.001404870732837793
+    },
+    {
+      "vin": 9,
+      "side": 1,
+      "capNF": 363,
+      "thresholdV": 1.28,
+      "pullUA": 0,
+      "top": 101000.0,
+      "bottom": 21780.0,
+      "rate": 12.923076923076923,
+      "readyMS": 1.1314285714285715,
+      "enableMS": 11.310619535299775,
+      "headroomMS": 10.179190963871203,
+      "peakV": 1.62428456589021,
+      "passed": true,
+      "simulation": {
+        "enrise": 0.01131203,
+        "supply": 8.999996
+      },
+      "deltaMS": 0.0014104647002248782
+    },
+    {
+      "vin": 12,
+      "side": -1,
+      "capNF": 198,
+      "thresholdV": 1.1,
+      "pullUA": 1.4,
+      "top": 99000.0,
+      "bottom": 22220.0,
+      "rate": 8.615384615384617,
+      "readyMS": 1.8278571428571426,
+      "enableMS": 3.596788238420343,
+      "headroomMS": 1.7689310955632003,
+      "peakV": 2.2531706896551724,
+      "passed": true,
+      "simulation": {
+        "enrise": 0.003598187,
+        "supply": 11.99999
+      },
+      "deltaMS": 0.0013987615796571262
+    },
+    {
+      "vin": 12,
+      "side": 0,
+      "capNF": 330,
+      "thresholdV": 1.21,
+      "pullUA": 0.7,
+      "top": 100000.0,
+      "bottom": 22000.0,
+      "rate": 10.76923076923077,
+      "readyMS": 1.5492857142857142,
+      "enableMS": 5.828334614954652,
+      "headroomMS": 4.279048900668938,
+      "peakV": 2.204508196721312,
+      "passed": true,
+      "simulation": {
+        "enrise": 0.005829736,
+        "supply": 11.99999
+      },
+      "deltaMS": 0.0014013850453480359
+    },
+    {
+      "vin": 12,
+      "side": 1,
+      "capNF": 363,
+      "thresholdV": 1.28,
+      "pullUA": 0,
+      "top": 101000.0,
+      "bottom": 21780.0,
+      "rate": 12.923076923076923,
+      "readyMS": 1.3635714285714287,
+      "enableMS": 6.885393572732879,
+      "headroomMS": 5.521822144161451,
+      "peakV": 2.156455929304447,
+      "passed": true,
+      "simulation": {
+        "enrise": 0.006886799,
+        "supply": 11.99999
+      },
+      "deltaMS": 0.0014054272671204515
+    },
+    {
+      "vin": 16,
+      "side": -1,
+      "capNF": 198,
+      "thresholdV": 1.1,
+      "pullUA": 1.4,
+      "top": 99000.0,
+      "bottom": 22220.0,
+      "rate": 8.615384615384617,
+      "readyMS": 2.292142857142857,
+      "enableMS": 3.066836965643436,
+      "headroomMS": 0.7746941085005795,
+      "peakV": 2.986383030852995,
+      "passed": true,
+      "simulation": {
+        "enrise": 0.003068236,
+        "supply": 15.99999
+      },
+      "deltaMS": 0.0013990343565635222
+    },
+    {
+      "vin": 16,
+      "side": 0,
+      "capNF": 330,
+      "thresholdV": 1.21,
+      "pullUA": 0.7,
+      "top": 100000.0,
+      "bottom": 22000.0,
+      "rate": 10.76923076923077,
+      "readyMS": 1.9207142857142856,
+      "enableMS": 4.406673391330559,
+      "headroomMS": 2.485959105616273,
+      "peakV": 2.925819672131148,
+      "passed": true,
+      "simulation": {
+        "enrise": 0.004408074,
+        "supply": 15.99999
+      },
+      "deltaMS": 0.001400608669441361
+    },
+    {
+      "vin": 16,
+      "side": 1,
+      "capNF": 363,
+      "thresholdV": 1.28,
+      "pullUA": 0,
+      "top": 101000.0,
+      "bottom": 21780.0,
+      "rate": 12.923076923076923,
+      "readyMS": 1.6730952380952382,
+      "enableMS": 4.963626510256765,
+      "headroomMS": 3.290531272161527,
+      "peakV": 2.8660177471900963,
+      "passed": true,
+      "simulation": {
+        "enrise": 0.004965029,
+        "supply": 15.99999
+      },
+      "deltaMS": 0.0014024897432349803
+    }
+  ],
+  "passed": true,
+  "productionReady": false,
+  "source": "https://www.ti.com/lit/ds/symlink/tps54202.pdf"
+}
