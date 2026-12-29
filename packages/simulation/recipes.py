@@ -23,13 +23,13 @@ def capacity(bank):
     return 88 if bank else 44
 
 
-def recheck(fields, series):
+def recheck(fields, series, trim_k=D("3.74")):
     # Use the full transient input envelope. R3 drift allowance 200 ppm/K
     # is a scenario assumption over 0..50 C, not a supplier guarantee.
     voltages = []
     for sign, ref in [(-1, D(".581")), (1, D(".611"))]:
         precise = sign * D(".00075")
-        top = 100 * (1 + precise) + D("3.74") * (1 + sign * D(".015"))
+        top = 100 * (1 + precise) + trim_k * (1 + sign * D(".015"))
         voltages.append(ref * (1 + top / (14 * (1 - precise))))
     if voltages[0] < D("4.85") or voltages[1] > D("5.15"):
         raise ValueError("TRIM_TOLERANCE")

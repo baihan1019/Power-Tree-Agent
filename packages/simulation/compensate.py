@@ -13,19 +13,19 @@ PAIRS = {680: "C327426", 1000: "C1636", 1500: "C880279", 2200: "C2991172", 3300:
 KEYS = ("lowUF", "typicalUF", "highUF")
 
 
-def optimize(max_charge_uf=320):
+def optimize(max_charge_uf=320, *, trim=4020, fields=DEFAULT):
     rows = []
     for b in select(max_charge_uf=max_charge_uf)["front"]:
         for pf, code in PAIRS.items():
             cases = [
-                sweep(s, False, float(DEFAULT["boostMA"]) * 0.015, d, trim=4020, cff_pf=2 * pf, uf=b[k])
+                sweep(s, False, float(fields["boostMA"]) * 0.015, d, trim=trim, cff_pf=2 * pf, uf=b[k])
                 for s, k in enumerate(KEYS, -1)
                 for d in (0.5, 1)
             ]
             rows.append(
                 {
                     "bank": b,
-                    "trimOhm": 4020,
+                    "trimOhm": trim,
                     "trimCode": "C23040",
                     "eachPF": pf,
                     "eachCode": code,
@@ -46,16 +46,19 @@ def optimize(max_charge_uf=320):
     }
 
 
-def transient_deck(row, vin, side):
+def transient_deck(row, vin, side, *, fields=DEFAULT):
     if vin not in (9, 16) or side not in (-1, 0, 1) or row["eachPF"] not in PAIRS:
         raise ValueError("COMPENSATION_DOMAIN")
-    base = _deck(DEFAULT, False, vin, 3300, "4.7", bank="wide")
+    base = _deck(fields, False, vin, 3300, "4.7", bank="wide")
     net = _stress(base, side, 3300, "4.7")
     factor = 1 + Decimal(side) * Decimal(".05")
     old = Decimal(100) * (1 + side * Decimal(".0005"))
     k = 1 + side * Decimal(".01")
     for a, b in (
-        (f"Rtop v5 bfb {old + Decimal('3.74') * k}k", f"Rtop v5 bfb {old + Decimal('4.02') * k}k"),
+        (
+            f"Rtop v5 bfb {old + Decimal('3.74') * k}k",
+            f"Rtop v5 bfb {old + Decimal(str(row['trimOhm'])) / 1000 * k}k",
+        ),
         (f"Cff v5 bfb {6600 * factor}p", f"Cff v5 bfb {2 * row['eachPF'] * factor}p"),
         (f"Cout nCout 0 {corner_uf(side)}u", f"Cout nCout 0 {row['bank'][KEYS[side + 1]]}u"),
     ):
@@ -73,8 +76,8 @@ def refine(row, runs):
     return strict(transient_deck(row, v, s), v, s)
 
 
-def validate():
-    result = optimize()
+def validate(result=None):
+    result = optimize() if result is None else result
     row = result["proposal"]
     if not row:
         return result

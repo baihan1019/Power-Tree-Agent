@@ -94,8 +94,8 @@ Btest vin 0 I=v(vin)*min(.5,max(0,(time-.002)*50000))
     }
 
 
-def coupled(vin):
-    row = optimize()["proposal"]
+def coupled(vin, row=None):
+    row = row or optimize()["proposal"]
     uf = row["bank"]["chargeEnvelopeUF"]
     net = cold_deck(DEFAULT, False, vin, 3300, "4.7", bank="wide")
     head = net[net.index("Vsrc") : net.index("Vramp")]
@@ -123,8 +123,8 @@ Bdraw vin 0 I=max(0,i(Vsense)*v(sw1)/max(1,v(vin)))
     return net, row
 
 
-def run(vin):
-    net, row = coupled(vin)
+def run(vin, row=None):
+    net, row = coupled(vin, row)
     measures = {
         "srcmin": "min i(vsrc)",
         "enabled": "find v(vin) at=2m",
