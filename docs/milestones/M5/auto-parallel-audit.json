@@ -1,0 +1,31 @@
+{
+  "status": "DRAFT_ONLY",
+  "productionReady": false,
+  "components": 41,
+  "connectedPins": 97,
+  "nets": 17,
+  "warnings": {},
+  "request": {
+    "min_v": "9",
+    "max_v": "16",
+    "load_ma": "800",
+    "ldo_ma": "120",
+    "boost_ma": "20",
+    "topology": "parallel",
+    "joint_group": "protected"
+  },
+  "parentVerified": true,
+  "formatSummary": {
+    "error": 0,
+    "warning": 0,
+    "info": 1,
+    "byCode": {
+      "REF_UNVERIFIABLE": 1
+    }
+  },
+  "noConnect": [
+    "U2.4",
+    "U4.6"
+  ],
+  "bridgeVersion": "4.1.126.e878aa07"
+}

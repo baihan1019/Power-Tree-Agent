@@ -192,3 +192,7 @@ J1 为两针端子，1 为 RAW，2 为 GND。受保护的 VIN 经 R11 100 kΩ、
 ### 板载 RC 官方对照
 
 python -m packages.simulation.step_bench --auto-en --export 生成本地 TPS54202-auto-en.zip。省略 --export 可尝试原生运行，换成 --read 目录 则核查库、网表和 startup.out。仅对照单路 TPS54202，使用受保护 VIN 的标称斜坡。保留原厂 EN 引脚模型，外接 R11、R12、C21，16 ms 记录包含 EN 第五列。检查使能前输出、交越、禁用回落、14.2 ms 加载及 15 ms 卸载。合成波形仅用于测试解析器。
+
+### 板载使能的联合验收
+
+执行 python -m packages.simulation.qualification --cascade 复算级联示例，省略 --cascade 则复算并联示例。单次冷启动可用 python -m packages.simulation.efuse 12 --cascade，输入可换成 9 或 16。使能时刻由电路阈值决定，末段电压检查窗口相对预测 EN 交越后移 6–6.99 ms，仿真同时测量实际交越并校验偏差。两个拓扑的启动结果不可混用。官方单路对照未执行时保持 NATIVE_STEP 拦截，工作台仅可生成审查稿。

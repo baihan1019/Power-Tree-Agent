@@ -205,6 +205,13 @@ Blimit ss 0 V=min(1,max(0,v(soft)))
 
 
 if __name__ == "__main__":
-    import sys
+    import argparse
 
-    print(json.dumps(run(int(sys.argv[1])), indent=2))
+    from packages.simulation.protected import CASCADE, select_design
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("vin", type=int, choices=(9, 12, 16))
+    parser.add_argument("--cascade", action="store_true")
+    args = parser.parse_args()
+    design_case = select_design(CASCADE, "cascade") if args.cascade else select_design()
+    print(json.dumps(run(args.vin, design_case=design_case), indent=2))
