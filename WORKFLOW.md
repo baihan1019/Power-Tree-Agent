@@ -169,7 +169,15 @@ python -m packages.simulation.startup 复算 docs/milestones/M5/cold2200.json �
 - `python -m packages.simulation.step_bench` 尝试本机 Cadence。加 `--export` 在 outputs 新建 TPS54202-step.zip，加 `--read 目录` 读取授权环境生成的 startup.out。单路 12 V 输入，31.25 Ω 基载上叠加 640 mA 阶跃，6.2 ms 加载、7 ms 卸载，边沿各 10 µs。回读验证原始库哈希、网表、时间覆盖和电压电流窗口，外部文件不授予落图许可。
 - `python -m packages.simulation.qualification` 顺序重跑上述联合审查。只核对提交记录可用 `python -m pytest -q tests/test_sim_qualification.py`。官方模型未运行时 NATIVE_STEP 会阻断总验收。所有路径保持 productionReady 为 false。
 
-### 多轨实验台的限流审查稿
+### 板载自动延时与级联三轨
+
+多轨实验台可直接「计算多轨预算」使用并联方案。级联请先点「填入级联示例」，确认 5 V 800 mA、3.3 V 60 mA、12 V 15 mA 后计算。原并联负载直接切为级联会超出 LDO 热预算，系统不会静默降低需求。点击「限流与补偿选料」查看 RC 时间范围、网络与动态 BOM，再点「生成限流稿 .eprj3 + BOM」。完整解压 ZIP 打开同名工程。级联的 U3、L2 与 C9 由 3.3 V 供电。此次变更限于限流审查稿。
+
+J1 为两针端子，1 为 RAW，2 为 GND。受保护的 VIN 经 R11 100 kΩ、R12 22 kΩ 分压，C21 330 nF 对地，直接驱动 U1.5。无需外部 EN。估算依据 [TPS54202 数据手册](https://www.ti.com/lit/ds/symlink/tps54202.pdf) 和标称 TPS259570 斜坡。1.10 V 提前触发、0–1.4 µA 上拉、最低 60% 电容保留率是灵敏度假设。仅覆盖零状态冷启动，未验证快速重启、残压、异常慢输入、温漂与实板行为。自动延迟不是固定 2 ms。
+
+运行 python -m packages.simulation.enable 复查 9 个冷启动时序点。前端构建后用 python -m scripts.protected_browser --cascade --create 新建本地级联工程，省略 --cascade 切换并联，省略 --create 只核对预览与 BOM。
+
+### 旧版限流稿（外部 EN，仅供历史记录对照）
 
 在多轨实验台点击「计算多轨预算」，选「5 V 并联供电」再点「限流与补偿选料」。当前预览与 BOM 取自同一冻结方案，可下载 CSV 或点击「生成限流稿 .eprj3 + BOM」。完整解压后打开同名目录下的工程。切换候选或重新计算将清除该预览。仅限 9–16 V 范围内通过静态预算与小信号筛选的并联方案。工作台每次选料不自动重跑长时间仿真，不签发量产许可。
 

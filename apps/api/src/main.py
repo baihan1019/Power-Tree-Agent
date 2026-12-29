@@ -291,6 +291,7 @@ def protected_preview(obj: NativeRequest):
             "candidate": sheet["calculation"]["candidates"][0],
             "bomCsv": bom_csv(sheet),
             "selection": sheet["protection"]["proposal"],
+            "autoEnable": sheet["protection"]["autoEnable"],
             "productionReady": False,
         }
     except ValueError as exc:

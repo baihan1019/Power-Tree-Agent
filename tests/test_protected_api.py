@@ -19,8 +19,15 @@ def test_export_binding(monkeypatch):
 
     assert post("protected", candidate="cascade").status_code == 422
     assert post("protected", revision="stale").status_code == 409
+    fields = DEFAULT | {"ldoMA": "60", "boostMA": "15"}
+    args = {"candidate": "cascade", "fields": fields, "revision": solve(fields)["revision"]}
+    cascade = post("protected", **args).json()
+    assert cascade["autoEnable"]["earliestMS"] > 2
+    assert "U3.4" in cascade["candidate"]["netlist"]["V33"]
+    assert "J1.3" not in cascade["candidate"]["netlist"]["BUCK_EN"]
+    assert post("native", ticket=cascade["ticket"]).status_code == 409
     result = post("protected").json()
-    assert "TPS259570DSGR" in result["bomCsv"] and len(result["candidate"]["bom"]) == 38
+    assert "TPS259570DSGR" in result["bomCsv"] and len(result["candidate"]["bom"]) == 41
     assert result["ticket"].startswith("draft-") and not result["productionReady"]
     ticket = result["ticket"]
     assert post("native", ticket=ticket, candidate="cascade").status_code == 422

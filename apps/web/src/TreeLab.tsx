@@ -52,7 +52,7 @@ function Wave({traces}:{traces:Trace[]}){
  <p>上跳恢复 {t.metrics.rise.recoverMs?.toFixed(3)??"未恢复"} ms　·　下跳恢复 {t.metrics.fall.recoverMs?.toFixed(3)??"未恢复"} ms　·　{t.metrics.withinStudyLimits?"模型窗口内":"模型超限"}，禁止自动放行。</p>
  </div>
 }
-type Protection={candidate:Candidate;ticket:string;bomCsv:string;selection:{eachPF:number;minPM:number;bank:{count:number;lowUF:number;nominalUF:number}}};
+type Protection={autoEnable:{earliestMS:number;latestMS:number};candidate:Candidate;ticket:string;bomCsv:string;selection:{eachPF:number;minPM:number;bank:{count:number;lowUF:number;nominalUF:number}}};
 function Circuit({c}:{c:Candidate}){
  const [selected,pick]=useState(c.netlist.VOUT?"VOUT":"rail_5");
  const pins=c.netlist[selected]||[];
@@ -220,6 +220,7 @@ export function TreeLab(){
  <h4>输入与负载</h4>
  {Object.keys(fields).map(k=><label key={k}>{labels[k]}<input value={fields[k]} onChange={e=>{edit({...fields,[k]:e.target.value});set(undefined);review(undefined)}}/></label>)}
  <label>架构锁定<select value={lock} onChange={e=>{fix(e.target.value);set(undefined)}}><option value="auto">自动比较</option>{Object.keys(names).map(k=><option key={k} value={k}>{names[k]}</option>)}</select></label>
+ <button onClick={()=>{edit({...initial,ldoMA:"60",boostMA:"15"});fix("cascade");review(undefined);set(undefined);warn("");complete("");display([]);showProtected(undefined);recordJoint(undefined)}}>填入级联示例 · 60 / 15 mA</button>
  <button className="primary" disabled={!!pending} onClick={()=>run("calc")}>计算多轨预算</button>
  <button onClick={()=>run("wave")}>仿真回放</button>
  <p>假设 Buck 效率 85%，Boost 80%，5 V 母线 ±3%，源上限 2 A，环境 50 °C。地电流按 40 µA 估算。</p>
@@ -231,10 +232,11 @@ export function TreeLab(){
  {result.candidates.map((c,i)=><button key={c.id} disabled={busy} aria-pressed={i===idx} onClick={()=>{choose(i);showProtected(undefined);recordJoint(undefined);complete("")}}>{names[c.id]} · {fmt(c.sourceA)} A</button>)}
  <p className="treeNotice">{result.candidates[idx].errors.join(" · ")||"初筛待复核"}　·　候选物料仅供诊断。需复核母线选料、偏压、峰值、热条件及仿真。</p>
  <button disabled={busy||!!pending||!!result.candidates[idx].errors.length||!!result.candidates[idx].warnings.length} onClick={tuneTree}>{simulating?"正在求解阶跃、寄生与容差工况，请保持服务运行…":"三轨联合仿真与修正"}</button>
- {result.candidates[idx].id==="parallel"&&<button disabled={busy||!!pending||!!result.candidates[idx].errors.length||!!result.candidates[idx].warnings.length} aria-pressed={!!protectedDraft} onClick={protect}>限流与补偿选料</button>}
+ <button disabled={busy||!!pending||!!result.candidates[idx].errors.length||!!result.candidates[idx].warnings.length} aria-pressed={!!protectedDraft} onClick={protect}>限流与补偿选料</button>
  {protectedDraft&&<section className="protectedStudy">
  <h4>TPS259570 · 限流审查稿　{protectedDraft.candidate.bom.length} 个器件</h4>
- <p>输入 J1　1 原始电源　2 地　3 外部 BUCK_EN，需外部时序器在 2 ms 使能。R3 与 R10 并联微调。</p>
+ <p>{names[protectedDraft.candidate.id]}　·　J1 仅接输入与地。R11、R12 和 C21 在受保护母线上自动延迟使能，冷启动估算 {protectedDraft.autoEnable.earliestMS.toFixed(2)}–{protectedDraft.autoEnable.latestMS.toFixed(2)} ms。</p>
+ <p>延时受输入斜率和电容有效值影响。快速断电重启未验证。R3 与 R10 并联微调。</p>
  <p>{protectedDraft.selection.bank.count} × 47 µF　低容角 {protectedDraft.selection.bank.lowUF.toFixed(2)} µF　·　C4 / C6 各 {protectedDraft.selection.eachPF} pF　·　模型最小相位裕量 {protectedDraft.selection.minPM.toFixed(2)}°</p>
  <p>本次仅执行选料与小信号筛查。未运行官方模型，禁止量产。下方物料与网络对应限流稿。</p>
  <a download="PowerTree-BOM.csv" href={"data:text/csv;charset=utf-8,%EF%BB%BF"+encodeURIComponent(protectedDraft.bomCsv)}>下载 BOM.csv</a>
