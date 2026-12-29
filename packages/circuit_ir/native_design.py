@@ -18,7 +18,10 @@ def plan(
     boost_ma=None,
     topology="auto",
     output_v=None,
+    cff_pf=None,
 ):
+    if cff_pf is not None and output_v is None:
+        raise ValueError("CFF_CONTEXT")
     if ldo_ma is not None or boost_ma is not None or topology != "auto":
         from .rails import tree
 
@@ -70,6 +73,17 @@ def plan(
         if output_v is not None:
             sheet["request"]["output_v"] = result["targetV"]
             sheet["kind"] = "VARIABLE_DRAFT"
+            from packages.engineering.variable import CAPS
+
+            pf = "39" if cff_pf is None else cff_pf
+            if pf not in CAPS:
+                raise ValueError("CFF_GROUP")
+            code, mpn, label = CAPS[pf]
+            sheet["request"]["cff_pf"] = pf
+            result.update(cffPF=pf, cffCode=code, cffLabel=label, cffMpn=mpn)
+            for part in parts:
+                if part["ref"] in ("C4", "C6"):
+                    part.update(code=code, mpn=mpn)
             next(i for i in parts if i["ref"] == "R2").update(code=result["code"], mpn=result["mpn"])
             sheet["texts"][0] = (
                 85,

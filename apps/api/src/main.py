@@ -231,6 +231,8 @@ def export_native(req, options):
             },
         )
     except (RuntimeError, OSError, ValueError, KeyError, TimeoutError, subprocess.TimeoutExpired) as exc:
+        import logging
+        logging.getLogger(__name__).exception("Local EDA export failed")
         return error("EDA_EXPORT_FAILED", 503, type(exc).__name__)
     finally:
         native_lock.release()
@@ -285,16 +287,48 @@ def select_buck(obj: VoltageRequest):
 
 class VoltageExport(VoltageRequest):
     revision: str
+    trial: str | None = None
+
+
+simulation_lock = threading.Lock()
+
+
+def run_tune(options):
+    from packages.healing.voltage import optimize
+
+    if not simulation_lock.acquire(blocking=False):
+        raise HTTPException(409, "SIMULATION_BUSY")
+    try:
+        return optimize(options)
+    except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
+        raise HTTPException(503, "SIMULATION_UNAVAILABLE") from exc
+    finally:
+        simulation_lock.release()
+
+
+@app.post(prefix + "/tree/tune")
+def tune_voltage(obj: VoltageRequest):
+    try:
+        options = obj.model_dump()
+        report = run_tune(options)
+        return {**report, "trial": digest([options, report])}
+    except ValueError as exc:
+        return error(str(exc))
 
 
 @app.post(prefix + "/tree/buck-native", response_class=Response)
 def export_buck(obj: VoltageExport, req: Request):
     from packages.circuit_ir.native_design import plan
 
-    options = obj.model_dump(exclude={"revision"})
+    options = obj.model_dump(exclude={"revision", "trial"})
     try:
         if digest(plan(**options)) != obj.revision:
             return error("STALE_STUDY", 409)
+        if obj.trial is not None:
+            report = run_tune(options)
+            if not report["selectedPF"] or digest([options, report]) != obj.trial:
+                return error("TUNE_NOT_VERIFIED", 409)
+            options["cff_pf"] = report["selectedPF"]
         return export_native(req, options)
     except ValueError as exc:
         return error(str(exc))

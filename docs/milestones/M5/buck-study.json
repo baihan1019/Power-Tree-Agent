@@ -1,0 +1,383 @@
+{
+  "inputs": {
+    "min_v": "9",
+    "max_v": "16",
+    "output_v": "3.3",
+    "load_ma": "600"
+  },
+  "report": {
+    "trials": [
+      {
+        "pf": "39",
+        "code": "C1666",
+        "corners": [
+          {
+            "vin": "9",
+            "points": 7030,
+            "passed": false,
+            "metrics": {
+              "light": {
+                "meanV": 3.3238345052275164,
+                "spanV": 0.0005837778518680281,
+                "inside": true
+              },
+              "full": {
+                "meanV": 3.3021591412778886,
+                "spanV": 0.012282544886052182,
+                "inside": true
+              },
+              "return": {
+                "meanV": 3.341924784512961,
+                "spanV": 0.011358326493525084,
+                "inside": true
+              },
+              "start": {
+                "deviationV": 3.3000001360316027,
+                "recoverMs": 0.9815436165990137,
+                "maxV": 3.355210250509011
+              },
+              "rise": {
+                "deviationV": 0.2221567629780017,
+                "recoverMs": 0.2475000000000311,
+                "maxV": 3.323561545928513
+              },
+              "fall": {
+                "deviationV": 0.2543819800300402,
+                "recoverMs": 0.5665000000000739,
+                "maxV": 3.55438198003004
+              },
+              "withinStudyLimits": false
+            }
+          },
+          {
+            "vin": "12.5",
+            "points": 7030,
+            "passed": false,
+            "metrics": {
+              "light": {
+                "meanV": 3.3238345052275164,
+                "spanV": 0.0005837778518680281,
+                "inside": true
+              },
+              "full": {
+                "meanV": 3.3021591412778886,
+                "spanV": 0.012282544886052182,
+                "inside": true
+              },
+              "return": {
+                "meanV": 3.341924784512961,
+                "spanV": 0.011358326493525084,
+                "inside": true
+              },
+              "start": {
+                "deviationV": 3.3000001360316027,
+                "recoverMs": 0.9815436165990137,
+                "maxV": 3.355210250509011
+              },
+              "rise": {
+                "deviationV": 0.2221567629780017,
+                "recoverMs": 0.2475000000000311,
+                "maxV": 3.323561545928513
+              },
+              "fall": {
+                "deviationV": 0.2543819800300402,
+                "recoverMs": 0.5665000000000739,
+                "maxV": 3.55438198003004
+              },
+              "withinStudyLimits": false
+            }
+          },
+          {
+            "vin": "16",
+            "points": 7030,
+            "passed": false,
+            "metrics": {
+              "light": {
+                "meanV": 3.3238345052275164,
+                "spanV": 0.0005837778518680281,
+                "inside": true
+              },
+              "full": {
+                "meanV": 3.3021591412778886,
+                "spanV": 0.012282544886052182,
+                "inside": true
+              },
+              "return": {
+                "meanV": 3.341924784512961,
+                "spanV": 0.011358326493525084,
+                "inside": true
+              },
+              "start": {
+                "deviationV": 3.3000001360316027,
+                "recoverMs": 0.9815436165990137,
+                "maxV": 3.355210250509011
+              },
+              "rise": {
+                "deviationV": 0.2221567629780017,
+                "recoverMs": 0.2475000000000311,
+                "maxV": 3.323561545928513
+              },
+              "fall": {
+                "deviationV": 0.2543819800300402,
+                "recoverMs": 0.5665000000000739,
+                "maxV": 3.55438198003004
+              },
+              "withinStudyLimits": false
+            }
+          }
+        ],
+        "passed": false,
+        "worstV": 0.2543819800300402
+      },
+      {
+        "pf": "100",
+        "code": "C1635",
+        "corners": [
+          {
+            "vin": "9",
+            "points": 7030,
+            "passed": false,
+            "metrics": {
+              "light": {
+                "meanV": 3.323172488944221,
+                "spanV": 0.00019780511125633282,
+                "inside": true
+              },
+              "full": {
+                "meanV": 3.301831092267418,
+                "spanV": 0.01244457900243523,
+                "inside": true
+              },
+              "return": {
+                "meanV": 3.342152083517056,
+                "spanV": 0.011463257240275748,
+                "inside": true
+              },
+              "start": {
+                "deviationV": 3.300000136028485,
+                "recoverMs": 0.9905437417579248,
+                "maxV": 3.333079782769636
+              },
+              "rise": {
+                "deviationV": 0.18254804682047165,
+                "recoverMs": 0.25850000000003304,
+                "maxV": 3.323079972946692
+              },
+              "fall": {
+                "deviationV": 0.21403185978353223,
+                "recoverMs": 0.5735000000000757,
+                "maxV": 3.514031859783532
+              },
+              "withinStudyLimits": false
+            }
+          },
+          {
+            "vin": "12.5",
+            "points": 7030,
+            "passed": false,
+            "metrics": {
+              "light": {
+                "meanV": 3.323172488944221,
+                "spanV": 0.00019780511125633282,
+                "inside": true
+              },
+              "full": {
+                "meanV": 3.301831092267418,
+                "spanV": 0.01244457900243523,
+                "inside": true
+              },
+              "return": {
+                "meanV": 3.342152083517056,
+                "spanV": 0.011463257240275748,
+                "inside": true
+              },
+              "start": {
+                "deviationV": 3.300000136028485,
+                "recoverMs": 0.9905437417579248,
+                "maxV": 3.333079782769636
+              },
+              "rise": {
+                "deviationV": 0.18254804682047165,
+                "recoverMs": 0.25850000000003304,
+                "maxV": 3.323079972946692
+              },
+              "fall": {
+                "deviationV": 0.21403185978353223,
+                "recoverMs": 0.5735000000000757,
+                "maxV": 3.514031859783532
+              },
+              "withinStudyLimits": false
+            }
+          },
+          {
+            "vin": "16",
+            "points": 7030,
+            "passed": false,
+            "metrics": {
+              "light": {
+                "meanV": 3.323172488944221,
+                "spanV": 0.00019780511125633282,
+                "inside": true
+              },
+              "full": {
+                "meanV": 3.301831092267418,
+                "spanV": 0.01244457900243523,
+                "inside": true
+              },
+              "return": {
+                "meanV": 3.342152083517056,
+                "spanV": 0.011463257240275748,
+                "inside": true
+              },
+              "start": {
+                "deviationV": 3.300000136028485,
+                "recoverMs": 0.9905437417579248,
+                "maxV": 3.333079782769636
+              },
+              "rise": {
+                "deviationV": 0.18254804682047165,
+                "recoverMs": 0.25850000000003304,
+                "maxV": 3.323079972946692
+              },
+              "fall": {
+                "deviationV": 0.21403185978353223,
+                "recoverMs": 0.5735000000000757,
+                "maxV": 3.514031859783532
+              },
+              "withinStudyLimits": false
+            }
+          }
+        ],
+        "passed": false,
+        "worstV": 0.21403185978353223
+      },
+      {
+        "pf": "470",
+        "code": "C36252",
+        "corners": [
+          {
+            "vin": "9",
+            "points": 7030,
+            "passed": true,
+            "metrics": {
+              "light": {
+                "meanV": 3.3183017749810215,
+                "spanV": 0.0025853591592972514,
+                "inside": true
+              },
+              "full": {
+                "meanV": 3.2996310362906756,
+                "spanV": 0.01351164504167901,
+                "inside": true
+              },
+              "return": {
+                "meanV": 3.3436048162764895,
+                "spanV": 0.012113012786189259,
+                "inside": true
+              },
+              "start": {
+                "deviationV": 3.3000001360267848,
+                "recoverMs": 1.084499999999993,
+                "maxV": 3.319472401523992
+              },
+              "rise": {
+                "deviationV": 0.11557145700560678,
+                "recoverMs": 0.2935000000000368,
+                "maxV": 3.319513320879954
+              },
+              "fall": {
+                "deviationV": 0.14164447803989821,
+                "recoverMs": 0.6145000000000802,
+                "maxV": 3.441644478039898
+              },
+              "withinStudyLimits": true
+            }
+          },
+          {
+            "vin": "12.5",
+            "points": 7030,
+            "passed": true,
+            "metrics": {
+              "light": {
+                "meanV": 3.3183017749810215,
+                "spanV": 0.0025853591592972514,
+                "inside": true
+              },
+              "full": {
+                "meanV": 3.2996310362906756,
+                "spanV": 0.01351164504167901,
+                "inside": true
+              },
+              "return": {
+                "meanV": 3.3436048162764895,
+                "spanV": 0.012113012786189259,
+                "inside": true
+              },
+              "start": {
+                "deviationV": 3.3000001360267848,
+                "recoverMs": 1.084499999999993,
+                "maxV": 3.319472401523992
+              },
+              "rise": {
+                "deviationV": 0.11557145700560678,
+                "recoverMs": 0.2935000000000368,
+                "maxV": 3.319513320879954
+              },
+              "fall": {
+                "deviationV": 0.14164447803989821,
+                "recoverMs": 0.6145000000000802,
+                "maxV": 3.441644478039898
+              },
+              "withinStudyLimits": true
+            }
+          },
+          {
+            "vin": "16",
+            "points": 7030,
+            "passed": true,
+            "metrics": {
+              "light": {
+                "meanV": 3.3183017749810215,
+                "spanV": 0.0025853591592972514,
+                "inside": true
+              },
+              "full": {
+                "meanV": 3.2996310362906756,
+                "spanV": 0.01351164504167901,
+                "inside": true
+              },
+              "return": {
+                "meanV": 3.3436048162764895,
+                "spanV": 0.012113012786189259,
+                "inside": true
+              },
+              "start": {
+                "deviationV": 3.3000001360267848,
+                "recoverMs": 1.084499999999993,
+                "maxV": 3.319472401523992
+              },
+              "rise": {
+                "deviationV": 0.11557145700560678,
+                "recoverMs": 0.2935000000000368,
+                "maxV": 3.319513320879954
+              },
+              "fall": {
+                "deviationV": 0.14164447803989821,
+                "recoverMs": 0.6145000000000802,
+                "maxV": 3.441644478039898
+              },
+              "withinStudyLimits": true
+            }
+          }
+        ],
+        "passed": true,
+        "worstV": 0.14164447803989821
+      }
+    ],
+    "selectedPF": "470",
+    "deviceVerdict": "UNKNOWN",
+    "status": "MODEL_PASS",
+    "productionReady": false,
+    "trial": "573d8031bebc78b8dec5ebcb04b780a374d85f8d45d8ce4de59b777c90d3a66c"
+  }
+}

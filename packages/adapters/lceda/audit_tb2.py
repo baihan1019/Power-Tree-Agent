@@ -12,6 +12,8 @@ def audit(result, sheet=None):
     if sheet["kind"] == "VARIABLE_DRAFT":
         calc = sheet["calculation"]
         parts = parts | {"R2": {"lcscId": calc["code"], "mpn": calc["mpn"], "package": "0603"}}
+        for ref in ("C4", "C6"):
+            parts[ref] = {"lcscId": calc["cffCode"], "mpn": calc["cffMpn"], "package": "0603"}
     if sheet["kind"] == "TREE_DRAFT":
         parts = {
             row["ref"]: {"lcscId": row["code"], "mpn": row["mpn"], "package": row["package"]}
@@ -33,6 +35,12 @@ def audit(result, sheet=None):
             or not props["Symbol"]
         ):
             raise ValueError("BINDING " + ref)
+        if (
+            sheet["kind"] == "VARIABLE_DRAFT"
+            and ref in ("C4", "C6")
+            and props["Value"] != sheet["calculation"]["cffLabel"]
+        ):
+            raise ValueError("CFF_VALUE")
         for number, pin in component["pinInfoMap"].items():
             if number != pin["number"]:
                 raise ValueError("PIN_NUMBER " + ref)

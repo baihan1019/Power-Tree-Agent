@@ -12,6 +12,15 @@ from packages.planner.tree import NUM, fmt
 TABLE = "56ac4c94724a548fe98304eb4567dc2f17e0cfbee4ed0e392e12d92859965f78"
 
 
+# Verified 50 V C0G parts with identical 30-unit pin span, per capacitor.
+CAPS = {
+    "39": ("C1666", "0603CG390J500NT", "39pF"),
+    "100": ("C1635", "0603CG101J500NT", "100pF"),
+    "470": ("C36252", "0603CG471J500NT", "470pF"),
+    "1000": ("C1636", "0603CG102J500NT", "1nF"),
+}
+
+
 def select(target, lo, hi, ma):
     if not isinstance(target, str) or not re.fullmatch(NUM, target):
         raise ValueError("OUTPUT_NUMBER")

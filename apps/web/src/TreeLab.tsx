@@ -24,6 +24,11 @@ async function post(path:string,body:unknown){
  if(!r.ok)throw Error(data.code||data.message||"请核对输入和量纲");
  return data;
 }
+function downloadReport(report:Trial,inputs:Fields){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({inputs,report},null,2)],{type:"application/json"}));
+ a.download="buck-study.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
 function download(data:Study){
  const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
@@ -76,15 +81,18 @@ function Circuit({c}:{c:Candidate}){
  </>
 }
 type Selection={revision:string;choice:{nominalV:string;lowV:string;highV:string;code:string;r2Ohm:string;peakA:string;requiredEffectiveUF:string}};
+type Trial={trial:string;status:string;selectedPF:string|null;trials:{pf:string;code:string;worstV:number;passed:boolean}[]};
 function VoltageLab(){
+ const [trial,record]=useState<Trial>();
  const [form,edit]=useState<Fields>({min_v:"9",max_v:"16",output_v:"3.3",load_ma:"600"});
  const [selection,set]=useState<Selection>(),[busy,wait]=useState(false),[msg,note]=useState("");
  async function action(path:string){
    if(busy)return;
    wait(true);note("");
    try{
-     if(path==="select"){set(undefined);set(await post(path,form))}
-     else note("已生成 "+await post(path,{...form,revision:selection?.revision}));
+     if(path==="select"){record(undefined);set(undefined);set(await post(path,form))}
+     else if(path==="tune"){record(undefined);record(await post(path,form))}
+     else note("已生成 "+await post(path,{...form,revision:selection?.revision,trial:trial?.trial}));
    }catch(e){note(String(e)+" · 请核对模板范围、元件约束和本机服务。")}
    finally{wait(false)}
  }
@@ -93,10 +101,15 @@ function VoltageLab(){
  <summary>单级 Buck · 自定义电压</summary>
  <p>独立草稿，输入 9–16 V，输出 1.2–6 V，负载 200–1100 mA。部分组合会被拦截。</p>
  <fieldset disabled={busy}>
- {Object.entries({min_v:"输入下限 V",max_v:"输入上限 V",output_v:"目标输出 V",load_ma:"单路负载 mA"}).map(([k,label])=><label key={k}>{label}<input value={form[k]} onChange={e=>{edit({...form,[k]:e.target.value});set(undefined);note("")}}/></label>)}
+ {Object.entries({min_v:"输入下限 V",max_v:"输入上限 V",output_v:"目标输出 V",load_ma:"单路负载 mA"}).map(([k,label])=><label key={k}>{label}<input value={form[k]} onChange={e=>{edit({...form,[k]:e.target.value});set(undefined);record(undefined);note("")}}/></label>)}
  <button onClick={()=>action("select")}>计算并选料</button>
  {c&&<><p>R2　{c.r2Ohm} Ω　·　{c.code}<br/>标称 {fmt(c.nominalV)} V<br/>静态范围 {fmt(c.lowV)} – {fmt(c.highV)} V<br/>峰值 {fmt(c.peakA)} A<br/>所需有效容量 ≥ {fmt(c.requiredEffectiveUF)} µF</p>
- <button onClick={()=>action("buck-native")}>生成单级 .eprj3</button></>}
+ <button onClick={()=>action("tune")}>自动仿真与修正</button>
+ {trial&&<div><p>ngspice 平均模型 · 最坏阶跃偏差</p>
+ {trial.trials.map(t=><p key={t.pf}>{t.pf} pF × 2　{fmt(t.worstV)} V　{t.passed?"通过":"未通过"}</p>)}
+ <p>{trial.selectedPF?"模型通过 · C4 / C6 各 "+trial.selectedPF+" pF · "+trial.trials[trial.trials.length-1].code:"全部超限，已阻止修正稿导出"}</p>
+ <button onClick={()=>downloadReport(trial,form)}>下载仿真记录</button></div>}
+ <button disabled={!!trial&&!trial.selectedPF} onClick={()=>action("buck-native")}>{trial?"复算并导出修正稿":"生成单级 .eprj3"}</button></>}
  </fieldset>
  <p role="status">{busy?"处理中，请保持页面打开…":msg||"仅作初筛，未验证偏压、温升和环路。"}</p>
  </details>

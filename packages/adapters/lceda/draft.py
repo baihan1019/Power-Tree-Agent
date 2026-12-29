@@ -114,20 +114,22 @@ CREATE = """
 ensure(eda.sys_Environment.isClient() && !await project.getCurrentProjectInfo(),'not empty');
 const id=ensure(await project.createProject(cfg.name,cfg.name,undefined,undefined,
     'Power Tree - DRAFT ONLY',undefined,'eprj3'),'create failed');
-await project.openProject(id);
+await new Promise(r=>setTimeout(r,1200));
+if(!await project.getCurrentProjectInfo()) await project.openProject(id);
 // Wait only for an empty session. Never switch away from another project.
-for(let n=0;n<120;n++){
+for(let n=0;n<240;n++){
  const p=await project.getCurrentProjectInfo();
  if(p){
    ensure(p.uuid===id && p.friendlyName===cfg.name,'wrong project');
    break;
  }
+ if(n===80 && !await project.getCurrentProjectInfo())await project.openProject(id);
  await new Promise(r=>setTimeout(r,250));
 }
 await check(id,cfg.name);
 ensure(await project.waitForReady(id,30000),'project pending');
 await check(id,cfg.name);
-for(let n=0;n<100;n++){
+for(let n=0;n<400;n++){
  const docs=await sch.getAllSchematicsInfo();
  if(docs.length===1&&docs[0].page?.length===1)break;
  await new Promise(r=>setTimeout(r,100));

@@ -1849,6 +1849,17 @@
           "revision": {
             "title": "Revision",
             "type": "string"
+          },
+          "trial": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trial"
           }
         },
         "required": [
@@ -2601,6 +2612,42 @@
           }
         },
         "summary": "Tree Study"
+      }
+    },
+    "/api/v1/tree/tune": {
+      "post": {
+        "operationId": "tune_voltage_api_v1_tree_tune_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VoltageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Tune Voltage"
       }
     },
     "/api/v1/tree/waves": {

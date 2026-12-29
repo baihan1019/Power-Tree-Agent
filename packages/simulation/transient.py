@@ -58,7 +58,7 @@ def deck(candidate, vin, fault=None):
     return "\n".join(lines + [".options filetype=ascii", ".save v(vout)", ".tran 1u 7m 0 1u", ".end", ""])
 
 
-def metrics(trace):
+def metrics(trace, target=5):
     if (
         len(trace) < 6900
         or trace[0][0] > 1e-6
@@ -77,16 +77,18 @@ def metrics(trace):
         out[name] = {
             "meanV": sum(vals) / len(vals),
             "spanV": max(vals) - min(vals),
-            "inside": min(vals) >= 4.85 and max(vals) <= 5.15,
+            "inside": min(vals) >= target * 0.97 and max(vals) <= target * 1.03,
         }
     for name, a, b in [("start", 0, 0.00299), ("rise", 0.003, 0.00501), ("fall", 0.00501, 0.007)]:
         values = window(a, b)
-        last = max((i for i, (_, v) in enumerate(values) if abs(v - 5) > 0.15), default=-1)
+        last = max((i for i, (_, v) in enumerate(values) if abs(v - target) > target * 0.03), default=-1)
         recover = None if last == len(values) - 1 else (values[last + 1][0] - a) * 1e3
-        peak = max(abs(v - 5) for t, v in values)
+        peak = max(abs(v - target) for t, v in values)
         out[name] = {"deviationV": peak, "recoverMs": recover, "maxV": max(v for t, v in values)}
     out["withinStudyLimits"] = all(out[k]["inside"] for k in ("light", "full", "return")) and all(
-        out[k]["deviationV"] <= 0.25 and out[k]["recoverMs"] is not None and out[k]["recoverMs"] <= 1
+        out[k]["deviationV"] <= target * 0.05
+        and out[k]["recoverMs"] is not None
+        and out[k]["recoverMs"] <= 1
         for k in ("rise", "fall")
     )
     return out
@@ -95,6 +97,11 @@ def metrics(trace):
 def simulate(candidate, vin, folder, fault=None):
     authorize("AVERAGE_BENCH")
     net = deck(candidate, vin, fault)
+    return _bench(net, vin, folder, fault, 5)
+
+
+def _bench(net, vin, folder, fault, target):
+    authorize("AVERAGE_BENCH")
     exe = shutil.which("ngspice_con") or shutil.which("ngspice")
     if not exe:
         raise RuntimeError("NO_SIMULATOR")
@@ -145,7 +152,7 @@ def simulate(candidate, vin, folder, fault=None):
     return {
         "vin": vin,
         "fault": fault,
-        "metrics": metrics(trace),
+        "metrics": metrics(trace, target),
         "wave": [[t * 1000, v] for t, v in trace[::10] + [trace[-1]]],
         "points": len(trace),
         "deviceVerdict": "UNKNOWN",
