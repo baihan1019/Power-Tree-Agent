@@ -1,0 +1,149 @@
+{
+  "part": "TPS259570DSG",
+  "pins": {
+    "1": "dvdt",
+    "2": "uvlo",
+    "3": "raw",
+    "4": "raw",
+    "5": "vin",
+    "6": "flt_nc",
+    "7": "ilm",
+    "8": "0",
+    "PAD": "0"
+  },
+  "source": "https://www.ti.com/lit/ds/symlink/tps2595.pdf",
+  "sequencer": "external BUCK_EN at 2 ms",
+  "branches": [
+    [
+      "Ruv1",
+      "raw",
+      "uvlo",
+      "100k"
+    ],
+    [
+      "Ruv2",
+      "uvlo",
+      "0",
+      "22k"
+    ],
+    [
+      "Cpre",
+      "raw",
+      "0",
+      "100n"
+    ],
+    [
+      "Cdvdt",
+      "dvdt",
+      "0",
+      "3900p"
+    ],
+    [
+      "Rilm",
+      "ilm",
+      "0",
+      "1780"
+    ],
+    [
+      "Cin",
+      "vin",
+      "0",
+      "22u"
+    ]
+  ],
+  "nominalLimitA": 1.1635955056179776,
+  "nominalSlewVms": 10.76923076923077,
+  "productionReady": false,
+  "screen": [
+    {
+      "vin": 9,
+      "limitA": 1.09,
+      "metrics": {
+        "inrush": -0.3592002,
+        "ready": 9.0,
+        "overload": -1.090074
+      },
+      "passed": true
+    },
+    {
+      "vin": 9,
+      "limitA": 1.17,
+      "metrics": {
+        "inrush": -0.3592002,
+        "ready": 9.0,
+        "overload": -1.170074
+      },
+      "passed": true
+    },
+    {
+      "vin": 9,
+      "limitA": 1.24,
+      "metrics": {
+        "inrush": -0.3592002,
+        "ready": 9.0,
+        "overload": -1.240074
+      },
+      "passed": true
+    },
+    {
+      "vin": 12,
+      "limitA": 1.09,
+      "metrics": {
+        "inrush": -0.3592251,
+        "ready": 12.0,
+        "overload": -1.090098
+      },
+      "passed": true
+    },
+    {
+      "vin": 12,
+      "limitA": 1.17,
+      "metrics": {
+        "inrush": -0.3592251,
+        "ready": 12.0,
+        "overload": -1.170098
+      },
+      "passed": true
+    },
+    {
+      "vin": 12,
+      "limitA": 1.24,
+      "metrics": {
+        "inrush": -0.3592251,
+        "ready": 12.0,
+        "overload": -1.240098
+      },
+      "passed": true
+    },
+    {
+      "vin": 16,
+      "limitA": 1.09,
+      "metrics": {
+        "inrush": -0.3592582,
+        "ready": 16.0,
+        "overload": -1.090131
+      },
+      "passed": true
+    },
+    {
+      "vin": 16,
+      "limitA": 1.17,
+      "metrics": {
+        "inrush": -0.3592582,
+        "ready": 16.0,
+        "overload": -1.170131
+      },
+      "passed": true
+    },
+    {
+      "vin": 16,
+      "limitA": 1.24,
+      "metrics": {
+        "inrush": -0.3592582,
+        "ready": 16.0,
+        "overload": -1.240131
+      },
+      "passed": true
+    }
+  ]
+}
