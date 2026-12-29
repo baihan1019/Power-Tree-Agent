@@ -119,7 +119,7 @@ function VoltageLab(){
  </details>
 }
 type StressPoint={vin:string;side:number;stepNs?:number;settings?:string;v5DeltaMV?:number;errors:string[];metrics?:Record<string,number>};
-type JointReport={ticket:string|null;selected:string|null;trials:{coutUF:number;stressMarginMV?:number;stress?:{passed:boolean;corners:StressPoint[];reviews:StressPoint[]};cold?:{vin:string;passed:boolean;metrics:Record<string,number>};group:string;marginMV:number;cffPF:number;c8UF:string;passed:boolean;corners:{vin:string;stepNs:number;errors:string[];metrics:Record<string,number>}[]}[]};
+type JointReport={ticket:string|null;selected:string|null;trials:{loop?:{passed:boolean;cases:{side:number;delayCycles:number;unity:{hz:number;pmDeg:number}[];phase:{gmDB:number}[]}[]};inrush?:{passed:boolean;minLinearRampUs:number;cases:{vin:string;rampUs:number;inputPeakA:number;passed:boolean}[]};coutUF:number;stressMarginMV?:number;stress?:{bias?:{cases:{side:number;biasV:number;effectiveUF:number}[]};passed:boolean;corners:StressPoint[];reviews:StressPoint[]};cold?:{vin:string;passed:boolean;metrics:Record<string,number>};group:string;marginMV:number;cffPF:number;c8UF:string;passed:boolean;corners:{vin:string;stepNs:number;errors:string[];metrics:Record<string,number>}[]}[]};
 function JointPanel({report}:{report:JointReport}){
  const {ticket:_,...publicReport}=report;
  function save(){
@@ -134,9 +134,18 @@ function JointPanel({report}:{report:JointReport}){
  <td>{t.cffPF} pF</td><td>{t.coutUF} µF</td><td>{t.c8UF} µF</td><td>{x.vin} V</td>
  {["v5","v33","out"].map(k=><td key={k}>{x.metrics[k+"low"].toFixed(3)}–{x.metrics[k+"high"].toFixed(3)}</td>)}
  <td>{x.errors.join(", ")||"通过"}</td><td>{t.marginMV.toFixed(2)} mV {report.selected===t.group?"· 选中":""}</td></tr>))}</tbody></table>
+ {report.trials.map(t=>t.loop&&t.inrush&&<section key={t.group+"-limits"}>
+ <h4>188 µF · 退容、环路与输入浪涌</h4>
+ {t.stress?.bias&&<p>三星 25 °C 典型曲线与公差场景　{t.stress.bias.cases.map(c=>c.biasV+" V → "+c.effectiveUF.toFixed(2)+" µF").join("　")}</p>}
+ <p>平均化 PWM 行为模型 · 相位裕量 ≥ 45°，增益裕量 ≥ 6 dB · {t.loop.passed?"初筛通过":"未通过"}。尚无芯片实测。</p>
+ <table><thead><tr><th>偏差</th><th>PWM 延迟</th><th>交越频率</th><th>相位裕量</th><th>增益裕量</th></tr></thead>
+ <tbody>{t.loop.cases.map(c=><tr key={c.side+"/"+c.delayCycles}><td>{["负","典型","正"][c.side+1]}</td><td>{c.delayCycles} 周期</td><td>{c.unity.map(x=>(x.hz/1000).toFixed(2)).join(", ")||"—"} kHz</td><td>{c.unity.map(x=>x.pmDeg.toFixed(2)).join(", ")||"—"}°</td><td>{c.phase.map(x=>x.gmDB.toFixed(2)).join(", ")||"—"} dB</td></tr>)}</tbody></table>
+ <p>输入电容充电 · 100 µs 斜坡 {t.inrush.passed?"通过":"超出 2 A 预算"}。仅按输入 RC 估算，最短线性上升时间 {t.inrush.minLinearRampUs.toFixed(1)} µs。</p>
+ <table><thead><tr><th>输入</th><th>上升时间</th><th>充电峰值</th><th>判定</th></tr></thead><tbody>{t.inrush.cases.map(c=><tr key={c.vin+"/"+c.rampUs}><td>{c.vin} V</td><td>{c.rampUs} µs</td><td>{c.inputPeakA.toFixed(3)} A</td><td>{c.passed?"通过":"超限"}</td></tr>)}</tbody></table>
+ </section>)}
  {report.trials.map(t=>t.stress&&<section key={t.group}>
  <h4>寄生与容差复核 · C4/C6 各 {t.cffPF} pF · 输出电容 {t.coutUF} µF · {!t.stress.passed?"未通过":(t.stressMarginMV??0)<10?"余量不足":"通过"}</h4>
- {t.group==="wide"&&<p>5 V 电容组 C2、C5、C13、C14 各 47 µF，16 V，立创编号 C2932477。需核实直流偏压下的有效容量。</p>}
+ {t.group==="wide"&&<p>5 V 电容组 C2、C5、C13、C14 各 47 µF，16 V，立创编号 C2932477。典型曲线无法保证批次和温度极限。</p>}
  {t.stressMarginMV!=null&&<p>含精度复算的最小双侧余量 {t.stressMarginMV.toFixed(3)} mV</p>}
  {t.group==="buffered"&&<p>5 V 输出端新增 C13、C14，各 22 µF，立创编号 C53084530。</p>}
  {t.cffPF===3300&&<p>修正方案　R3 3.74 kΩ · L2 22 µH · SW2 至地串联 R6 22 Ω、C12 1 nF</p>}

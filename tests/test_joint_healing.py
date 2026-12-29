@@ -94,3 +94,13 @@ def test_ticket_and_bom(monkeypatch):
     assert all(codes[i["ref"]] == i["code"] for i in sheet["calculation"]["candidates"][0]["bom"])
     with pytest.raises(ValueError):
         plan(**(options | {"joint_group": "custom"}))
+
+
+@pytest.mark.parametrize("loop_pass,inrush_pass", [(True, False), (False, True)])
+def test_wide_requires_independent_reviews(monkeypatch, loop_pass, inrush_pass):
+    monkeypatch.setattr(joint, "study", lambda *a, **kw: sample(kw.get("bank") == "wide"))
+    monkeypatch.setattr(joint, "check", stress)
+    monkeypatch.setattr(joint, "analyze", lambda *a: {"passed": loop_pass})
+    monkeypatch.setattr(joint, "screen", lambda *a: {"passed": inrush_pass})
+    monkeypatch.setattr(joint, "startup", lambda *a, **kw: pytest.fail("must not proceed"))
+    assert joint.optimize(DEFAULT, "parallel")["selected"] is None

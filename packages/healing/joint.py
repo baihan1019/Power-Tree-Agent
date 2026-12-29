@@ -2,7 +2,9 @@
 
 from decimal import Decimal as D
 
+from packages.simulation.inrush import screen
 from packages.simulation.joint import study
+from packages.simulation.loop import analyze
 from packages.simulation.recipes import GROUPS
 from packages.simulation.robust import check
 from packages.simulation.startup import startup
@@ -22,6 +24,8 @@ def optimize(fields, topology):
         margin = min(min(m["v5low"] - 4.75, 5.25 - m["v5high"]) for m in metrics)
         result.update(group=key, marginMV=round(1000 * margin, 4))
         trials.append(result)
+        if key == "wide":
+            result.update(loop=analyze(fields, topology), inrush=screen(fields))
         if not result["passed"] or margin * 1000 < MIN_MARGIN_MV:
             continue
         stress = check(fields, topology, key)
@@ -39,6 +43,8 @@ def optimize(fields, topology):
         points = [x["metrics"] for x in runs + stress.get("reviews", [])]
         worst = min(min(x["v5low"] - 4.75, 5.25 - x["v5high"]) for x in points)
         result["stressMarginMV"] = round(worst * 1000, 4)
+        if key == "wide" and (not result["loop"]["passed"] or not result["inrush"]["passed"]):
+            continue
         if result["stressMarginMV"] < 10:
             continue
         if pf == 3300:

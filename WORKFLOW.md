@@ -146,3 +146,15 @@ python -m packages.simulation.startup 复算 docs/milestones/M5/cold2200.json �
 - 三个阻尼组合额外复算。先执行 RELTOL 0.003、0.0025，失败仅在数值异常时调整设置。随后在 RELTOL 0.001 下复算 25 ns 和 12.5 ns 两个最大步长，记录 reviews。两次 V5 最低值和最高值的最大绝对差不超过 2 mV。该差值度量两次求解的一致性，不代表物理误差上限。
 - 高精度两次复算共享 240 秒预算，每次子进程上限 90 秒。迭代上限 ITL4=120。仅超时或不收敛时依次尝试数值并联电容 CSHUNT 10 fF、0、50 fF。实际设置与失败记录在 settings 和 retries。两次成功设置可能不同，报告中的差异会同时包含步长和数值电容的影响。电气超限不重试。冷启动 7 ms 长网表单独限时 360 秒，其他常规网表单次限时 180 秒。
 - 命令行单独复核新组可用 `python -c "from packages.simulation.robust import DEFAULT,check; print(check(DEFAULT, 'parallel', 'wide'))"`。工作台入口还会先执行标称筛选，并在复核后执行冷启动、签发导出凭据。
+
+### 188 µF 复核更新
+
+以下规则取代旧版 wide 组固定 ±20% 容量假设。实际器件仍为 4 × CL32A476KOJNNNE，C2932477。原理图与历史报告不因此获得生产放行。
+
+**偏压**　[三星 CL32A476KOJNNN#](https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do) 的 DCBias / DeltaC 曲线在 25 °C、120 Hz、0.5 Vrms 下给出典型变化率。bias.py 存储部分点，以十进制分段线性插值，超出采样区间拒绝外推。整组有效容量为 188 µF 乘以曲线保留比例，再乘以 1 加公差。负偏差把 5.25 V 处保留率与 −10% 组合，正偏差把 4.75 V 与 +10% 组合。两者为敏感度场景，不代表同时出现的实测工作点。未覆盖老化、温度、交流幅度和独立偏差组合。见[带偏压的瞬态记录](docs/milestones/M5/bias-study.json)。报告中的 passed 仍是仿真电压和电流窗口的判定，10 mV 选组门槛另判。
+
+**环路**　python -m packages.simulation.loop。按 joint.py 的 Bcontrol、Bi 和 1.5 Ω 电流反馈线性化，平均化连续导通模型采用半周期和一周期两种延迟。在 0.1 Hz 到 250 kHz 对数扫频，用相邻频点插值求交越点。恒流负载增量导纳为零，并联 Boost 用 80% 效率恒功率近似。输出电容组串联 10 mΩ 和 1 nH，L1 直流电阻按 120 mΩ。项目初筛要求单一单位增益交越、交越不高于 50 kHz、相位裕量至少 45°、增益裕量至少 6 dB。未找到相位交越也不会自动通过。此处未拟合 TI 内部补偿，不能据此判定真实芯片一定振荡。见[六组扫频](docs/milestones/M5/loop.json)。
+
+**输入浪涌**　python -m packages.simulation.inrush。输入 C1 为 22 µF，按 +20% 取 26.4 µF，串联 50 mΩ，控制器在斜坡结束后才开始软启动。峰值按 C × ΔV / T × (1 − exp(−T / RC)) 计算并同 ngspice 输入支路比对。内部瞬时预算为 2 A。250 µs 是对照假设，硬件未增加限流器件。输出侧按偏压曲线积分估计 0–5 V 充电量，以 [TI 数据手册](https://www.ti.com/lit/ds/symlink/tps54202.pdf) 的典型 5 ms 软启动计算均值，不能用均值替代峰值。独立三轨启动用 211 µF 固定上界场景，覆盖采样曲线最大正偏差和 +10% 公差。输入电流由输入 RC 电流与理想 PWM 功率折算叠加，未计器件损耗。电容支路电流按 @cout[i] 提取，并用电荷守恒复核。见[输入端仿真](docs/milestones/M5/inrush.json)。
+
+**原生 PSpice**　python -m packages.simulation.native_cases 在本机生成仅供本地使用的四工况包，拒绝覆盖。解压后在授权 Cadence 环境分别运行 nominal、typical、low、charge 四个 .cir，分别保留同名 .out。执行 python -m packages.simulation.native_cases --read 目录路径 可读取，拒绝模型或网表不符，标记外部结果来源未认证。探测 PATH、CDSROOT 和常见 Cadence 安装目录。原始 TI 模型不提交到仓库。用本地原版库做单路比较，不等同于三轨联合仿真。
