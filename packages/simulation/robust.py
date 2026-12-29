@@ -6,6 +6,7 @@ from subprocess import TimeoutExpired
 
 from packages.planner.tree import DEFAULT, solve
 from packages.simulation.joint import _deck, _measure
+from packages.simulation.precision import strict
 
 
 def stressed(vin, side):
@@ -43,7 +44,7 @@ def _stress(deck, side, pf, uf):
         changes["103.4k"] = f"{scale('103.4', '.0005')}k"
         changes.update({"lx 10u": f"lx {scale(10, '.2')}u", "lx sw .12": "lx sw .18"})
     for name, node, c in [
-        ("Cout", "v5", 88 if "Cout v5 0 88u" in deck else 44),
+        ("Cout", "v5", 188 if "Cout v5 0 188u" in deck else 88 if "Cout v5 0 88u" in deck else 44),
         ("C8", "v33", uf),
         ("C10", "out", 10),
     ]:
@@ -71,9 +72,10 @@ def check(fields=DEFAULT, topology="parallel", group="reserve"):
         raise ValueError("STATIC_BLOCK")
     if pf == 3300:
         recheck(fields, topology == "cascade")
+    bank = "wide" if group == "wide" else group == "buffered"
     runs = []
     for vin in sorted({lo, hi}):
-        deck = _deck(fields, topology == "cascade", vin, pf, uf, bank=group == "buffered")
+        deck = _deck(fields, topology == "cascade", vin, pf, uf, bank=bank)
         for side in (0, -1, 1):
             try:
                 run = _measure(_stress(deck, side, pf, uf), vin)
@@ -89,10 +91,10 @@ def check(fields=DEFAULT, topology="parallel", group="reserve"):
             runs, key=lambda x: min(x["metrics"]["v5low"] - 4.75, 5.25 - x["metrics"]["v5high"])
         )
         vin, side = D(critical["vin"]), critical["side"]
-        deck = _stress(
-            _deck(fields, topology == "cascade", vin, pf, uf, bank=group == "buffered"), side, pf, uf
-        )
+        deck = _stress(_deck(fields, topology == "cascade", vin, pf, uf, bank=bank), side, pf, uf)
         reviews = refine(deck, vin, side)
+        if len(reviews) == 2 and all(not r["errors"] for r in reviews):
+            reviews.extend(strict(deck, vin, side))
     return {
         "reviews": reviews,
         "model": "PWM surrogate + TI TLV75533P + TI TPS61040",
@@ -100,7 +102,7 @@ def check(fields=DEFAULT, topology="parallel", group="reserve"):
         "group": group,
         "topology": topology,
         "corners": runs,
-        "passed": (pf != 3300 or len(reviews) == 2) and all(not x["errors"] for x in runs + reviews),
+        "passed": (pf != 3300 or len(reviews) == 4) and all(not x["errors"] for x in runs + reviews),
         "productionReady": False,
     }
 
@@ -113,10 +115,16 @@ def refine(deck, vin, side):
     for rel in (".003", ".0025"):
         for fallback in (False, True):
             settings = "reltol=" + rel + (" itl4=100 gmin=1e-10" if fallback else "")
+            source = deck
+            if fallback and rel == ".0025":
+                source = deck.replace("cshunt=1e-13", "")
+                settings = "reltol=.0025 itl4=120 cshunt=1e-14"
             try:
-                result = _measure(deck.replace("reltol=.005", settings), vin, fine=rel == ".0025")
+                result = _measure(source.replace("reltol=.005", settings), vin, fine=rel == ".0025")
             except (RuntimeError, TimeoutExpired) as exc:
-                if str(exc) == "CHIP_NONCONVERGENCE" and not fallback:
+                if (
+                    isinstance(exc, TimeoutExpired) or str(exc) == "CHIP_NONCONVERGENCE"
+                ) and not fallback:
                     continue
                 result = {
                     "vin": str(vin),

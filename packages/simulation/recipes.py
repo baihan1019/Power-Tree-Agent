@@ -11,7 +11,16 @@ GROUPS = {
     "reserve": (2200, "4.7"),
     "damped": (3300, "4.7"),
     "buffered": (3300, "4.7"),
+    "wide": (3300, "4.7"),
 }
+
+
+def capacity(bank):
+    if bank == "wide":
+        return 188
+    if type(bank) is not bool:
+        raise ValueError("BANK")
+    return 88 if bank else 44
 
 
 def recheck(fields, series):

@@ -5,7 +5,7 @@ from decimal import Decimal as D
 
 from packages.planner.tree import DEFAULT, solve
 from packages.simulation.chips import OPTIONS, _simulate
-from packages.simulation.recipes import GROUPS, recheck
+from packages.simulation.recipes import GROUPS, capacity, recheck
 
 TARGETS = {"v5": 5, "v33": 3.3, "out": 12}
 
@@ -32,7 +32,7 @@ Ri integ 0 1meg
 Bswitch sw1 0 V=time<1n ? 5.016 : v(vin)*.5*(1+tanh(150*(v(ctl)-v(ramp))))
 L1 sw1 ln 47u
 Rd1 ln v5 .08
-Cout v5 0 {88 if bank else 44}u
+Cout v5 0 {capacity(bank)}u
 Rtop v5 bfb {"103.74" if damped else "103.4"}k
 Rbot bfb 0 14k
 Cff v5 bfb {2 * pf}p
@@ -134,7 +134,7 @@ def study(fields, topology, pf=39, uf="1", *, bank=False):
         "fields": f,
         "topology": c["id"],
         "cffPF": pf,
-        "coutUF": 88 if bank else 44,
+        "coutUF": capacity(bank),
         "c8UF": uf,
         "corners": runs,
         "passed": all(not x["errors"] for x in runs),

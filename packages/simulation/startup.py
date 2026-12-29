@@ -6,6 +6,7 @@ from decimal import Decimal as D
 from packages.planner.tree import DEFAULT, solve
 from packages.simulation.chips import _simulate
 from packages.simulation.joint import TARGETS, _deck
+from packages.simulation.recipes import capacity
 
 
 def cold_deck(f, series, vin, pf, uf, *, bank=False):
@@ -65,7 +66,7 @@ def startup(fields, series, vin, pf, uf, *, bank=False):
             }
         )
     measures.update(i1="max i(L1)", i2="max i(L2)")
-    data = _simulate(cold_deck(fields, series, vin, int(pf), uf, bank=bank), measures)
+    data = _simulate(cold_deck(fields, series, vin, int(pf), uf, bank=bank), measures, timeout=360)
     errors = [
         n
         for n, v in TARGETS.items()
@@ -84,7 +85,7 @@ def startup(fields, series, vin, pf, uf, *, bank=False):
         "fields": fields,
         "topology": topology,
         "cffPF": pf,
-        "coutUF": 88 if bank else 44,
+        "coutUF": capacity(bank),
         "c8UF": uf,
         "productionReady": False,
         "model": "PWM surrogate + TI TLV75533P + TI TPS61040; resistive loads",

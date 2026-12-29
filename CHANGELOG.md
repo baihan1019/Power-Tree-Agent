@@ -170,3 +170,7 @@ Python 155 项通过。Ruff、契约、TypeScript、Vitest、生产构建及 Chr
 ## TPS54202 原生入口
 
 复核 SLVMBJ5C 库哈希，新增独立 PSpice 运行与输出审查。当前环境未安装 psp_cmd，保留 NOT_RUN。
+
+## 5 V 极限余量门槛
+
+优先尝试 4 × 47 µF，寄生与精度复核至少保留 10 mV。联动仿真、冷启动、工作台和 EDA。254 项 Python 测试、前端构建及契约检查通过。

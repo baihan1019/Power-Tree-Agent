@@ -16,7 +16,7 @@ def stress(*args):
     return {
         "passed": True,
         "corners": [
-            {"vin": v, "side": s, "errors": [], "metrics": {"v5low": 4.8}}
+            {"vin": v, "side": s, "errors": [], "metrics": {"v5low": 4.8, "v5high": 5.05}}
             for v in ("9", "16")
             for s in (0, -1, 1)
         ],
@@ -45,7 +45,7 @@ def test_search(monkeypatch):
     monkeypatch.setattr(joint, "check", stress)
     monkeypatch.setattr(joint, "study", lambda f, t, p, u, **kw: sample(p == 1000))
     result = joint.optimize(DEFAULT, "parallel")
-    assert result["selected"] == "feedforward" and len(result["trials"]) == 2
+    assert result["selected"] == "feedforward" and len(result["trials"]) == 3
     monkeypatch.setattr(joint, "study", lambda *a, **kw: sample(False))
     assert joint.optimize(DEFAULT, "parallel")["selected"] is None
 
@@ -57,7 +57,9 @@ def test_upper_guard(monkeypatch):
 
 def test_ticket_and_bom(monkeypatch):
     monkeypatch.setattr(
-        joint, "study", lambda f, t, p, u, **kw: sample(u == "4.7", 4.767 if p == 1500 else 4.8)
+        joint,
+        "study",
+        lambda f, t, p, u, **kw: sample(u == "4.7" and p != 3300, 4.767 if p == 1500 else 4.8),
     )
     client = TestClient(app)
     body = {

@@ -12,8 +12,11 @@ MIN_MARGIN_MV = 40
 
 def optimize(fields, topology):
     trials = []
-    for key, (pf, uf) in GROUPS.items():
-        extra = {"bank": True} if key == "buffered" else {}
+    # Evaluate the higher-margin bank first. Other candidates remain eligible
+    # only when they meet the same worst-case margin.
+    for key in sorted(GROUPS, key=lambda g: g != "wide"):
+        pf, uf = GROUPS[key]
+        extra = {"bank": "wide"} if key == "wide" else {"bank": True} if key == "buffered" else {}
         result = study(fields, topology, pf, uf, **extra)
         metrics = [x["metrics"] for x in result["corners"]]
         margin = min(min(m["v5low"] - 4.75, 5.25 - m["v5high"]) for m in metrics)
@@ -32,6 +35,11 @@ def optimize(fields, topology):
             or {(D(c["vin"]), c["side"]) for c in runs} != expected
             or any(c["errors"] or not c.get("metrics") for c in runs)
         ):
+            continue
+        points = [x["metrics"] for x in runs + stress.get("reviews", [])]
+        worst = min(min(x["v5low"] - 4.75, 5.25 - x["v5high"]) for x in points)
+        result["stressMarginMV"] = round(worst * 1000, 4)
+        if result["stressMarginMV"] < 10:
             continue
         if pf == 3300:
             vin = min(D(fields["maxV"]), max(D(12), D(fields["minV"])))

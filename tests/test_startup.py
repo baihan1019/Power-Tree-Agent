@@ -15,7 +15,8 @@ def test_screen(monkeypatch):
     with pytest.raises(ValueError):
         s.startup(s.DEFAULT, False, 17, 2200, "4.7")
 
-    def fake(deck, measures):
+    def fake(deck, measures, *, timeout):
+        assert timeout == 360
         data = {k: 0 for k in measures}
         for node, v in s.TARGETS.items():
             for key in ["max", "min", "final"]:

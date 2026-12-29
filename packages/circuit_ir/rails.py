@@ -117,7 +117,7 @@ def tree(fields, topology, joint_group=None):
             changes.update(C4=cap, C6=cap)
         if uf == "4.7":
             changes["C8"] = ("C19666", "CL10A475KO8NNNC", "4.7uF")
-        if joint_group in ("damped", "buffered"):
+        if joint_group in ("damped", "buffered", "wide"):
             checked = recheck(req, candidate["id"] == "cascade")
             candidate["originalBoost"] = candidate["boost"]
             candidate["boost"] = checked["boostByUH"]["22"]
@@ -150,8 +150,10 @@ def tree(fields, topology, joint_group=None):
                     pins[pin] = "SNUB" if n == "snubber" else ALIASES[n]
                     candidate["netlist"].setdefault(n, []).append(pin)
             sheet["texts"].append((405, 95, "SW2 RC   22R + 1nF"))
-            if joint_group == "buffered":
-                sheet["texts"].append((860, 160, "VOUT   88uF TOTAL"))
+            if joint_group in ("buffered", "wide"):
+                sheet["texts"].append(
+                    (860, 160, "VOUT   188uF TOTAL" if joint_group == "wide" else "VOUT   88uF TOTAL")
+                )
                 template = next(row for row in candidate["bom"] if row["ref"] == "C2")
                 if template["code"] != "C53084530":
                     raise ValueError("BANK_DRIFT")
@@ -165,6 +167,11 @@ def tree(fields, topology, joint_group=None):
                         pins[pin] = ALIASES[n]
                         candidate["netlist"][n].append(pin)
                     candidate["buckRecheck"]["parts"][ref] = template["code"]
+                if joint_group == "wide":
+                    for ref in ("C2", "C5", "C13", "C14"):
+                        changes[ref] = ("C2932477", "CL32A476KOJNNNE", "47uF")
+                        candidate["buckRecheck"]["parts"][ref] = "C2932477"
+                        next(r for r in candidate["bom"] if r["ref"] == ref)["package"] = "1210"
         sheet["changedValues"] = {}
         for ref, (code, mpn, value) in changes.items():
             part = next(p for p in sheet["parts"] if p["ref"] == ref)

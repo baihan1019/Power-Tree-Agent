@@ -14,7 +14,7 @@ def test_published_loop():
     assert "ticket" not in report and not report["productionReady"]
     assert report["selected"] == audit["request"]["joint_group"] == "buffered"
     trials = report["trials"]
-    assert [t["group"] for t in trials] == list(GROUPS)
+    assert [t["group"] for t in trials] == [g for g in GROUPS if g != "wide"]
     assert not trials[-3]["stress"]["passed"]
     assert trials[-2]["stress"]["reviews"][0]["errors"] == ["v5"]
     final = trials[-1]
