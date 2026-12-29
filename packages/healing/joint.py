@@ -1,13 +1,12 @@
 """Fixed BOM groups; no electrical or manufacturing release."""
 
-from packages.simulation.joint import study
+from decimal import Decimal as D
 
-GROUPS = {
-    "base": (39, "1"),
-    "feedforward": (1000, "1"),
-    "coupled": (1500, "4.7"),
-    "reserve": (2200, "4.7"),
-}
+from packages.simulation.joint import study
+from packages.simulation.recipes import GROUPS
+from packages.simulation.robust import check
+from packages.simulation.startup import startup
+
 MIN_MARGIN_MV = 40
 
 
@@ -19,6 +18,24 @@ def optimize(fields, topology):
         margin = min(min(m["v5low"] - 4.75, 5.25 - m["v5high"]) for m in metrics)
         result.update(group=key, marginMV=round(1000 * margin, 4))
         trials.append(result)
-        if result["passed"] and margin * 1000 >= MIN_MARGIN_MV:
-            return {"selected": key, "trials": trials, "productionReady": False}
+        if not result["passed"] or margin * 1000 < MIN_MARGIN_MV:
+            continue
+        stress = check(fields, topology, key)
+        result["stress"] = stress
+        runs = stress["corners"]
+        limits = {str(D(fields[k])) for k in ("minV", "maxV")}
+        expected = {(D(v), side) for v in limits for side in (0, -1, 1)}
+        if (
+            not stress["passed"]
+            or len(runs) != len(expected)
+            or {(D(c["vin"]), c["side"]) for c in runs} != expected
+            or any(c["errors"] or not c.get("metrics") for c in runs)
+        ):
+            continue
+        if key == "damped":
+            vin = min(D(fields["maxV"]), max(D(12), D(fields["minV"])))
+            result["cold"] = startup(fields, topology == "cascade", vin, pf, uf)
+            if not result["cold"]["passed"]:
+                continue
+        return {"selected": key, "trials": trials, "productionReady": False}
     return {"selected": None, "trials": trials, "productionReady": False}

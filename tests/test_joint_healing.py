@@ -12,7 +12,30 @@ def sample(ok, lo=4.81, hi=5.2):
     return {"passed": ok, "corners": [{"metrics": {"v5low": lo, "v5high": hi}}]}
 
 
+def stress(*args):
+    return {
+        "passed": True,
+        "corners": [
+            {"vin": v, "side": s, "errors": [], "metrics": {"v5low": 4.8}}
+            for v in ("9", "16")
+            for s in (0, -1, 1)
+        ],
+    }
+
+
+def test_gate(monkeypatch):
+    monkeypatch.setattr(joint, "study", lambda *a: sample(True))
+    monkeypatch.setattr(joint, "check", lambda *args: dict(stress(), corners=stress()["corners"][:-1]))
+    assert joint.optimize(DEFAULT, "parallel")["selected"] is None
+    monkeypatch.setattr(joint, "check", lambda f, t, g: dict(stress(), passed=g == "damped"))
+    monkeypatch.setattr(joint, "startup", lambda *a: {"passed": False})
+    assert joint.optimize(DEFAULT, "parallel")["selected"] is None
+    monkeypatch.setattr(joint, "startup", lambda *a: {"passed": True})
+    assert joint.optimize(DEFAULT, "parallel")["selected"] == "damped"
+
+
 def test_search(monkeypatch):
+    monkeypatch.setattr(joint, "check", stress)
     monkeypatch.setattr(joint, "study", lambda f, t, p, u: sample(p == 1000))
     result = joint.optimize(DEFAULT, "parallel")
     assert result["selected"] == "feedforward" and len(result["trials"]) == 2
@@ -44,6 +67,10 @@ def test_ticket_and_bom(monkeypatch):
             headers={"origin": "http://testserver", "x-pt-token": token, "idempotency-key": "case"},
         )
 
+    monkeypatch.setattr(joint, "check", lambda *a: dict(stress(), passed=False))
+    rejected = post("joint").json()
+    assert rejected["selected"] is None and rejected["ticket"] is None
+    monkeypatch.setattr(joint, "check", stress)
     ticket = post("joint").json()["ticket"]
     monkeypatch.setattr("apps.api.src.main.export_native", lambda req, options: JSONResponse(options))
     assert post("native", ticket="bad").status_code == 409

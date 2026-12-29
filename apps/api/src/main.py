@@ -255,8 +255,9 @@ def joint_run(obj: NativeRequest):
         if obj.revision != s["revision"] or obj.candidate not in [c["id"] for c in s["candidates"]]:
             return error("STALE_STUDY", 409)
         report = optimize(s["fields"], obj.candidate)
-        ticket = secrets.token_hex(24)
+        ticket = None
         if report["selected"]:
+            ticket = secrets.token_hex(24)
             if len(joint_results) >= 32:
                 joint_results.pop(next(iter(joint_results)))
             joint_results[ticket] = (obj.revision, obj.candidate, report["selected"])

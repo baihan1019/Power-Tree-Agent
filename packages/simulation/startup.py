@@ -34,7 +34,8 @@ def cold_deck(f, series, vin, pf, uf):
 def startup(fields, series, vin, pf, uf):
     if (
         type(series) is not bool
-        or type(vin) is not int
+        or type(vin) not in (int, D)
+        or not D(vin).is_finite()
         or (pf, uf) not in [(1500, "4.7"), (2200, "4.7"), (3300, "4.7")]
     ):
         raise ValueError("STARTUP_INPUT")

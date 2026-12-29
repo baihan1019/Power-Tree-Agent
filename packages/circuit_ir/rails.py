@@ -140,8 +140,8 @@ def tree(fields, topology, joint_group=None):
                 ("C12", "C1636", "0603CG102J500NT", "1nF", ("snubber", "GND")),
             ]:
                 x, y = POSITIONS[ref]
-                sheet["parts"].append(dict(ref=ref, x=x, y=y, rotation=270))
-                candidate["bom"].append(dict(ref=ref, package="0603"))
+                sheet["parts"].append({"ref": ref, "x": x, "y": y, "rotation": 270})
+                candidate["bom"].append({"ref": ref, "package": "0603"})
                 changes[ref] = (code, mpn, value)
                 for i, n in enumerate(nets, 1):
                     pin = f"{ref}.{i}"
