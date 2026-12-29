@@ -106,6 +106,8 @@ def tree(fields, topology, joint_group=None):
             cap = (
                 ("C1636", "0603CG102J500NT", "1nF")
                 if pf == 1000
+                else ("C2991172", "0603CG222J500NT", "2.2nF")
+                if pf == 2200
                 else ("C880279", "0603CG152J500NT", "1.5nF")
             )
             changes.update(C4=cap, C6=cap)
@@ -120,7 +122,7 @@ def tree(fields, topology, joint_group=None):
             sheet["changedValues"][ref] = value
             if ref in ("C4", "C6"):
                 candidate["buckRecheck"]["parts"][ref] = code
-        if pf == 1500:
+        if pf in (1500, 2200):
             for wire in sheet["wires"]:
                 for pt in wire["line"]:
                     if pt[0] in (800, 900):

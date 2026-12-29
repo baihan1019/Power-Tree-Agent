@@ -58,6 +58,10 @@ C11 out fb 10p
 
 
 def corner(f, series, vin, pf, uf):
+    return _measure(_deck(f, series, vin, pf, uf), vin)
+
+
+def _measure(deck, vin):
     metrics = {}
     for node in TARGETS:
         for name, op in [("low", "min"), ("high", "max")]:
@@ -67,7 +71,6 @@ def corner(f, series, vin, pf, uf):
         metrics[f"sw{n}low"] = f"min v({sw}) from=300u to=600u"
         metrics[f"sw{n}high"] = f"max v({sw}) from=300u to=600u"
         metrics[f"peak{n}"] = f"max i(L{n}) from=200u to=899u"
-    deck = _deck(f, series, vin, pf, uf)
     step = 60
     try:
         r = _simulate(deck, metrics)
@@ -92,7 +95,7 @@ def corner(f, series, vin, pf, uf):
 
 
 def study(fields, topology, pf=39, uf="1"):
-    if (pf, uf) not in [(39, "1"), (1000, "1"), (1500, "4.7")]:
+    if (pf, uf) not in [(39, "1"), (1000, "1"), (1500, "4.7"), (2200, "4.7")]:
         raise ValueError("UNSUPPORTED_PARTS")
     data = solve(fields, topology)
     c = data["candidates"][0]

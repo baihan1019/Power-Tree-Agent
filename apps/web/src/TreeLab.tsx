@@ -118,7 +118,7 @@ function VoltageLab(){
  <p role="status">{busy?"处理中，请保持页面打开…":msg||"仅作初筛，未验证偏压、温升和环路。"}</p>
  </details>
 }
-type JointReport={ticket:string;selected:string|null;trials:{cffPF:number;c8UF:string;passed:boolean;corners:{vin:string;stepNs:number;errors:string[];metrics:Record<string,number>}[]}[]};
+type JointReport={ticket:string;selected:string|null;trials:{group:string;marginMV:number;cffPF:number;c8UF:string;passed:boolean;corners:{vin:string;stepNs:number;errors:string[];metrics:Record<string,number>}[]}[]};
 function JointPanel({report}:{report:JointReport}){
  const {ticket:_,...publicReport}=report;
  function save(){
@@ -128,13 +128,13 @@ function JointPanel({report}:{report:JointReport}){
  }
  return <div className="treeTable">
  <p>三路同时从 20% 升至满载再回落。表内为各输入工况的最低至最高电压。Buck 为 PWM 行为模型，LDO 与 Boost 使用 TI 模型。</p>
- <table><thead><tr><th>C4/C6 各</th><th>C8</th><th>输入</th><th>5 V</th><th>3.3 V</th><th>12 V</th><th>初筛</th></tr></thead>
+ <table><thead><tr><th>C4/C6 各</th><th>C8</th><th>输入</th><th>5 V</th><th>3.3 V</th><th>12 V</th><th>初筛</th><th>5 V 组内最小余量</th></tr></thead>
  <tbody>{report.trials.map(t=>t.corners.map(x=><tr key={t.cffPF+"-"+x.vin} className={x.errors.length?"":"onNet"}>
  <td>{t.cffPF} pF</td><td>{t.c8UF} µF</td><td>{x.vin} V</td>
  {["v5","v33","out"].map(k=><td key={k}>{x.metrics[k+"low"].toFixed(3)}–{x.metrics[k+"high"].toFixed(3)}</td>)}
- <td>{x.errors.join(", ")||"通过"}</td></tr>))}</tbody></table>
+ <td>{x.errors.join(", ")||"通过"}</td><td>{t.marginMV.toFixed(2)} mV {report.selected===t.group?"· 选中":""}</td></tr>))}</tbody></table>
  <button onClick={save}>下载联合仿真记录</button>
- {report.selected?"全工况通过，导出使用最后一组参数。下方接线图与物料表保留原始候选。":"存在超限，已阻止修正稿导出。"}
+ {report.selected?"负载阶跃通过，5 V 双侧余量至少 40 mV。导出使用选中组。下方接线图与物料表保留原始候选。":"存在超限或余量不足 40 mV，已阻止修正稿导出。"}
  </div>
 }
 export function TreeLab(){

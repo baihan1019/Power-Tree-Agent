@@ -1,0 +1,358 @@
+{
+  "selected": "reserve",
+  "trials": [
+    {
+      "fields": {
+        "minV": "9",
+        "maxV": "16",
+        "directMA": "800",
+        "ldoMA": "120",
+        "boostMA": "20"
+      },
+      "topology": "parallel",
+      "cffPF": 39,
+      "c8UF": "1",
+      "corners": [
+        {
+          "vin": "9",
+          "stepNs": 60,
+          "metrics": {
+            "v5low": 4.525165,
+            "v5high": 5.208853,
+            "v5end": 5.065346,
+            "v33low": 3.301478,
+            "v33high": 3.322407,
+            "v33end": 3.313889,
+            "outlow": 11.9545,
+            "outhigh": 11.96825,
+            "outend": 11.96773,
+            "sw1low": -8.797295e-07,
+            "sw1high": 9.002709,
+            "peak1": 1.156493,
+            "sw2low": -0.02255641,
+            "sw2high": 12.45393,
+            "peak2": 0.4435745
+          },
+          "errors": [
+            "v5"
+          ]
+        },
+        {
+          "vin": "12.5",
+          "stepNs": 60,
+          "metrics": {
+            "v5low": 4.520433,
+            "v5high": 5.207749,
+            "v5end": 5.060332,
+            "v33low": 3.30148,
+            "v33high": 3.32244,
+            "v33end": 3.313864,
+            "outlow": 11.9545,
+            "outhigh": 11.96827,
+            "outend": 11.96758,
+            "sw1low": -9.490375e-07,
+            "sw1high": 12.5,
+            "peak1": 1.175831,
+            "sw2low": -0.02193198,
+            "sw2high": 12.44382,
+            "peak2": 0.4438988
+          },
+          "errors": [
+            "v5"
+          ]
+        },
+        {
+          "vin": "16",
+          "stepNs": 60,
+          "metrics": {
+            "v5low": 4.513091,
+            "v5high": 5.206328,
+            "v5end": 5.056163,
+            "v33low": 3.301466,
+            "v33high": 3.322439,
+            "v33end": 3.313896,
+            "outlow": 11.95449,
+            "outhigh": 11.96819,
+            "outend": 11.9663,
+            "sw1low": -9.991774e-07,
+            "sw1high": 16.00068,
+            "peak1": 1.183418,
+            "sw2low": -0.02245378,
+            "sw2high": 12.44419,
+            "peak2": 0.4436633
+          },
+          "errors": [
+            "v5"
+          ]
+        }
+      ],
+      "passed": false,
+      "productionReady": false,
+      "model": "PWM surrogate + TI TLV75533P + TI TPS61040",
+      "group": "base",
+      "marginMV": -236.909
+    },
+    {
+      "fields": {
+        "minV": "9",
+        "maxV": "16",
+        "directMA": "800",
+        "ldoMA": "120",
+        "boostMA": "20"
+      },
+      "topology": "parallel",
+      "cffPF": 1000,
+      "c8UF": "1",
+      "corners": [
+        {
+          "vin": "9",
+          "stepNs": 60,
+          "metrics": {
+            "v5low": 4.742327,
+            "v5high": 5.029622,
+            "v5end": 5.026754,
+            "v33low": 3.301523,
+            "v33high": 3.322249,
+            "v33end": 3.314002,
+            "outlow": 11.95458,
+            "outhigh": 11.96778,
+            "outend": 11.96423,
+            "sw1low": -9.779948e-07,
+            "sw1high": 9.001281,
+            "peak1": 1.180503,
+            "sw2low": -0.02255532,
+            "sw2high": 12.45107,
+            "peak2": 0.4425778
+          },
+          "errors": [
+            "v5"
+          ]
+        },
+        {
+          "vin": "12.5",
+          "stepNs": 60,
+          "metrics": {
+            "v5low": 4.739407,
+            "v5high": 5.029333,
+            "v5end": 5.02606,
+            "v33low": 3.301508,
+            "v33high": 3.322259,
+            "v33end": 3.314013,
+            "outlow": 11.95458,
+            "outhigh": 11.96779,
+            "outend": 11.96389,
+            "sw1low": -8.873171e-07,
+            "sw1high": 12.5,
+            "peak1": 1.198799,
+            "sw2low": -0.02229252,
+            "sw2high": 12.44508,
+            "peak2": 0.4425591
+          },
+          "errors": [
+            "v5"
+          ]
+        },
+        {
+          "vin": "16",
+          "stepNs": 60,
+          "metrics": {
+            "v5low": 4.735771,
+            "v5high": 5.024853,
+            "v5end": 5.022495,
+            "v33low": 3.301527,
+            "v33high": 3.322256,
+            "v33end": 3.314004,
+            "outlow": 11.95457,
+            "outhigh": 11.96783,
+            "outend": 11.96373,
+            "sw1low": -8.372018e-07,
+            "sw1high": 16.00222,
+            "peak1": 1.205701,
+            "sw2low": -0.02224534,
+            "sw2high": 12.44989,
+            "peak2": 0.4431402
+          },
+          "errors": [
+            "v5"
+          ]
+        }
+      ],
+      "passed": false,
+      "productionReady": false,
+      "model": "PWM surrogate + TI TLV75533P + TI TPS61040",
+      "group": "feedforward",
+      "marginMV": -14.229
+    },
+    {
+      "fields": {
+        "minV": "9",
+        "maxV": "16",
+        "directMA": "800",
+        "ldoMA": "120",
+        "boostMA": "20"
+      },
+      "topology": "parallel",
+      "cffPF": 1500,
+      "c8UF": "4.7",
+      "corners": [
+        {
+          "vin": "9",
+          "stepNs": 60,
+          "metrics": {
+            "v5low": 4.771843,
+            "v5high": 5.009512,
+            "v5end": 5.00509,
+            "v33low": 3.301515,
+            "v33high": 3.322202,
+            "v33end": 3.314048,
+            "outlow": 11.95459,
+            "outhigh": 11.96783,
+            "outend": 11.95638,
+            "sw1low": -1.000563e-06,
+            "sw1high": 9.000413,
+            "peak1": 1.25313,
+            "sw2low": -0.02229759,
+            "sw2high": 12.47787,
+            "peak2": 0.4433836
+          },
+          "errors": []
+        },
+        {
+          "vin": "12.5",
+          "stepNs": 60,
+          "metrics": {
+            "v5low": 4.768494,
+            "v5high": 5.005504,
+            "v5end": 5.000564,
+            "v33low": 3.301496,
+            "v33high": 3.322206,
+            "v33end": 3.313977,
+            "outlow": 11.95459,
+            "outhigh": 11.9679,
+            "outend": 11.9662,
+            "sw1low": -8.644811e-07,
+            "sw1high": 12.51547,
+            "peak1": 1.273582,
+            "sw2low": -0.02248232,
+            "sw2high": 12.4555,
+            "peak2": 0.4442475
+          },
+          "errors": []
+        },
+        {
+          "vin": "16",
+          "stepNs": 30,
+          "metrics": {
+            "v5low": 4.767467,
+            "v5high": 5.004515,
+            "v5end": 4.999083,
+            "v33low": 3.301504,
+            "v33high": 3.322209,
+            "v33end": 3.313985,
+            "outlow": 11.9546,
+            "outhigh": 11.96776,
+            "outend": 11.96647,
+            "sw1low": -9.855873e-07,
+            "sw1high": 16.0,
+            "peak1": 1.282836,
+            "sw2low": -0.02238971,
+            "sw2high": 12.45274,
+            "peak2": 0.4428463
+          },
+          "errors": []
+        }
+      ],
+      "passed": true,
+      "productionReady": false,
+      "model": "PWM surrogate + TI TLV75533P + TI TPS61040",
+      "group": "coupled",
+      "marginMV": 17.467
+    },
+    {
+      "fields": {
+        "minV": "9",
+        "maxV": "16",
+        "directMA": "800",
+        "ldoMA": "120",
+        "boostMA": "20"
+      },
+      "topology": "parallel",
+      "cffPF": 2200,
+      "c8UF": "4.7",
+      "corners": [
+        {
+          "vin": "9",
+          "stepNs": 60,
+          "metrics": {
+            "v5low": 4.806385,
+            "v5high": 4.998635,
+            "v5end": 4.991663,
+            "v33low": 3.301527,
+            "v33high": 3.32226,
+            "v33end": 3.314031,
+            "outlow": 11.95461,
+            "outhigh": 11.96774,
+            "outend": 11.95723,
+            "sw1low": -9.894986e-07,
+            "sw1high": 9.002552,
+            "peak1": 1.310942,
+            "sw2low": -0.03396051,
+            "sw2high": 12.44156,
+            "peak2": 0.4427434
+          },
+          "errors": []
+        },
+        {
+          "vin": "12.5",
+          "stepNs": 60,
+          "metrics": {
+            "v5low": 4.803658,
+            "v5high": 4.996083,
+            "v5end": 4.990206,
+            "v33low": 3.301525,
+            "v33high": 3.322261,
+            "v33end": 3.314036,
+            "outlow": 11.95461,
+            "outhigh": 11.96778,
+            "outend": 11.95777,
+            "sw1low": -8.481251e-07,
+            "sw1high": 12.50034,
+            "peak1": 1.326043,
+            "sw2low": -0.1586851,
+            "sw2high": 12.45136,
+            "peak2": 0.4428682
+          },
+          "errors": []
+        },
+        {
+          "vin": "16",
+          "stepNs": 60,
+          "metrics": {
+            "v5low": 4.800323,
+            "v5high": 4.99427,
+            "v5end": 4.988049,
+            "v33low": 3.301503,
+            "v33high": 3.322255,
+            "v33end": 3.314029,
+            "outlow": 11.95461,
+            "outhigh": 11.96773,
+            "outend": 11.95688,
+            "sw1low": -9.726165e-07,
+            "sw1high": 16.00004,
+            "peak1": 1.345279,
+            "sw2low": -0.02255832,
+            "sw2high": 12.45305,
+            "peak2": 0.4430853
+          },
+          "errors": []
+        }
+      ],
+      "passed": true,
+      "productionReady": false,
+      "model": "PWM surrogate + TI TLV75533P + TI TPS61040",
+      "group": "reserve",
+      "marginMV": 50.323
+    }
+  ],
+  "productionReady": false
+}
