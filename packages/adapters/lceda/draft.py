@@ -153,7 +153,7 @@ for (const item of parts){
  ensure(d.libraryUuid===library && d.name===(item.device||item.mpn) &&
    d.otherProperty?.['Manufacturer Part']===item.mpn && d.otherProperty?.['Supplier Part']===item.code,'identity '+item.ref);
  const g=await eda.lib_Symbol.getGeometry(d.symbol.uuid,d.symbol.libraryUuid);
- ensure(g?.pins.length===(item.ref==='U1'?6:['U2','U3'].includes(item.ref)?5:2),'symbol '+item.ref);
+ ensure(g?.pins.length===(item.ref==='U4'?9:item.ref==='J1'?3:item.ref==='U1'?6:['U2','U3'].includes(item.ref)?5:2),'symbol '+item.ref);
  resolved.push(item);
 }
 const points={},ids={};
@@ -271,6 +271,18 @@ def _deliver(project, work, result, geometry):
         if path.is_file():
             files[path.relative_to(project.parent).as_posix()] = path.read_bytes()
     require(f"{project.name}/{project.name}.eprj3" in files, "MANIFEST")
+    if "protection" in sheet:
+        from packages.circuit_ir.protected import bom_csv
+
+        files["BOM.csv"] = bom_csv(sheet).encode("utf-8-sig")
+        files["review.json"] = json.dumps(
+            {
+                "audit": report,
+                "design": sheet["protection"],
+                "externalEnable": "J1.3 at 2 ms; external sequencer required",
+            },
+            indent=2,
+        ).encode()
     with ZipFile(bundle, "x", compression=ZIP_DEFLATED) as archive:
         for name, data in files.items():
             archive.writestr(name, data)

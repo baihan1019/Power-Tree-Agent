@@ -39,6 +39,10 @@ ALIASES = {
 
 
 def tree(fields, topology, joint_group=None):
+    if joint_group == "protected":
+        from .protected import protected
+
+        return protected(fields, topology)
     data = solve(fields, topology)
     candidate = data["candidates"][0]
     if candidate["errors"] or candidate["warnings"]:
@@ -215,7 +219,8 @@ def routes(sheet, points):
             ref = key.split(".")[0]
             if ref not in POSITIONS or net == "NC" or key in routed:
                 continue
-            cx, cy = POSITIONS[ref]
+            part = next(item for item in sheet["parts"] if item["ref"] == ref)
+            cx, cy = part["x"], part["y"]
             x, y = points[key]
             if ref.startswith("U"):
                 if x == cx:
@@ -230,4 +235,8 @@ def routes(sheet, points):
             if any(t % 5 for t in end):
                 raise ValueError("OFF_GRID")
             wires.append({"name": net, "line": [[x, y], end]})
+    if "protection" in sheet:
+        from .protected import extra_routes
+
+        wires.extend(extra_routes(sheet, points))
     return wires

@@ -1,0 +1,667 @@
+{
+  "proposal": {
+    "bank": {
+      "code": "C2932477",
+      "mpn": "CL32A476KOJNNNE",
+      "source": "https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do",
+      "count": 6,
+      "nominalUF": 282,
+      "ratedV": 16,
+      "tolerancePct": 10,
+      "lowUF": 143.655685,
+      "typicalUF": 165.877922,
+      "highUF": 189.658016,
+      "chargeEnvelopeUF": 315.221952,
+      "typicalCurveOnly": true
+    },
+    "trimOhm": 3790.8394781622233,
+    "trimCode": "C23040",
+    "eachPF": 3300,
+    "eachCode": "C190576",
+    "minPM": 50.65077782130184,
+    "minGM": 25.28178252918364,
+    "minHz": 6112.694791265133,
+    "loopPassed": true,
+    "shuntCode": "C23225",
+    "shuntOhm": 66500
+  },
+  "screen": [
+    {
+      "bank": {
+        "code": "C2932477",
+        "mpn": "CL32A476KOJNNNE",
+        "source": "https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do",
+        "count": 4,
+        "nominalUF": 188,
+        "ratedV": 16,
+        "tolerancePct": 10,
+        "lowUF": 95.770457,
+        "typicalUF": 110.585282,
+        "highUF": 126.438678,
+        "chargeEnvelopeUF": 210.147968,
+        "typicalCurveOnly": true
+      },
+      "trimOhm": 3790.8394781622233,
+      "trimCode": "C23040",
+      "eachPF": 680,
+      "eachCode": "C327426",
+      "minPM": 78.58810077172623,
+      "minGM": 23.31474889327776,
+      "minHz": 5466.014794256887,
+      "loopPassed": true
+    },
+    {
+      "bank": {
+        "code": "C2932477",
+        "mpn": "CL32A476KOJNNNE",
+        "source": "https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do",
+        "count": 4,
+        "nominalUF": 188,
+        "ratedV": 16,
+        "tolerancePct": 10,
+        "lowUF": 95.770457,
+        "typicalUF": 110.585282,
+        "highUF": 126.438678,
+        "chargeEnvelopeUF": 210.147968,
+        "typicalCurveOnly": true
+      },
+      "trimOhm": 3790.8394781622233,
+      "trimCode": "C23040",
+      "eachPF": 1000,
+      "eachCode": "C1636",
+      "minPM": 62.466039414524836,
+      "minGM": 21.657737601886836,
+      "minHz": 6678.093983038781,
+      "loopPassed": true
+    },
+    {
+      "bank": {
+        "code": "C2932477",
+        "mpn": "CL32A476KOJNNNE",
+        "source": "https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do",
+        "count": 4,
+        "nominalUF": 188,
+        "ratedV": 16,
+        "tolerancePct": 10,
+        "lowUF": 95.770457,
+        "typicalUF": 110.585282,
+        "highUF": 126.438678,
+        "chargeEnvelopeUF": 210.147968,
+        "typicalCurveOnly": true
+      },
+      "trimOhm": 3790.8394781622233,
+      "trimCode": "C23040",
+      "eachPF": 1500,
+      "eachCode": "C880279",
+      "minPM": 51.023264147732746,
+      "minGM": 20.25336836123634,
+      "minHz": 7348.031584093492,
+      "loopPassed": true
+    },
+    {
+      "bank": {
+        "code": "C2932477",
+        "mpn": "CL32A476KOJNNNE",
+        "source": "https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do",
+        "count": 4,
+        "nominalUF": 188,
+        "ratedV": 16,
+        "tolerancePct": 10,
+        "lowUF": 95.770457,
+        "typicalUF": 110.585282,
+        "highUF": 126.438678,
+        "chargeEnvelopeUF": 210.147968,
+        "typicalCurveOnly": true
+      },
+      "trimOhm": 3790.8394781622233,
+      "trimCode": "C23040",
+      "eachPF": 2200,
+      "eachCode": "C2991172",
+      "minPM": 43.89884305526931,
+      "minGM": 19.223232469378807,
+      "minHz": 7649.537672220904,
+      "loopPassed": false
+    },
+    {
+      "bank": {
+        "code": "C2932477",
+        "mpn": "CL32A476KOJNNNE",
+        "source": "https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do",
+        "count": 4,
+        "nominalUF": 188,
+        "ratedV": 16,
+        "tolerancePct": 10,
+        "lowUF": 95.770457,
+        "typicalUF": 110.585282,
+        "highUF": 126.438678,
+        "chargeEnvelopeUF": 210.147968,
+        "typicalCurveOnly": true
+      },
+      "trimOhm": 3790.8394781622233,
+      "trimCode": "C23040",
+      "eachPF": 3300,
+      "eachCode": "C190576",
+      "minPM": 38.92679616560413,
+      "minGM": 18.40414877472219,
+      "minHz": 7797.731706644779,
+      "loopPassed": false
+    },
+    {
+      "bank": {
+        "code": "C2932477",
+        "mpn": "CL32A476KOJNNNE",
+        "source": "https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do",
+        "count": 5,
+        "nominalUF": 235,
+        "ratedV": 16,
+        "tolerancePct": 10,
+        "lowUF": 119.713071,
+        "typicalUF": 138.231602,
+        "highUF": 158.048347,
+        "chargeEnvelopeUF": 262.68496,
+        "typicalCurveOnly": true
+      },
+      "trimOhm": 3790.8394781622233,
+      "trimCode": "C23040",
+      "eachPF": 680,
+      "eachCode": "C327426",
+      "minPM": 91.22847006756801,
+      "minGM": 26.61045837947472,
+      "minHz": 4158.323395408755,
+      "loopPassed": true
+    },
+    {
+      "bank": {
+        "code": "C2932477",
+        "mpn": "CL32A476KOJNNNE",
+        "source": "https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do",
+        "count": 5,
+        "nominalUF": 235,
+        "ratedV": 16,
+        "tolerancePct": 10,
+        "lowUF": 119.713071,
+        "typicalUF": 138.231602,
+        "highUF": 158.048347,
+        "chargeEnvelopeUF": 262.68496,
+        "typicalCurveOnly": true
+      },
+      "trimOhm": 3790.8394781622233,
+      "trimCode": "C23040",
+      "eachPF": 1000,
+      "eachCode": "C1636",
+      "minPM": 72.4622502806715,
+      "minGM": 25.031410697397696,
+      "minHz": 5530.685864732884,
+      "loopPassed": true
+    },
+    {
+      "bank": {
+        "code": "C2932477",
+        "mpn": "CL32A476KOJNNNE",
+        "source": "https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do",
+        "count": 5,
+        "nominalUF": 235,
+        "ratedV": 16,
+        "tolerancePct": 10,
+        "lowUF": 119.713071,
+        "typicalUF": 138.231602,
+        "highUF": 158.048347,
+        "chargeEnvelopeUF": 262.68496,
+        "typicalCurveOnly": true
+      },
+      "trimOhm": 3790.8394781622233,
+      "trimCode": "C23040",
+      "eachPF": 1500,
+      "eachCode": "C880279",
+      "minPM": 59.145745724522314,
+      "minGM": 23.68524269118731,
+      "minHz": 6312.959669634254,
+      "loopPassed": true
+    },
+    {
+      "bank": {
+        "code": "C2932477",
+        "mpn": "CL32A476KOJNNNE",
+        "source": "https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do",
+        "count": 5,
+        "nominalUF": 235,
+        "ratedV": 16,
+        "tolerancePct": 10,
+        "lowUF": 119.713071,
+        "typicalUF": 138.231602,
+        "highUF": 158.048347,
+        "chargeEnvelopeUF": 262.68496,
+        "typicalCurveOnly": true
+      },
+      "trimOhm": 3790.8394781622233,
+      "trimCode": "C23040",
+      "eachPF": 2200,
+      "eachCode": "C2991172",
+      "minPM": 50.90433844238939,
+      "minGM": 22.693334004017995,
+      "minHz": 6666.728842261417,
+      "loopPassed": true
+    },
+    {
+      "bank": {
+        "code": "C2932477",
+        "mpn": "CL32A476KOJNNNE",
+        "source": "https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do",
+        "count": 5,
+        "nominalUF": 235,
+        "ratedV": 16,
+        "tolerancePct": 10,
+        "lowUF": 119.713071,
+        "typicalUF": 138.231602,
+        "highUF": 158.048347,
+        "chargeEnvelopeUF": 262.68496,
+        "typicalCurveOnly": true
+      },
+      "trimOhm": 3790.8394781622233,
+      "trimCode": "C23040",
+      "eachPF": 3300,
+      "eachCode": "C190576",
+      "minPM": 45.18067037091702,
+      "minGM": 21.901959646093136,
+      "minHz": 6840.642404596188,
+      "loopPassed": true
+    },
+    {
+      "bank": {
+        "code": "C2932477",
+        "mpn": "CL32A476KOJNNNE",
+        "source": "https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do",
+        "count": 6,
+        "nominalUF": 282,
+        "ratedV": 16,
+        "tolerancePct": 10,
+        "lowUF": 143.655685,
+        "typicalUF": 165.877922,
+        "highUF": 189.658016,
+        "chargeEnvelopeUF": 315.221952,
+        "typicalCurveOnly": true
+      },
+      "trimOhm": 3790.8394781622233,
+      "trimCode": "C23040",
+      "eachPF": 680,
+      "eachCode": "C327426",
+      "minPM": 103.17067605312964,
+      "minGM": 29.625567540010486,
+      "minHz": 3081.4033853692895,
+      "loopPassed": true
+    },
+    {
+      "bank": {
+        "code": "C2932477",
+        "mpn": "CL32A476KOJNNNE",
+        "source": "https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do",
+        "count": 6,
+        "nominalUF": 282,
+        "ratedV": 16,
+        "tolerancePct": 10,
+        "lowUF": 143.655685,
+        "typicalUF": 165.877922,
+        "highUF": 189.658016,
+        "chargeEnvelopeUF": 315.221952,
+        "typicalCurveOnly": true
+      },
+      "trimOhm": 3790.8394781622233,
+      "trimCode": "C23040",
+      "eachPF": 1000,
+      "eachCode": "C1636",
+      "minPM": 81.73029703682393,
+      "minGM": 28.18136572927946,
+      "minHz": 4602.936165941554,
+      "loopPassed": true
+    },
+    {
+      "bank": {
+        "code": "C2932477",
+        "mpn": "CL32A476KOJNNNE",
+        "source": "https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do",
+        "count": 6,
+        "nominalUF": 282,
+        "ratedV": 16,
+        "tolerancePct": 10,
+        "lowUF": 143.655685,
+        "typicalUF": 165.877922,
+        "highUF": 189.658016,
+        "chargeEnvelopeUF": 315.221952,
+        "typicalCurveOnly": true
+      },
+      "trimOhm": 3790.8394781622233,
+      "trimCode": "C23040",
+      "eachPF": 1500,
+      "eachCode": "C880279",
+      "minPM": 66.48180657019964,
+      "minGM": 26.940255495797764,
+      "minHz": 5504.38934458347,
+      "loopPassed": true
+    },
+    {
+      "bank": {
+        "code": "C2932477",
+        "mpn": "CL32A476KOJNNNE",
+        "source": "https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do",
+        "count": 6,
+        "nominalUF": 282,
+        "ratedV": 16,
+        "tolerancePct": 10,
+        "lowUF": 143.655685,
+        "typicalUF": 165.877922,
+        "highUF": 189.658016,
+        "chargeEnvelopeUF": 315.221952,
+        "typicalCurveOnly": true
+      },
+      "trimOhm": 3790.8394781622233,
+      "trimCode": "C23040",
+      "eachPF": 2200,
+      "eachCode": "C2991172",
+      "minPM": 57.11726950635858,
+      "minGM": 26.01981239757974,
+      "minHz": 5912.441864468147,
+      "loopPassed": true
+    },
+    {
+      "bank": {
+        "code": "C2932477",
+        "mpn": "CL32A476KOJNNNE",
+        "source": "https://product.samsungsem.com/mlcc/CL32A476KOJNNN.do",
+        "count": 6,
+        "nominalUF": 282,
+        "ratedV": 16,
+        "tolerancePct": 10,
+        "lowUF": 143.655685,
+        "typicalUF": 165.877922,
+        "highUF": 189.658016,
+        "chargeEnvelopeUF": 315.221952,
+        "typicalCurveOnly": true
+      },
+      "trimOhm": 3790.8394781622233,
+      "trimCode": "C23040",
+      "eachPF": 3300,
+      "eachCode": "C190576",
+      "minPM": 50.65077782130184,
+      "minGM": 25.28178252918364,
+      "minHz": 6112.694791265133,
+      "loopPassed": true
+    }
+  ],
+  "productionReady": false,
+  "model": "parallel PWM linearized",
+  "checked": {
+    "staticEnvelope": [
+      "4.879623573088759720623599231",
+      "5.149887806209977149015233590"
+    ],
+    "boostByUH": {
+      "17.6": {
+        "inputA": "0.06315789473684210526315789474",
+        "mode": "PFM",
+        "errors": [],
+        "corners": [
+          {
+            "vinV": "4.75",
+            "pfmBoundaryHz": "465875.2705627705627705627706",
+            "estimatedPulseHz": "140074.2115027829313543599258",
+            "estimatedMaxA": "0.05541666666666666666666666667"
+          },
+          {
+            "vinV": "5.25",
+            "pfmBoundaryHz": "479403.4090909090909090909091",
+            "estimatedPulseHz": "130797.7736549165120593692022",
+            "estimatedMaxA": "0.06125"
+          }
+        ],
+        "diodeReverseMinV": "12",
+        "diodePeakFloorA": "0.45",
+        "turnOnUs": "1.667368421052631578947368421",
+        "nominalFeedbackV": "11.95473913043478260869565217",
+        "peakVerified": false,
+        "device": "TPS61040DBVR"
+      },
+      "22": {
+        "inputA": "0.06315789473684210526315789474",
+        "mode": "PFM",
+        "errors": [],
+        "corners": [
+          {
+            "vinV": "4.75",
+            "pfmBoundaryHz": "372700.2164502164502164502165",
+            "estimatedPulseHz": "112059.3692022263450834879406",
+            "estimatedMaxA": "0.05541666666666666666666666668"
+          },
+          {
+            "vinV": "5.25",
+            "pfmBoundaryHz": "383522.7272727272727272727273",
+            "estimatedPulseHz": "104638.2189239332096474953618",
+            "estimatedMaxA": "0.06125000000000000000000000001"
+          }
+        ],
+        "diodeReverseMinV": "12",
+        "diodePeakFloorA": "0.45",
+        "turnOnUs": "2.084210526315789473684210526",
+        "nominalFeedbackV": "11.95473913043478260869565217",
+        "peakVerified": false,
+        "device": "TPS61040DBVR"
+      },
+      "26.4": {
+        "inputA": "0.06315789473684210526315789474",
+        "mode": "PFM",
+        "errors": [],
+        "corners": [
+          {
+            "vinV": "4.75",
+            "pfmBoundaryHz": "310583.5137085137085137085137",
+            "estimatedPulseHz": "93382.80766852195423623995053",
+            "estimatedMaxA": "0.05541666666666666666666666666"
+          },
+          {
+            "vinV": "5.25",
+            "pfmBoundaryHz": "319602.2727272727272727272727",
+            "estimatedPulseHz": "87198.51576994434137291280148",
+            "estimatedMaxA": "0.06124999999999999999999999999"
+          }
+        ],
+        "diodeReverseMinV": "12",
+        "diodePeakFloorA": "0.45",
+        "turnOnUs": "2.501052631578947368421052632",
+        "nominalFeedbackV": "11.95473913043478260869565217",
+        "peakVerified": false,
+        "device": "TPS61040DBVR"
+      }
+    },
+    "productionReady": false
+  },
+  "requiredUF": "142.3748721649484536082474227",
+  "fields": {
+    "minV": "9",
+    "maxV": "16",
+    "directMA": "800",
+    "ldoMA": "120",
+    "boostMA": "20"
+  },
+  "topology": "parallel",
+  "simulation": "NOT_RUN",
+  "runs": [
+    {
+      "vin": "9",
+      "stepNs": 60,
+      "metrics": {
+        "v5low": 4.768708,
+        "v5high": 4.960222,
+        "v5end": 4.892499,
+        "v33low": 3.302038,
+        "v33high": 3.32162,
+        "v33end": 3.313928,
+        "outlow": 11.84667,
+        "outhigh": 11.87315,
+        "outend": 11.85956,
+        "sw1low": -9.053158e-07,
+        "sw1high": 9.012543,
+        "peak1": 1.098112,
+        "sw2low": -0.9103488,
+        "sw2high": 12.22376,
+        "peak2": 0.4243058,
+        "snrms": 0.0212921,
+        "snmin": -0.2054766,
+        "snmax": 0.4240491,
+        "snWattsBound": 0.0100735152679502
+      },
+      "errors": [],
+      "marginMV": 18.70800000000017,
+      "side": -1
+    },
+    {
+      "vin": "16",
+      "stepNs": 60,
+      "metrics": {
+        "v5low": 4.761828,
+        "v5high": 4.954016,
+        "v5end": 4.886582,
+        "v33low": 3.302038,
+        "v33high": 3.321623,
+        "v33end": 3.31393,
+        "outlow": 11.84667,
+        "outhigh": 11.8732,
+        "outend": 11.85867,
+        "sw1low": -9.475976e-07,
+        "sw1high": 16.02133,
+        "peak1": 1.129212,
+        "sw2low": -0.958317,
+        "sw2high": 12.22379,
+        "peak2": 0.4241203,
+        "snrms": 0.0212874,
+        "snmin": -0.2052228,
+        "snmax": 0.4238617,
+        "snWattsBound": 0.0100690685204472
+      },
+      "errors": [],
+      "marginMV": 11.828000000000394,
+      "side": -1
+    },
+    {
+      "vin": "9",
+      "stepNs": 60,
+      "metrics": {
+        "v5low": 4.922585,
+        "v5high": 5.069161,
+        "v5end": 5.069194,
+        "v33low": 3.302276,
+        "v33high": 3.321633,
+        "v33end": 3.314033,
+        "outlow": 12.06059,
+        "outhigh": 12.08652,
+        "outend": 12.07945,
+        "sw1low": -9.524094e-07,
+        "sw1high": 9.0,
+        "peak1": 1.108228,
+        "sw2low": -0.9780538,
+        "sw2high": 12.43732,
+        "peak2": 0.4160964,
+        "snrms": 0.0186644,
+        "snmin": -0.207229,
+        "snmax": 0.4158866,
+        "snWattsBound": 0.0077405553639392005
+      },
+      "errors": [],
+      "marginMV": 172.58499999999975,
+      "side": 1
+    },
+    {
+      "vin": "16",
+      "stepNs": 60,
+      "metrics": {
+        "v5low": 4.917233,
+        "v5high": 5.063592,
+        "v5end": 5.063264,
+        "v33low": 3.302269,
+        "v33high": 3.321631,
+        "v33end": 3.314029,
+        "outlow": 12.06058,
+        "outhigh": 12.08662,
+        "outend": 12.07917,
+        "sw1low": -9.993774e-07,
+        "sw1high": 16.0,
+        "peak1": 1.1369,
+        "sw2low": -1.012209,
+        "sw2high": 12.43725,
+        "peak2": 0.4165161,
+        "snrms": 0.0186648,
+        "snmin": -0.2069561,
+        "snmax": 0.4163229,
+        "snWattsBound": 0.007740887145868798
+      },
+      "errors": [],
+      "marginMV": 167.2330000000004,
+      "side": 1
+    }
+  ],
+  "refined": [
+    {
+      "vin": "16",
+      "stepNs": 25,
+      "metrics": {
+        "v5low": 4.76182,
+        "v5high": 4.955794,
+        "v5end": 4.886032,
+        "v33low": 3.302039,
+        "v33high": 3.321619,
+        "v33end": 3.313928,
+        "outlow": 11.84668,
+        "outhigh": 11.87309,
+        "outend": 11.85918,
+        "sw1low": -9.896879e-07,
+        "sw1high": 16.0,
+        "peak1": 1.12789,
+        "sw2low": -0.9794103,
+        "sw2high": 12.2234,
+        "peak2": 0.4231989,
+        "snrms": 0.0213303,
+        "snmin": -0.2052009,
+        "snmax": 0.4229734,
+        "snWattsBound": 0.0101096933315598
+      },
+      "errors": [],
+      "side": -1,
+      "settings": "reltol=.001 itl4=120 cshunt=1e-14",
+      "retries": []
+    },
+    {
+      "vin": "16",
+      "stepNs": 12.5,
+      "metrics": {
+        "v5low": 4.76237,
+        "v5high": 4.954637,
+        "v5end": 4.887685,
+        "v33low": 3.302035,
+        "v33high": 3.321615,
+        "v33end": 3.313934,
+        "outlow": 11.84668,
+        "outhigh": 11.8731,
+        "outend": 11.85958,
+        "sw1low": -8.369519e-07,
+        "sw1high": 16.0,
+        "peak1": 1.128843,
+        "sw2low": -0.9784629,
+        "sw2high": 12.22351,
+        "peak2": 0.4231697,
+        "snrms": 0.0213174,
+        "snmin": -0.2051968,
+        "snmax": 0.4229579,
+        "snWattsBound": 0.0100974688801272
+      },
+      "errors": [],
+      "side": -1,
+      "settings": "reltol=.001 itl4=120 cshunt=0",
+      "retries": [
+        {
+          "cshunt": "1e-14",
+          "reason": "CHIP_NONCONVERGENCE"
+        }
+      ],
+      "v5DeltaMV": 1.1570000000000746
+    }
+  ],
+  "transientPassed": true
+}
