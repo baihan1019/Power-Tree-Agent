@@ -1,0 +1,170 @@
+{
+  "model": "PWM surrogate + TI TLV75533P + TI TPS61040",
+  "fields": {
+    "minV": "9",
+    "maxV": "16",
+    "directMA": "800",
+    "ldoMA": "120",
+    "boostMA": "20"
+  },
+  "group": "reserve",
+  "topology": "parallel",
+  "corners": [
+    {
+      "vin": "9",
+      "stepNs": 30,
+      "metrics": {
+        "v5low": 4.797726,
+        "v5high": 4.996155,
+        "v5end": 4.984608,
+        "v33low": 3.301469,
+        "v33high": 3.322228,
+        "v33end": 3.313963,
+        "outlow": 10.01617,
+        "outhigh": 18.06509,
+        "outend": 11.96627,
+        "sw1low": -9.809965e-07,
+        "sw1high": 9.0,
+        "peak1": 1.288695,
+        "sw2low": -0.9138359,
+        "sw2high": 18.34469,
+        "peak2": 0.4424896
+      },
+      "errors": [
+        "out"
+      ],
+      "side": 0
+    },
+    {
+      "vin": "9",
+      "stepNs": 60,
+      "metrics": {
+        "v5low": 4.704585,
+        "v5high": 4.942431,
+        "v5end": 4.886401,
+        "v33low": 3.301247,
+        "v33high": 3.322359,
+        "v33end": 3.313931,
+        "outlow": 9.911574,
+        "outhigh": 18.02284,
+        "outend": 11.85681,
+        "sw1low": -8.084847e-07,
+        "sw1high": 9.0,
+        "peak1": 1.292475,
+        "sw2low": -0.06034316,
+        "sw2high": 18.29964,
+        "peak2": 0.4528668
+      },
+      "errors": [
+        "v5",
+        "out",
+        "CURRENT"
+      ],
+      "side": -1
+    },
+    {
+      "vin": "9",
+      "stepNs": 60,
+      "metrics": {
+        "v5low": 4.86652,
+        "v5high": 5.086614,
+        "v5end": 5.083086,
+        "v33low": 3.301714,
+        "v33high": 3.322201,
+        "v33end": 3.31403,
+        "outlow": 10.11858,
+        "outhigh": 18.11583,
+        "outend": 12.07317,
+        "sw1low": -9.882524e-07,
+        "sw1high": 9.002117,
+        "peak1": 1.275777,
+        "sw2low": -0.02405184,
+        "sw2high": 18.39398,
+        "peak2": 0.4376852
+      },
+      "errors": [
+        "out"
+      ],
+      "side": 1
+    },
+    {
+      "vin": "16",
+      "stepNs": 60,
+      "metrics": {
+        "v5low": 4.79166,
+        "v5high": 4.990724,
+        "v5end": 4.97973,
+        "v33low": 3.301469,
+        "v33high": 3.322236,
+        "v33end": 3.313966,
+        "outlow": 10.01822,
+        "outhigh": 18.03961,
+        "outend": 11.96598,
+        "sw1low": -9.85712e-07,
+        "sw1high": 16.01759,
+        "peak1": 1.308325,
+        "sw2low": -0.02247235,
+        "sw2high": 18.31127,
+        "peak2": 0.4430032
+      },
+      "errors": [
+        "out"
+      ],
+      "side": 0
+    },
+    {
+      "vin": "16",
+      "stepNs": 60,
+      "metrics": {
+        "v5low": 4.695629,
+        "v5high": 4.937593,
+        "v5end": 4.88077,
+        "v33low": 3.301213,
+        "v33high": 3.32236,
+        "v33end": 3.313913,
+        "outlow": 9.91988,
+        "outhigh": 18.04992,
+        "outend": 11.85613,
+        "sw1low": -9.997068e-07,
+        "sw1high": 16.00403,
+        "peak1": 1.331208,
+        "sw2low": -0.02070551,
+        "sw2high": 18.27518,
+        "peak2": 0.4530463
+      },
+      "errors": [
+        "v5",
+        "out",
+        "CURRENT"
+      ],
+      "side": -1
+    },
+    {
+      "vin": "16",
+      "stepNs": 60,
+      "metrics": {
+        "v5low": 4.858384,
+        "v5high": 5.080877,
+        "v5end": 5.078655,
+        "v33low": 3.301694,
+        "v33high": 3.322213,
+        "v33end": 3.314038,
+        "outlow": 10.12497,
+        "outhigh": 18.09431,
+        "outend": 12.07193,
+        "sw1low": -9.364523e-07,
+        "sw1high": 16.00164,
+        "peak1": 1.299189,
+        "sw2low": -0.8291201,
+        "sw2high": 18.43738,
+        "peak2": 0.4374977
+      },
+      "errors": [
+        "out"
+      ],
+      "side": 1
+    }
+  ],
+  "passed": false,
+  "productionReady": false
+}

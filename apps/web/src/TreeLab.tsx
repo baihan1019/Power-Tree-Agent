@@ -133,6 +133,7 @@ function JointPanel({report}:{report:JointReport}){
  <td>{t.cffPF} pF</td><td>{t.c8UF} µF</td><td>{x.vin} V</td>
  {["v5","v33","out"].map(k=><td key={k}>{x.metrics[k+"low"].toFixed(3)}–{x.metrics[k+"high"].toFixed(3)}</td>)}
  <td>{x.errors.join(", ")||"通过"}</td><td>{t.marginMV.toFixed(2)} mV {report.selected===t.group?"· 选中":""}</td></tr>))}</tbody></table>
+ <p>仅筛选标称参数，未覆盖本次设计的容差与寄生参数。默认并联树的 2.2 nF 组合在独立寄生测试中出现 12 V 尖峰超限，工程仅供复核。</p>
  <button onClick={save}>下载联合仿真记录</button>
  {report.selected?"负载阶跃通过，5 V 双侧余量至少 40 mV。导出使用选中组。下方接线图与物料表保留原始候选。":"存在超限或余量不足 40 mV，已阻止修正稿导出。"}
  </div>
