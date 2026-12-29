@@ -18,6 +18,8 @@ POSITIONS = {
     "R4": (895, 245),
     "R5": (995, 245),
     "C11": (1095, 245),
+    "R6": (695, 95),
+    "C12": (795, 95),
 }
 ALIASES = {
     "rail_in": "VIN",
@@ -94,7 +96,7 @@ def tree(fields, topology, joint_group=None):
     ]
     if joint_group is not None:
         from packages.circuit_ir.diagnostic import digest
-        from packages.healing.joint import GROUPS
+        from packages.simulation.recipes import GROUPS, recheck
 
         if joint_group not in GROUPS:
             raise ValueError("JOINT_GROUP")
@@ -113,16 +115,51 @@ def tree(fields, topology, joint_group=None):
             changes.update(C4=cap, C6=cap)
         if uf == "4.7":
             changes["C8"] = ("C19666", "CL10A475KO8NNNC", "4.7uF")
+        if joint_group == "damped":
+            checked = recheck(req, candidate["id"] == "cascade")
+            candidate["originalBoost"] = candidate["boost"]
+            candidate["boost"] = checked["boostByUH"]["22"]
+            candidate["dampedRecheck"] = checked
+            buck = candidate["buckRecheck"]
+            candidate["baselineBuck"] = buck
+            candidate["buckRecheck"] = {
+                "parts": dict(buck["parts"]),
+                "staticEnvelope": checked["staticEnvelope"],
+                "busCeilingA": buck["busCeilingA"],
+                "status": "DRAFT",
+            }
+            cap = ("C190576", "0603CG332J500NT", "3.3nF")
+            changes.update(
+                C4=cap,
+                C6=cap,
+                L2=("C167883", "FNR4030S220MT", "22uH"),
+                R3=("C23016", "0603WAF3741T5E", "3.74kΩ"),
+            )
+            for ref, code, mpn, value, nets in [
+                ("R6", "C23345", "0603WAF220JT5E", "22Ω", ("boost_SW", "snubber")),
+                ("C12", "C1636", "0603CG102J500NT", "1nF", ("snubber", "GND")),
+            ]:
+                x, y = POSITIONS[ref]
+                sheet["parts"].append(dict(ref=ref, x=x, y=y, rotation=270))
+                candidate["bom"].append(dict(ref=ref, package="0603"))
+                changes[ref] = (code, mpn, value)
+                for i, n in enumerate(nets, 1):
+                    pin = f"{ref}.{i}"
+                    pins[pin] = "SNUB" if n == "snubber" else ALIASES[n]
+                    candidate["netlist"].setdefault(n, []).append(pin)
+            sheet["texts"].append((405, 95, "SW2 RC   22R + 1nF"))
         sheet["changedValues"] = {}
         for ref, (code, mpn, value) in changes.items():
             part = next(p for p in sheet["parts"] if p["ref"] == ref)
             part.update(code=code, mpn=mpn, device=mpn)
             row = next(p for p in candidate["bom"] if p["ref"] == ref)
             row.update(code=code, mpn=mpn, binding=digest([ref, code, mpn, value]))
+            if ref == "R3":
+                row["package"] = "0603"
             sheet["changedValues"][ref] = value
-            if ref in ("C4", "C6"):
+            if ref in ("C4", "C6", "R3"):
                 candidate["buckRecheck"]["parts"][ref] = code
-        if pf in (1500, 2200):
+        if pf in (1500, 2200, 3300):
             for wire in sheet["wires"]:
                 for pt in wire["line"]:
                     if pt[0] in (800, 900):

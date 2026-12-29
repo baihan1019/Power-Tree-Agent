@@ -216,7 +216,9 @@ def _deliver(project, work, result, geometry):
         if props["Designator"] == "R2" and sheet["kind"] == "VARIABLE_DRAFT":
             require(props["Value"] == sheet["calculation"]["label"], "DIVIDER_VALUE")
         elif props["Designator"] in NOTES:
-            require(props["Value"] == NOTES[props["Designator"]][2], "VALUE_LABEL")
+            ref = props["Designator"]
+            expected = sheet.get("changedValues", {}).get(ref, NOTES[ref][2])
+            require(props["Value"] == expected, "VALUE_LABEL")
     validate(sheet, geometry["points"])
     (page,) = project.rglob("*.esch2")
     marks = []
