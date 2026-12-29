@@ -166,3 +166,7 @@ Python 155 项通过。Ruff、契约、TypeScript、Vitest、生产构建及 Chr
 ## 0.001 精度复算
 
 增加 25 ns 和 12.5 ns 双步长、有限时重试和 2 mV 步长敏感性复核。原 88 µF 最不利点实跑差异 0.833 mV。
+
+## TPS54202 原生入口
+
+复核 SLVMBJ5C 库哈希，新增独立 PSpice 运行与输出审查。当前环境未安装 psp_cmd，保留 NOT_RUN。

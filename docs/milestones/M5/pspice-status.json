@@ -1,0 +1,11 @@
+{
+  "model": "SLVMBJ5C",
+  "sha256": "2410b7f6f64162ffe6c3ca94565396870aa55e4cafbeccd2382bc2471d933d3d",
+  "encryptedMarker": true,
+  "backend": "PSpice",
+  "simulation": "NOT_RUN",
+  "productionReady": false,
+  "bench": "12V 800mA 188uF standalone",
+  "passed": false,
+  "reason": "NO_INSTALLED_PSP_CMD"
+}

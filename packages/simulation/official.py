@@ -40,12 +40,18 @@ def verify(data):
     }
 
 
-def export():
+def library():
     with ZipFile("work/ti/slvmbj5c.zip") as z:
         info = z.getinfo("TPS54202_PSPICE_TRANS/TPS54202_TRANS.LIB")
         if info.file_size > 500000:
             raise ValueError("MODEL_SIZE")
         data = z.read(info)
+    verify(data)
+    return data
+
+
+def export():
+    data = library()
     report = verify(data)
     path = Path("outputs/TPS54202-PSpice.zip")
     path.parent.mkdir(exist_ok=True)

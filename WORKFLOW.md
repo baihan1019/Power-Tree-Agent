@@ -133,3 +133,7 @@ python -m packages.simulation.startup 复算 docs/milestones/M5/cold2200.json �
 3. 对两种阻尼组，取六组中 5 V 双侧距离最小的一组，依次收紧 RELTOL 至 0.003 和 0.0025，后者最大步长 25 ns。仅数值不收敛时允许调整迭代限制与最小电导重试，settings 记录采用值。电气超限即拒绝该组，不按求解器结果择优。24 件方案在 16 V 负偏差复核中降至 4.749885 V，触发下一轮。
 4. buffered 组增加 C13、C14，各为 C53084530，5 V 输出电容组从 44 µF 增至 88 µF。ESR 10 mΩ、ESL 1 nH 针对整个电容组，按同一偏差缩放。再次执行标称、寄生和精度复核。两种阻尼组通过后还要执行一次额定电阻负载冷启动，输入取区间内最接近 12 V 的点。
 5. 仅适用仿真草稿。网表模型不覆盖直流偏压退容、实际布线寄生、温升、独立偏差全组合及全部开机工况。TPS54202 仍使用 PWM 替代模型，扩大输出电容需另查环路稳定性和浪涌。精度探索中 RELTOL 0.001 曾出现不收敛或超时，不能宣称数值收敛已被证明。
+
+### PSpice 原生比较台架
+在项目根目录执行 python -m packages.simulation.pspice。需预先放置官方原包 work/ti/slvmbj5c.zip，并由本机授权的 Cadence 安装提供 PATH 中的 psp_cmd.exe。只在临时目录运行固定的 12 V、800 mA 电阻负载单路台架，188 µF、103.74 kΩ / 14 kΩ、6.6 nF，冷启动 8 ms。使用 psp_cmd.exe -r 和 .PRINT TRAN，检查时间连续性、启动、6 ms 后最低电压、开关活动和电感峰值。缺少运行时报告 NOT_RUN，退出失败、输出格式不符或缺样均不放行。官方模型不参与三轨 PWM 数值判定。本机仅验证了模型校验、缺失运行时分支和合成输出解析，尚未用真实 Cadence 输出确认兼容性。
+命令来源见 [Cadence 社区](https://community.cadence.com/cadence_technology_forums/pcb-design/f/pspice/59392/monte-carlo-simulation-automatically-modifies-component-tolerances)，[本机探测记录](docs/milestones/M5/pspice-status.json)。
