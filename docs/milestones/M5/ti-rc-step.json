@@ -1,0 +1,98 @@
+{
+  "native": {
+    "model": "SLVMBJ5C",
+    "sha256": "2410b7f6f64162ffe6c3ca94565396870aa55e4cafbeccd2382bc2471d933d3d",
+    "encryptedMarker": true,
+    "backend": "PSpice",
+    "simulation": "COMPLETED",
+    "productionReady": false,
+    "samples": 320002,
+    "maxV": 5.0747687,
+    "peakA": 1.2130192,
+    "switchRangeV": [
+      -0.83775762,
+      11.999914
+    ],
+    "passed": true,
+    "minAfter14msV": 4.9974387,
+    "preEnablePeakV": 2.2944089e-05,
+    "enPeakV": 2.024684,
+    "enCrossingS": 0.00582475,
+    "droopMV": 38.90934282141156,
+    "overshootMV": 38.420657178588336,
+    "marginMV": 175.2313000000001,
+    "endV": 5.0444441,
+    "benchSHA256": "4301b797c57dbbcc3ebfb02f832c9cf0acc3c8f3d43454a8244254dc0b6bf148",
+    "netlistSHA256": "03fdd54602ab24f8ad267086f518c1c7c8f48babb46a47ddb5bea1e0ef328178",
+    "bench": "12V onboard RC EN, low-C standalone",
+    "engine": "PSpice for TI 23.1.0",
+    "jobSeconds": 1001.53,
+    "options": ".OPTIONS NUMDGT=8 RELTOL=.003 ABSTOL=10n VNTOL=10u ITL4=200 METHOD=GEAR",
+    "outputSHA256": "77ccafd020b8616591e3410c238579457e4a28ae6760bc27f49d5c1dd1c8dedf",
+    "warning": "ORPSIM-16534 ITL4 may increase runtime"
+  },
+  "reference": [
+    {
+      "model": "PWM_SURROGATE",
+      "stepNs": 25,
+      "metrics": {
+        "samples": 640063,
+        "maxV": 5.0703983992,
+        "peakA": 0.98237959882,
+        "switchRangeV": [
+          -9.8951720308e-07,
+          12.0
+        ],
+        "passed": true,
+        "minAfter14msV": 4.874149621,
+        "preEnablePeakV": 0.0,
+        "enPeakV": 2.0245074386,
+        "enCrossingS": 0.005828342909,
+        "droopMV": 116.38243547704974,
+        "overshootMV": 79.86634272295046,
+        "marginMV": 124.14962099999994,
+        "endV": 5.0700903554
+      },
+      "benchSHA256": "4301b797c57dbbcc3ebfb02f832c9cf0acc3c8f3d43454a8244254dc0b6bf148",
+      "productionReady": false
+    },
+    {
+      "model": "PWM_SURROGATE",
+      "stepNs": 50,
+      "metrics": {
+        "samples": 320080,
+        "maxV": 5.0791494775,
+        "peakA": 0.97577276106,
+        "switchRangeV": [
+          -9.5601171897e-07,
+          12.0
+        ],
+        "passed": true,
+        "minAfter14msV": 4.8693243534,
+        "preEnablePeakV": 0.0,
+        "enPeakV": 2.0245074317,
+        "enCrossingS": 0.0058283501041,
+        "droopMV": 125.14542221135017,
+        "overshootMV": 84.67970188864982,
+        "marginMV": 119.3243533999997,
+        "endV": 5.0785037165
+      },
+      "benchSHA256": "4301b797c57dbbcc3ebfb02f832c9cf0acc3c8f3d43454a8244254dc0b6bf148",
+      "productionReady": false
+    }
+  ],
+  "referenceMinDeltaMV": 4.825267600000238,
+  "referenceWithin2mV": false,
+  "comparisonStepNs": 25,
+  "nativeMinusPWM": {
+    "minAfter14msV": 0.12328907900000008,
+    "maxV": 0.004370300799999782,
+    "peakA": 0.23063960117999993,
+    "droopMV": -77.47309265563817,
+    "overshootMV": -41.44568554436213,
+    "marginMV": 51.08167900000015,
+    "endV": -0.025646255399999873,
+    "enCrossingS": -3.592908999999582e-06
+  },
+  "productionReady": false
+}

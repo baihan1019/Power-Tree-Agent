@@ -198,3 +198,13 @@ python -m packages.simulation.step_bench --auto-en --export 生成本地 TPS5420
 执行 python -m packages.simulation.qualification --cascade 复算级联示例，省略 --cascade 则复算并联示例。单次冷启动可用 python -m packages.simulation.efuse 12 --cascade，输入可换成 9 或 16。使能时刻由电路阈值决定，末段电压检查窗口相对预测 EN 交越后移 6–6.99 ms，仿真同时测量实际交越并校验偏差。两个拓扑的启动结果不可混用。官方单路对照未执行时保持 NATIVE_STEP 拦截，工作台仅可生成审查稿。
 
 低负载换料复验可运行 python -m scripts.protected_browser --cascade --reduced --create，核对 680 mA 下从 6 颗 47 µF 与两颗 3.3 nF 切换到 5 颗 47 µF 与两颗 2.2 nF，工程包和工作台 BOM 须逐字节一致。这项核验不包括该负载的完整瞬态仿真。
+
+### 官方模型与替代模型的同台架对照
+
+官方台架使用 python -m packages.simulation.step_bench --auto-en。网表按 LF 规范化后计算 netlistSHA256，benchSHA256 标识加入求解器选项和节点方括号之前的基准。模型 SLVMBJ5C 按原始字节核验。不要把模型库、索引和原始输出提交到 Git。
+
+默认设置在 7.048 ms 报 ORPSIM-15138。保持电路和检查限值，以 NUMDGT=8 RELTOL=.003 ABSTOL=10n VNTOL=10u ITL4=200 METHOD=GEAR 复算。ORPSIM-16534 提醒 ITL4 可能增加耗时，首次完成用时 1001.53 s。该次放宽了数值容差，未验证更严格容差下的收敛性。50 ns 为打印间隔和最大步长，打印峰值可能漏掉更短的尖峰。
+
+31.25 Ω 基载上的附加电流在 14.2–14.21 ms 升至 640 mA，15–15.01 ms 降回零。14 ms 后最低电压和全程最高电压对 4.75–5.25 V 边界的较小余量为 175.23 mV。末值 5.04444 V。以 14.1–14.2 ms 均值为基线，加载跌落 38.91 mV，卸载过冲 38.42 mV。EN 越过 1.21 V 的时刻为 5.82475 ms。
+
+在 Python 中调用 packages.simulation.reference.simulate(25) 和 simulate(50) 生成 ngspice 替代模型记录。compare 只对齐基准台架，不能把 PWM 结果授予官方模型凭据。相比 25 ns PWM，官方模型的最低电压高约 123.29 mV，电感峰值高约 230.64 mA。PWM 的两步长最低电压差约 4.83 mV，超过 2 mV 门槛。两种模型不得互换，单路通过不解除三轨校验或实板验证要求。

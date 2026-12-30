@@ -298,3 +298,7 @@ J1 仅接 RAW 与 GND，R11、R12、C21 从受保护 VIN 驱动 U1.5。级联时
 ## 纯命令行补偿修正
 
 python -m packages.healing.ti 与工作台共用同一求解和换料函数。通过时返回 BOM，退出码区分求解失败和工程越限。已测试三种退出状态。
+
+## TPS54202 原厂模型 16 ms 实跑与 PWM 对照
+
+PSpice for TI 23.1.0 返回 JOB CONCLUDED。板载 RC 单轨基准通过，保留两颗 3300 pF。提交摘要、哈希、求解参数与 25/50 ns PWM 对照。PWM 最低电压差超过 2 mV，未认定其精度通过。
