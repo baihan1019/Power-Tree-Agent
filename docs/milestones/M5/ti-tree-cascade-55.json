@@ -1,0 +1,144 @@
+{
+  "topology": "cascade",
+  "revision": "f085edafb0282a24d1e68ea1ef3dc8f8836c3f27d4dce2fd8955f1c1e0a31b93",
+  "sheetDigest": "df9025816fb0186feeab3660cbf5685e854829277f4bcdba691fe825ea44f75a",
+  "trials": [
+    {
+      "eachPF": 3300,
+      "code": "C190576",
+      "minPM": 50.02314307398821,
+      "requiredPM": 55,
+      "result": {
+        "simulation": "NOT_RUN",
+        "reason": "PHASE_MARGIN",
+        "passed": false,
+        "productionReady": false
+      }
+    },
+    {
+      "eachPF": 2200,
+      "code": "C2991172",
+      "minPM": 56.34169774892739,
+      "result": {
+        "backend": "PSpice",
+        "model": "TI_TREE",
+        "topology": "cascade",
+        "inputV": 12,
+        "eachPF": 2200,
+        "libraries": {
+          "slvmbj5c": "2410b7f6f64162ffe6c3ca94565396870aa55e4cafbeccd2382bc2471d933d3d",
+          "slim251a": "8c5f83819975515f198e1d48bc152c2c668f57d6c2e4c1729efa87a9f22e496e",
+          "sbvm831": "965b1877f574dab28e6e0a3ee9098a75325cf104ddf7cd103fc6307c2a918d34",
+          "slvmcb4a": "59b09d939d593a8f07c4dc0d97006103acebed38b4fa8ff3be8814a813e13dee"
+        },
+        "simulation": "COMPLETED",
+        "passed": true,
+        "productionReady": false,
+        "passes": {
+          "rails": {
+            "samples": 320002,
+            "rails": {
+              "v5": {
+                "minAfter14msV": 4.9980254,
+                "maxV": 5.0804019,
+                "endV": 5.040422,
+                "marginMV": 169.5981,
+                "rise90MS": 10.80755
+              },
+              "v33": {
+                "minAfter14msV": 3.2793075,
+                "maxV": 3.3239977,
+                "endV": 3.3109155,
+                "marginMV": 141.0022999999998,
+                "rise90MS": 9.396949999999999
+              },
+              "v12": {
+                "minAfter14msV": 11.951606,
+                "maxV": 11.973483,
+                "endV": 11.972357,
+                "marginMV": 551.6060000000014,
+                "rise90MS": 9.1039
+              }
+            },
+            "peakL2A": 0.41448808,
+            "errors": [],
+            "netlistSHA256": "3de2565f5cba566aebfcc7abac30c1f2c0a82755b76b736b05e9b4bdd0eb5e05",
+            "outputSHA256": "e104065e742b7ea2cbe00aa6852d10069b023c27fdbd397c40e20e29ceb208ee",
+            "appliedLibraries": {
+              "TPS54202_TRANS.LIB": "2410b7f6f64162ffe6c3ca94565396870aa55e4cafbeccd2382bc2471d933d3d",
+              "slim251a.lib": "fb6404979d4cf521ccf9e3d7e28bc0930122672a7acda43fcf5d2931abba98fd",
+              "sbvm831.lib": "7b5284cb16d57afb7eb7a0c08b9c7ae1d44bc8fa557bbe4f3a7276a902915e0c",
+              "slvmcb4a.lib": "9bbffbec6aa8eaee64c65e916912327891d6af5b205aa8019e894e7ee9a5643d"
+            },
+            "circuitSHA256": "71036f2e521a5105402f0ab0db64a472cde273b878939d6101c8624eab5fad1a"
+          },
+          "supply": {
+            "samples": 320002,
+            "peakL1A": 1.3140953,
+            "inputPeakA": 1.0795181,
+            "enPeakV": 2.0265689,
+            "enCrossingMS": 5.745100000000001,
+            "vinAtEnableV": 11.999997,
+            "errors": [],
+            "netlistSHA256": "9d3e0a34379f8a7178d9dee905e981eb9c2cbd88e8eadb71ee797233c7567f3d",
+            "outputSHA256": "ba42d2163c076af69174510e2f206d91123fc7f66322a445c6f2171966da818e",
+            "appliedLibraries": {
+              "TPS54202_TRANS.LIB": "2410b7f6f64162ffe6c3ca94565396870aa55e4cafbeccd2382bc2471d933d3d",
+              "slim251a.lib": "fb6404979d4cf521ccf9e3d7e28bc0930122672a7acda43fcf5d2931abba98fd",
+              "sbvm831.lib": "7b5284cb16d57afb7eb7a0c08b9c7ae1d44bc8fa557bbe4f3a7276a902915e0c",
+              "slvmcb4a.lib": "9bbffbec6aa8eaee64c65e916912327891d6af5b205aa8019e894e7ee9a5643d"
+            },
+            "circuitSHA256": "71036f2e521a5105402f0ab0db64a472cde273b878939d6101c8624eab5fad1a"
+          }
+        },
+        "engine": "pspice.exe",
+        "errors": [],
+        "rails": {
+          "v5": {
+            "minAfter14msV": 4.9980254,
+            "maxV": 5.0804019,
+            "endV": 5.040422,
+            "marginMV": 169.5981,
+            "rise90MS": 10.80755
+          },
+          "v33": {
+            "minAfter14msV": 3.2793075,
+            "maxV": 3.3239977,
+            "endV": 3.3109155,
+            "marginMV": 141.0022999999998,
+            "rise90MS": 9.396949999999999
+          },
+          "v12": {
+            "minAfter14msV": 11.951606,
+            "maxV": 11.973483,
+            "endV": 11.972357,
+            "marginMV": 551.6060000000014,
+            "rise90MS": 9.1039
+          }
+        },
+        "peakL2A": 0.41448808,
+        "peakL1A": 1.3140953,
+        "inputPeakA": 1.0795181,
+        "enCrossingMS": 5.745100000000001
+      },
+      "requiredPM": 55
+    }
+  ],
+  "productionReady": false,
+  "bomSHA256": "a884402a2fafa5864054fe5579cfeb092fa860437b8f69f8f505d34d5b232e07",
+  "audit": {
+    "components": 41,
+    "nets": 17,
+    "connectedPins": 97,
+    "status": "DRAFT_ONLY",
+    "parentVerified": true,
+    "formatSummary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  }
+}
