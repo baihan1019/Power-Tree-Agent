@@ -1,10 +1,35 @@
 """Only a completed TI waveform may select a component pair."""
 
-from packages.circuit_ir.protected import protected
+from packages.circuit_ir.protected import CAPS, digest, protected
+from packages.simulation.protected import CASCADE, DEFAULT
 from packages.simulation.pspice import run
+from packages.simulation.ti_native import run_tree
+
+PINS = {
+    "parallel": "5501430c915cc0e6e0d33ea2d9a2effdfcda1f3ed3974c91a0a7d6f51e6d98e7",
+    "cascade": "085c7c0e07d8b494dfb90bf1537ec06cd967f58b840806eebde975ab258ea73e",
+}
+FIXED_BOM = "1401585addf6dbbfdceb9ebad00bbeeb3106c62cdac14c532d40d6dde9ed1260"
 
 
-def tune(fields, topology):
+def check_tree(sheet, topology, pf):
+    # Pinned against the reviewed pin map and every BOM value other than the tuning pair.
+    bom = sheet["calculation"]["candidates"][0]["bom"]
+    fixed = {r["ref"]: (r["code"], r["value"]) for r in bom if r["ref"] not in ("C4", "C6")}
+    pair = {r["ref"]: (r["code"], r["value"]) for r in bom if r["ref"] in ("C4", "C6")}
+    proposal = sheet["protection"]["proposal"]
+    if (
+        len(bom) != 41
+        or digest(sheet["pins"]) != PINS[topology]
+        or digest(fixed) != FIXED_BOM
+        or pair != {ref: (proposal["eachCode"], CAPS[pf][1]) for ref in ("C4", "C6")}
+    ):
+        raise ValueError("TI_TREE_BOM_DRIFT")
+
+
+def tune(fields, topology, *, tree=False):
+    if tree and fields != (CASCADE if topology == "cascade" else DEFAULT):
+        raise ValueError("TI_TREE_REFERENCE_ONLY")
     trials = []
     for pf in (3300, 2200, 1500):
         try:
@@ -16,12 +41,20 @@ def tune(fields, topology):
         p = sheet["protection"]["proposal"]
         if p["bank"]["lowUF"] != 143.655685 or p["shuntOhm"] != 66500:
             raise ValueError("TI_BENCH_DRIFT")
-        r = run(auto_en=True, each_pf=pf)
+        if tree:
+            check_tree(sheet, topology, pf)
+            r = run_tree(topology, pf)
+        else:
+            r = run(auto_en=True, each_pf=pf)
         trials.append({"eachPF": pf, "code": p["eachCode"], "minPM": p["minPM"], "result": r})
         if r["simulation"] != "COMPLETED":
             break
         if r["passed"]:
             return sheet, trials
+        if tree:
+            if not r["errors"] or set(r["errors"]) - {"v5", "v33", "v12", "L1_PEAK", "L2_PEAK"}:
+                break
+            continue
         # Cff can't repair an invalid enable sequence or missing switching.
         if (
             not 0.00155 < (r["enCrossingS"] or 0) < 0.008
@@ -39,7 +72,6 @@ def main(argv=None):
     from zipfile import BadZipFile
 
     from packages.circuit_ir.protected import bom_csv
-    from packages.simulation.protected import CASCADE, DEFAULT
 
     parser = argparse.ArgumentParser(
         description="Run TPS54202 PSpice qualification and bounded C4/C6 tuning"
@@ -47,13 +79,19 @@ def main(argv=None):
     parser.add_argument(
         "--cascade",
         action="store_true",
-        help="select the cascade example BOM (same standalone Buck bench)",
+        help="select the cascade example BOM",
+    )
+    parser.add_argument(
+        "--tree", action="store_true", help="run both four-chip three-rail PSpice measurements"
     )
     args = parser.parse_args(argv)
     topology = "cascade" if args.cascade else "parallel"
     report = {"topology": topology, "productionReady": False, "scope": "12V to 5V standalone Buck"}
+    if args.tree:
+        report["scope"] = "12V protected three-rail TI study"
     try:
-        sheet, trials = tune(CASCADE if args.cascade else DEFAULT, topology)
+        fields = CASCADE if args.cascade else DEFAULT
+        sheet, trials = tune(fields, topology, tree=True) if args.tree else tune(fields, topology)
     except (BadZipFile, OSError, KeyError, RuntimeError, ValueError) as exc:
         print(
             json.dumps(

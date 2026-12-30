@@ -289,6 +289,15 @@ def protected_preview(obj: NativeRequest):
 
 @app.post(prefix + "/tree/ti")
 def ti_run(obj: NativeRequest):
+    return run_ti_study(obj, False)
+
+
+@app.post(prefix + "/tree/ti-tree")
+def ti_tree_run(obj: NativeRequest):
+    return run_ti_study(obj, True)
+
+
+def run_ti_study(obj, tree):
     from zipfile import BadZipFile
 
     from packages.healing.ti import tune
@@ -302,7 +311,7 @@ def ti_run(obj: NativeRequest):
             c["id"] for c in study["candidates"]
         ]:
             return error("STALE_STUDY", 409)
-        sheet, trials = tune(study["fields"], obj.candidate)
+        sheet, trials = tune(study["fields"], obj.candidate, tree=tree)
         return {
             "trials": trials,
             "productionReady": False,
