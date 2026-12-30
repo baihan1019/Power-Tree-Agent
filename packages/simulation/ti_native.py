@@ -1,0 +1,101 @@
+"""Execute a fixed, two-pass TI tree study. No user-supplied file paths or netlists."""
+
+import hashlib
+import os
+import subprocess
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import BadZipFile
+
+from packages.simulation import pspice, ti_trace
+from packages.simulation.ti_tree import LIBRARIES, PARTS, deck, prepare
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def measure(root, profile, source):
+    output = root / "startup.out"
+    metrics = {"rails": ti_trace.rails, "supply": ti_trace.supply}[profile](output)
+    return metrics | {
+        "netlistSHA256": sha(source.encode("ascii")),
+        "outputSHA256": sha(output.read_bytes()),
+    }
+
+
+def solve(exe, topology, pf, profile):
+    source = deck(topology, pf, profile)
+    with TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        root = Path(folder)
+        prepare(root)
+        paths = ["TPS54202_TRANS.LIB", *(name + ".lib" for name in PARTS)]
+        hashes = {name: sha((root / name).read_bytes()) for name in paths}
+        cir = root / "startup.cir"
+        cir.write_text(source, "ascii")
+        startup = None
+        if os.name == "nt":
+            startup = subprocess.STARTUPINFO()
+            startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+            startup.wShowWindow = subprocess.SW_HIDE
+        args = (
+            [exe, "/r", "/e", cir.name]
+            if Path(exe).name.lower() == "pspice.exe"
+            else [exe, "-r", str(cir)]
+        )
+        pspice.execute(args, root, startup)
+        if cir.read_text("ascii") != source or any(
+            sha((root / name).read_bytes()) != hashes[name] for name in paths
+        ):
+            raise ValueError("TI_FILES_CHANGED")
+        return measure(root, profile, source) | {
+            "appliedLibraries": hashes,
+            "circuitSHA256": sha(source.split(".PRINT")[0].encode("ascii")),
+        }
+
+
+def combine(first, second):
+    if (
+        first["appliedLibraries"] != second["appliedLibraries"]
+        or first["circuitSHA256"] != second["circuitSHA256"]
+    ):
+        raise ValueError("TI_PAIR_DRIFT")
+    errors = first["errors"] + second["errors"]
+    return dict(
+        simulation="COMPLETED",
+        passed=not errors,
+        errors=errors,
+        **{k: first[k] for k in ("rails", "peakL2A")},
+        **{k: second[k] for k in ("peakL1A", "inputPeakA", "enCrossingMS")},
+    )
+
+
+def run_tree(topology, pf):
+    exe = pspice.find_cli()
+    result = {
+        "backend": "PSpice",
+        "model": "TI_TREE",
+        "topology": topology,
+        "inputV": 12,
+        "eachPF": pf,
+        "libraries": LIBRARIES,
+        "simulation": "NOT_RUN",
+        "passed": False,
+        "productionReady": False,
+        "passes": {},
+    }
+    if not exe:
+        return result | {"reason": "PSPICE_NOT_FOUND"}
+    result["engine"] = Path(exe).name
+    passes = result["passes"]
+    try:
+        for profile in ("rails", "supply"):
+            passes[profile] = solve(exe, topology, pf, profile)
+        return result | combine(passes["rails"], passes["supply"])
+    except (ValueError, RuntimeError, KeyError, BadZipFile, OSError, subprocess.TimeoutExpired) as exc:
+        reason = (
+            str(exc)
+            if isinstance(exc, ValueError) and str(exc).startswith(("TI_", "PSPICE_", "UNREVIEWED_"))
+            else type(exc).__name__
+        )
+        return result | {"simulation": "FAILED", "reason": reason, "failedProfile": profile}
