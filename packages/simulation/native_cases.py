@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 from packages.simulation.bias import corner_uf
 from packages.simulation.official import library, verify
-from packages.simulation.pspice import BENCH, read_trace
+from packages.simulation.pspice import BENCH, print_nodes, read_trace
 
 
 def cases():
@@ -19,7 +19,7 @@ def cases():
 
 def export():
     data = library()
-    circuits = cases()
+    circuits = {key: print_nodes(deck) for key, deck in cases().items()}
     path = Path("outputs/TPS54202-bias-bench.zip")
     path.parent.mkdir(exist_ok=True)
     report = verify(data) | {
@@ -43,7 +43,7 @@ def read_results(folder):
     verify((folder / "TPS54202_TRANS.LIB").read_bytes())
     records = {}
     for key, deck in cases().items():
-        if (folder / (key + ".cir")).read_text(encoding="ascii") != deck:
+        if (folder / (key + ".cir")).read_text(encoding="ascii") not in (deck, print_nodes(deck)):
             raise ValueError("BENCH_DRIFT")
         records[key] = read_trace(folder / (key + ".out"))
     return {"origin": "EXTERNAL_UNVERIFIED", "traces": records, "productionReady": False}

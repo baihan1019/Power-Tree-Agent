@@ -1,11 +1,13 @@
 """Run only the hash-pinned TPS54202 bench with a locally installed Cadence CLI."""
 
+import hashlib
 import json
 import math
 import os
 import re
 import shutil
 import subprocess
+import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -132,8 +134,43 @@ def read_trace(path, *, step=False, delayed=False, auto_en=False):
     return result
 
 
+def ti_engine():
+    roots = [Path(drive + "/Cadence/PSpiceTI") for drive in ("C:", "D:", "E:")]
+    if os.name == "nt":
+        import winreg
+
+        for hive in (winreg.HKEY_LOCAL_MACHINE, winreg.HKEY_CURRENT_USER):
+            for sub in (
+                r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall",
+                r"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall",
+            ):
+                try:
+                    with winreg.OpenKey(hive, sub) as root:
+                        for j in range(winreg.QueryInfoKey(root)[0]):
+                            try:
+                                with winreg.OpenKey(root, winreg.EnumKey(root, j)) as key:
+                                    if winreg.QueryValueEx(key, "DisplayName")[0] == "PSpice for TI":
+                                        roots.insert(
+                                            0, Path(winreg.QueryValueEx(key, "InstallLocation")[0])
+                                        )
+                            except OSError:
+                                continue
+                except OSError:
+                    continue
+    for root in roots:
+        exe = root / "tools/bin/pspice.exe"
+        if (
+            root.is_absolute()
+            and exe.is_file()
+            and (root / "tools/bin/Capture.exe").is_file()
+            and not exe.resolve().is_relative_to(Path.cwd().resolve())
+        ):
+            return str(exe.resolve())
+    return None
+
+
 def find_cli():
-    choices = [shutil.which("psp_cmd.exe")]
+    choices = [ti_engine(), shutil.which("psp_cmd.exe")]
     if os.environ.get("CDSROOT"):
         choices.append(Path(os.environ["CDSROOT"]) / "tools" / "pspice" / "psp_cmd.exe")
     for base in (
@@ -149,6 +186,45 @@ def find_cli():
             if path.is_file() and not path.is_relative_to(Path.cwd().resolve()):
                 return str(path)
     return None
+
+
+def print_nodes(bench):
+    # Cadence interprets V(out) as a device voltage. Brackets force node semantics.
+    return re.sub(r"V\((out|sw|en)\)", r"V([\1])", bench)
+
+
+def execute(args, root, startup):
+    # TI may leave a modal error dialog open. Observe only this run's output.
+    output = root / "startup.out"
+    deadline = time.monotonic() + 1200
+    with subprocess.Popen(
+        args, cwd=root, startupinfo=startup, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+    ) as proc:
+        try:
+            while proc.poll() is None:
+                if time.monotonic() > deadline:
+                    raise ValueError("PSPICE_TIMEOUT")
+                if output.is_file():
+                    with output.open("rb") as log:
+                        log.seek(max(0, output.stat().st_size - 65536))
+                        tail = log.read()
+                    if b"ERROR(ORPSIM-" in tail or b"**** Interrupt ****" in tail:
+                        raise ValueError(
+                            "PSPICE_CONVERGENCE" if b"ORPSIM-15138" in tail else "PSPICE_ERROR"
+                        )
+                time.sleep(1)
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait()
+        if proc.returncode:
+            raise ValueError("PSPICE_EXIT")
+    if not output.is_file():
+        raise ValueError("PSPICE_NO_OUTPUT")
+    with output.open("rb") as log:
+        log.seek(max(0, output.stat().st_size - 65536))
+        if b"JOB CONCLUDED" not in log.read():
+            raise ValueError("PSPICE_INCOMPLETE")
 
 
 def run(*, step=False, protected=False, auto_en=False):
@@ -168,25 +244,25 @@ def run(*, step=False, protected=False, auto_en=False):
         report["bench"] = "12V 160-800-160mA low-C standalone"
     if auto_en:
         report["bench"] = "12V onboard RC EN, low-C standalone"
+    report["benchSHA256"] = hashlib.sha256(bench.encode("ascii")).hexdigest()
     exe = find_cli()
     if not exe or Path(exe).resolve().is_relative_to(Path.cwd().resolve()):
         return report | {"reason": "NO_INSTALLED_PSP_CMD"}
-    with TemporaryDirectory() as tmp:
+    with TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         root = Path(tmp)
         (root / "TPS54202_TRANS.LIB").write_bytes(data)
         deck = root / "startup.cir"
-        deck.write_text(bench, encoding="ascii")
+        ti = Path(exe).name.lower() == "pspice.exe"
+        report["engine"] = "PSpice for TI" if ti else "psp_cmd"
+        deck.write_text(print_nodes(bench), encoding="ascii")
+        args = [exe, "/r", "/e", deck.name] if ti else [exe, "-r", str(deck)]
+        startup = None
+        if os.name == "nt":
+            startup = subprocess.STARTUPINFO()
+            startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+            startup.wShowWindow = subprocess.SW_HIDE
         try:
-            proc = subprocess.run(
-                [str(Path(exe).resolve()), "-r", str(deck)],
-                cwd=root,
-                timeout=600,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                check=False,
-            )
-            if proc.returncode:
-                raise ValueError("PSPICE_EXIT")
+            execute(args, root, startup)
             return (
                 report
                 | read_trace(root / "startup.out", step=step, delayed=protected, auto_en=auto_en)

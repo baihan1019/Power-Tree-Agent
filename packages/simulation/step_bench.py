@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 from packages.simulation.compensate import optimize
 from packages.simulation.official import library, verify
-from packages.simulation.pspice import BENCH, read_trace, run
+from packages.simulation.pspice import BENCH, print_nodes, read_trace, run
 
 
 def circuit():
@@ -74,7 +74,7 @@ def choose(protected, auto_en):
 
 def export(protected=False, auto_en=False):
     data = library()
-    deck = choose(protected, auto_en).encode("ascii")
+    deck = print_nodes(choose(protected, auto_en)).encode("ascii")
     path = Path(
         "outputs/TPS54202-auto-en.zip"
         if auto_en
@@ -94,7 +94,8 @@ def export(protected=False, auto_en=False):
 
 def inspect(folder, protected=False, auto_en=False):
     verify((folder / "TPS54202_TRANS.LIB").read_bytes())
-    if (folder / "startup.cir").read_text("ascii") != choose(protected, auto_en):
+    deck = choose(protected, auto_en)
+    if (folder / "startup.cir").read_text("ascii") not in (deck, print_nodes(deck)):
         raise ValueError("STEP_BENCH_DRIFT")
     return {
         "origin": "EXTERNAL_UNVERIFIED",
