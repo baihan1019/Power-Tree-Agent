@@ -1,0 +1,109 @@
+{
+  "simulation": "COMPLETED",
+  "passed": true,
+  "errors": [],
+  "rails": {
+    "v5": {
+      "minAfter14msV": 4.9896157,
+      "maxV": 5.0796361,
+      "endV": 5.043777,
+      "marginMV": 170.3638999999999,
+      "rise90MS": 11.0198
+    },
+    "v33": {
+      "minAfter14msV": 3.3021595,
+      "maxV": 3.3217206,
+      "endV": 3.3139119,
+      "marginMV": 143.27939999999995,
+      "rise90MS": 9.592649999999999
+    },
+    "v12": {
+      "minAfter14msV": 11.952638,
+      "maxV": 11.9795,
+      "endV": 11.961492,
+      "marginMV": 552.6380000000017,
+      "rise90MS": 9.11815
+    }
+  },
+  "peakL2A": 0.42243835,
+  "peakL1A": 1.4696449,
+  "inputPeakA": 1.1738099,
+  "enCrossingMS": 5.745100000000001,
+  "model": "TI_TREE",
+  "backend": "PSpice",
+  "engine": "PSpice for TI 23.1.0",
+  "inputV": 12,
+  "topology": "parallel",
+  "fields": {
+    "minV": "9",
+    "maxV": "16",
+    "directMA": "800",
+    "ldoMA": "120",
+    "boostMA": "20"
+  },
+  "eachPF": 3300,
+  "passes": {
+    "rails": {
+      "samples": 320002,
+      "rails": {
+        "v5": {
+          "minAfter14msV": 4.9896157,
+          "maxV": 5.0796361,
+          "endV": 5.043777,
+          "marginMV": 170.3638999999999,
+          "rise90MS": 11.0198
+        },
+        "v33": {
+          "minAfter14msV": 3.3021595,
+          "maxV": 3.3217206,
+          "endV": 3.3139119,
+          "marginMV": 143.27939999999995,
+          "rise90MS": 9.592649999999999
+        },
+        "v12": {
+          "minAfter14msV": 11.952638,
+          "maxV": 11.9795,
+          "endV": 11.961492,
+          "marginMV": 552.6380000000017,
+          "rise90MS": 9.11815
+        }
+      },
+      "peakL2A": 0.42243835,
+      "errors": [],
+      "netlistSHA256": "5160ca8c4ac9ee88774f5e13267747215dc48e0b27fbd53893c5f9d661f2b859",
+      "outputSHA256": "44c5a725d801a8b8c6fff36e00a170bb39a001b605d5c1a78e2727d1ac635630",
+      "appliedLibraries": {
+        "sbvm831.lib": "7b5284cb16d57afb7eb7a0c08b9c7ae1d44bc8fa557bbe4f3a7276a902915e0c",
+        "slim251a.lib": "fb6404979d4cf521ccf9e3d7e28bc0930122672a7acda43fcf5d2931abba98fd",
+        "slvmcb4a.lib": "9bbffbec6aa8eaee64c65e916912327891d6af5b205aa8019e894e7ee9a5643d",
+        "TPS54202_TRANS.LIB": "2410b7f6f64162ffe6c3ca94565396870aa55e4cafbeccd2382bc2471d933d3d"
+      },
+      "circuitSHA256": "81adf2516bbc7a6fac9ee9f952f36ec5230449a6bd023cd2e3bc0367510a0986"
+    },
+    "supply": {
+      "samples": 320002,
+      "peakL1A": 1.4696449,
+      "inputPeakA": 1.1738099,
+      "enPeakV": 2.0265489,
+      "enCrossingMS": 5.745100000000001,
+      "vinAtEnableV": 11.999997,
+      "errors": [],
+      "netlistSHA256": "1c0c95c8253d7f4a401d2a2604a8d4700fd393b6e0f42dd131566e3ccb794907",
+      "outputSHA256": "940b3292594279ab6f34f93c32fcdd45982ef4dd06e21bed19b05280396b9868",
+      "appliedLibraries": {
+        "TPS54202_TRANS.LIB": "2410b7f6f64162ffe6c3ca94565396870aa55e4cafbeccd2382bc2471d933d3d",
+        "slim251a.lib": "fb6404979d4cf521ccf9e3d7e28bc0930122672a7acda43fcf5d2931abba98fd",
+        "sbvm831.lib": "7b5284cb16d57afb7eb7a0c08b9c7ae1d44bc8fa557bbe4f3a7276a902915e0c",
+        "slvmcb4a.lib": "9bbffbec6aa8eaee64c65e916912327891d6af5b205aa8019e894e7ee9a5643d"
+      },
+      "circuitSHA256": "81adf2516bbc7a6fac9ee9f952f36ec5230449a6bd023cd2e3bc0367510a0986"
+    }
+  },
+  "libraries": {
+    "slvmbj5c": "2410b7f6f64162ffe6c3ca94565396870aa55e4cafbeccd2382bc2471d933d3d",
+    "slim251a": "8c5f83819975515f198e1d48bc152c2c668f57d6c2e4c1729efa87a9f22e496e",
+    "sbvm831": "965b1877f574dab28e6e0a3ee9098a75325cf104ddf7cd103fc6307c2a918d34",
+    "slvmcb4a": "59b09d939d593a8f07c4dc0d97006103acebed38b4fa8ff3be8814a813e13dee"
+  },
+  "productionReady": false
+}
