@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useState,useEffect} from "react";
 import {Dialog} from "radix-ui";
 import "./tree.css";
 
@@ -168,17 +168,33 @@ function JointPanel({report}:{report:JointReport}){
  {report.selected?"标称阶跃及所列寄生工况通过。导出使用选中组。下方接线图与物料表保留原始候选。":"没有候选通过全部筛选，已阻止修正稿导出。"}
  </div>
 }
-type TiTrial={eachPF:number;code:string;result:{simulation:string;reason?:string;passed:boolean;minAfter14msV:number;maxV:number;peakA:number;marginMV:number;endV:number}};
+type RailReadout={minAfter14msV:number;maxV:number;endV:number;marginMV:number;rise90MS:number|null};
+type TreeReadout={rails:Record<string,RailReadout>;peakL1A:number;peakL2A:number;inputPeakA:number;enCrossingMS:number|null;errors:string[]};
+function TreeMetrics({data}:{data:TreeReadout}){
+ const labels:Fields={v5:"5 V",v33:"3.3 V",v12:"12 V"};
+ return <><table><thead><tr><th>电源轨</th><th>14 ms 后最低</th><th>全程最高</th><th>末值</th><th>余量</th></tr></thead>
+ <tbody>{Object.entries(data.rails).map(([key,v])=><tr key={key}><td>{labels[key]}</td>
+ <td>{fmt(v.minAfter14msV)} V</td><td>{fmt(v.maxV)} V</td><td>{fmt(v.endV)} V</td><td>{v.marginMV.toFixed(2)} mV</td></tr>)}</tbody></table>
+ <p>L1 峰值 {fmt(data.peakL1A)} A　L2 峰值 {fmt(data.peakL2A)} A　输入峰值 {fmt(data.inputPeakA)} A　使能 {data.enCrossingMS?.toFixed(3)??"未触发"} ms</p>
+ <p>{data.errors.length?"未通过 · "+data.errors.join(" / "):"三轨标称工况通过"}</p></>
+}
+function Elapsed(){
+ const [start]=useState(Date.now),[seconds,setSeconds]=useState(0);
+ useEffect(()=>{const id=setInterval(()=>setSeconds(Math.floor((Date.now()-start)/1000)),1000);return()=>clearInterval(id)},[start]);
+ return <p role="status">已等待 {Math.floor(seconds/60)} 分 {seconds%60} 秒。每组依次测量三轨电压与供电，单轮上限 60 分钟，最多三组。请保持页面和服务开启。</p>
+}
+type TiTrial={eachPF:number;code:string;result:Partial<TreeReadout>&{failedProfile?:string;simulation:string;reason?:string;passed:boolean;minAfter14msV:number;maxV:number;peakA:number;marginMV:number;endV:number}};
 export function TreeLab(){
  const [ti,setTi]=useState<TiTrial[]>(),[runningTi,runTi]=useState(false);
- async function tuneTi(){
+ const [fullTi,setFullTi]=useState(false);
+ async function tuneTi(full=false){
    if(!result||busy)return;
-   wait(true);runTi(true);warn("");complete("");setTi([]);
+   wait(true);setFullTi(full);runTi(true);warn("");complete("");setTi([]);
    try{
-     const data=await post("ti",{fields:result.fields,lock:result.lock,revision:result.revision,candidate:result.candidates[idx].id});
+     const data=await post(full?"ti-tree":"ti",{fields:result.fields,lock:result.lock,revision:result.revision,candidate:result.candidates[idx].id});
      if(data.draft)showProtected(data.draft);
      setTi(data.trials);
-   }catch(e){warn(String(e)+" · 请检查 PSpice for TI 和本机 SLVMBJ5C 模型包。未签发修正稿。")}
+   }catch(e){warn(String(e)+" · 请检查 PSpice for TI 和本机所需的 TI 模型包。未签发修正稿。")}
    finally{wait(false);runTi(false)}
  }
  const [protectedDraft,showProtected]=useState<Protection>();
@@ -251,14 +267,19 @@ export function TreeLab(){
  <p>延时受输入斜率和电容有效值影响。快速断电重启未验证。R3 与 R10 并联微调。</p>
  <p>{protectedDraft.selection.bank.count} × 47 µF　低容角 {protectedDraft.selection.bank.lowUF.toFixed(2)} µF　·　C4 / C6 各 {protectedDraft.selection.eachPF} pF　·　模型最小相位裕量 {protectedDraft.selection.minPM.toFixed(2)}°</p>
  <p>{!ti&&"已选料并完成小信号筛查，尚未运行官方模型。"}下方物料与网络对应限流审查稿，禁止量产。</p>
- <p>TI 官方模型仅审查 12 V → 5 V 单轨，预设输入斜坡、板载 RC 使能，31.25 Ω 负载叠加 640 mA 阶跃。未联算其余两轨或限流芯片。</p>
+ <p>单轨模式审查 12 V → 5 V 单轨，预设输入斜坡、板载 RC 使能，31.25 Ω 负载叠加 640 mA 阶跃。未联算其余两轨或限流芯片。</p>
  {protectedDraft.selection.bank.count===6&&Number(result.fields.directMA)===800&&Number(result.fields.minV)<=12&&Number(result.fields.maxV)>=12?
- <button disabled={busy||!!pending} onClick={tuneTi}>{runningTi?"正在运行 PSpice，单次最多 60 分钟，最多三组…":"TPS54202 官方仿真与修正"}</button>:<p>官方测试需输入范围包含 12 V、5 V 负载为 800 mA 且使用六颗输出电容。</p>}
+ <button disabled={busy||!!pending} onClick={()=>tuneTi()}>{runningTi&&!fullTi?"正在运行 PSpice，单次最多 60 分钟，最多三组…":"TPS54202 官方仿真与修正"}</button>:<p>官方测试需输入范围包含 12 V、5 V 负载为 800 mA 且使用六颗输出电容。</p>}
+ <p>三轨模式 · 12 V 输入，TPS259570 限流、TPS54202 降压、TLV75533P 稳压、TPS61040 升压同步冷启动和加载。仅复核标称输入及六颗电容的低容角。</p>
+ {Number(result.fields.minV)===9&&Number(result.fields.maxV)===16&&Number(result.fields.directMA)===800&&Number(result.fields.ldoMA)===(result.candidates[idx].id==="cascade"?60:120)&&Number(result.fields.boostMA)===(result.candidates[idx].id==="cascade"?15:20)?
+ <button disabled={busy||!!pending} onClick={()=>tuneTi(true)}>{runningTi&&fullTi?"PSpice 三轨求解中…":"三轨官方模型仿真与修正"}</button>:<p>请使用默认并联或级联示例运行三轨原厂模型。</p>}
+ {fullTi&&runningTi&&<Elapsed/>}
  {ti&&!runningTi&&<div role="status">
- {ti.map(({eachPF,code,result:r})=><p key={eachPF}>{eachPF} pF × 2 · {code}　{r.simulation==="COMPLETED"?
- <>14 ms 后最低 {fmt(r.minAfter14msV)} V · 全程最高 {fmt(r.maxV)} V · 电感峰值 {fmt(r.peakA)} A · 余量 {r.marginMV.toFixed(2)} mV · {r.passed?"通过":"未通过"}</>:r.reason+" · 求解未完成"}</p>)}
+ {!!ti.length&&<h4>{fullTi?"三轨 · 四芯片复核":"单轨 · TPS54202 复核"}</h4>}
+ {ti.map(({eachPF,code,result:r})=> <div key={eachPF}>{eachPF} pF × 2 · {code}　{r.simulation==="COMPLETED"?
+ fullTi?<TreeMetrics data={r as TreeReadout}/>:<>14 ms 后最低 {fmt(r.minAfter14msV)} V · 全程最高 {fmt(r.maxV)} V · 电感峰值 {fmt(r.peakA)} A · 余量 {r.marginMV.toFixed(2)} mV · {r.passed?"通过":"未通过"}</>:(r.failedProfile==="supply"?"供电复核 · ":"")+(r.reason==="FileNotFoundError"?"缺少 TI 模型包，请查看 README":r.reason)+" · 求解未完成"}</div>)}
  <p>{ti.some(t=>t.result.passed)?ti.length===1?"基准通过，保留原值。":"复算通过，已同步 C4、C6 至物料表和落图稿。":"未获得通过的波形，已阻止工程导出。可重新选料返回未仿真草稿。"}</p>
- {!!ti.length&&<a download="TPS54202-trials.json" href={"data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify({revision:result.revision,fields:result.fields,topology:result.candidates[idx].id,trials:ti},null,2))}>下载官方仿真记录</a>}
+ {!!ti.length&&<a download={fullTi?"TI-tree-trials.json":"TPS54202-trials.json"} href={"data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify({revision:result.revision,fields:result.fields,topology:result.candidates[idx].id,trials:ti},null,2))}>下载官方仿真记录</a>}
  </div>}
  <a download="PowerTree-BOM.csv" href={"data:text/csv;charset=utf-8,%EF%BB%BF"+encodeURIComponent(protectedDraft.bomCsv)}>下载 BOM.csv</a>
  <button disabled={busy} onClick={()=>{showProtected(undefined);complete("")}}>恢复原始候选</button>

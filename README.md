@@ -94,6 +94,28 @@ pnpm e2e
 
 仅适用于输入覆盖 12 V、5 V 直连负载 800 mA、6 × 47 µF 的审查稿。16 ms 台架使用规定的输入斜坡和等效负载，不覆盖 eFuse 芯片内部动作、三轨耦合、全温或实板。
 
+### 三轨联合仿真（可选，需要 PSpice）
+
+将以下四个 TI 原始压缩包放入 `work/ti/`，按表中小写文件名保存，不解压。模型原文、生成的索引和原始日志不入库。
+
+| 用途 | TI 官方下载 | 保存名 |
+| --- | --- | --- |
+| 输入限流 | [TPS259570](https://www.ti.com/lit/zip/slvmcb4a) | slvmcb4a.zip |
+| 5 V 降压 | [TPS54202](https://www.ti.com/lit/zip/slvmbj5c) | slvmbj5c.zip |
+| 3.3 V 线性稳压 | [TLV75533P](https://www.ti.com/lit/zip/sbvm831) | sbvm831.zip |
+| 12 V 升压 | [TPS61040](https://www.ti.com/lit/zip/slim251a) | slim251a.zip |
+
+工作台选择「多轨实验台」→ 保留默认值或「填入级联示例」→「计算多轨预算」→「限流与补偿选料」→「三轨官方模型仿真与修正」。也可以直接运行以下命令之一。
+
+```powershell
+python -m packages.healing.ti --tree
+python -m packages.healing.ti --tree --cascade
+```
+
+两个示例均取标称 12 V 输入，5 V 直连 800 mA。并联示例中 3.3 V 与 12 V 分别为 120、20 mA，级联示例分别为 60、15 mA。每轮都包含四颗芯片。为遵守本机 PSpice for TI 的四通道限制，每组先记录三轨电压和 L2，再用同一电路记录 L1、输入电流、受保护电压和使能。每轮最多 60 分钟，每组两轮，最多三组。不要并行运行。缺少模型、求解失败、波形不完整、两轮电路不一致时停止，不降级为替代模型。
+
+这是低容角、标称输入下的瞬态审查。SS14 使用简化二极管模型，电感串联电阻为建模值，未覆盖全温、实际 PCB 寄生、全范围容差和实板。详见 [联合验收口径](WORKFLOW.md#四芯片联合验收口径)。
+
 ### 固定容量假设下的历史结果
 
 [历史精度复核](docs/milestones/M5/precision-loop.json)首选 wide，C2/C5/C13/C14 各 47 µF。标称余量 101.168 mV，六组寄生工况与四次精细复核合计最小余量 10.887 mV。16 V 负偏差点的 RELTOL 0.001 复算最低 4.762378 V 和 4.762385 V，最大极值差 0.304 mV。25 ns 求解首次不收敛，调整数值并联电容后通过。12 V 电阻负载冷启动 6 ms 后最低 4.777818 V。参见[工程回读](docs/milestones/M5/precision-audit.json)。结果不包含官方 Buck 模型或实板背书，188 µF 还需复查偏压退容、环路稳定性和浪涌。

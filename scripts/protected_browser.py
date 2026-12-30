@@ -12,7 +12,8 @@ from zipfile import ZipFile
 from playwright.sync_api import sync_playwright
 
 
-def smoke(create, cascade, reduced=False, ti=False):
+def smoke(create, cascade, reduced=False, ti=False, tree=False):
+    ti = ti or tree
     if ti and reduced:
         raise ValueError("TI_BENCH_RANGE")
     with tempfile.TemporaryDirectory() as t:
@@ -56,9 +57,17 @@ def smoke(create, cascade, reduced=False, ti=False):
                 page.get_by_text("限流与补偿选料").click()
                 page.get_by_text("40 个器件" if reduced else "41 个器件", exact=False).wait_for()
                 page.get_by_text("C1849463", exact=True).wait_for()
+                tree_button = page.get_by_text("三轨官方模型仿真与修正", exact=True)
+                assert tree_button.count() == int(not reduced)
                 if ti:
-                    with page.expect_response("**/api/v1/tree/ti", timeout=11100000) as response:
-                        page.get_by_text("TPS54202 官方仿真与修正", exact=True).click()
+                    endpoint = "ti-tree" if tree else "ti"
+                    with page.expect_response(
+                        "**/api/v1/tree/" + endpoint, timeout=22200000 if tree else 11100000
+                    ) as response:
+                        if tree:
+                            tree_button.click()
+                        else:
+                            page.get_by_text("TPS54202 官方仿真与修正", exact=True).click()
                     record = response.value.json()
                     print(record.get("trials", record.get("code")), flush=True)
                     assert record.get("draft") and record["trials"][-1]["result"]["passed"]
@@ -96,5 +105,6 @@ if __name__ == "__main__":
     parser.add_argument("--cascade", action="store_true")
     parser.add_argument("--reduced", action="store_true")
     parser.add_argument("--ti", action="store_true")
+    parser.add_argument("--ti-tree", action="store_true")
     args = parser.parse_args()
-    smoke(args.create, args.cascade, args.reduced, args.ti)
+    smoke(args.create, args.cascade, args.reduced, args.ti, args.ti_tree)
