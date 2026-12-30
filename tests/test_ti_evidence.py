@@ -8,7 +8,7 @@ import pytest
 from packages.simulation.ti_native import LIBRARIES, combine, deck, sha
 
 
-@pytest.mark.parametrize("topology", ["parallel"])
+@pytest.mark.parametrize("topology", ["parallel", "cascade"])
 def test_saved_study(topology):
     r = json.loads(Path(f"docs/milestones/M5/ti-tree-{topology}.json").read_text())
     assert r["libraries"] == LIBRARIES and r["topology"] == topology and not r["productionReady"]

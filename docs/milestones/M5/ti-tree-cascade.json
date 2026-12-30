@@ -1,0 +1,114 @@
+{
+  "backend": "PSpice",
+  "model": "TI_TREE",
+  "topology": "cascade",
+  "inputV": 12,
+  "eachPF": 3300,
+  "libraries": {
+    "slvmbj5c": "2410b7f6f64162ffe6c3ca94565396870aa55e4cafbeccd2382bc2471d933d3d",
+    "slim251a": "8c5f83819975515f198e1d48bc152c2c668f57d6c2e4c1729efa87a9f22e496e",
+    "sbvm831": "965b1877f574dab28e6e0a3ee9098a75325cf104ddf7cd103fc6307c2a918d34",
+    "slvmcb4a": "59b09d939d593a8f07c4dc0d97006103acebed38b4fa8ff3be8814a813e13dee"
+  },
+  "simulation": "COMPLETED",
+  "passed": true,
+  "productionReady": false,
+  "passes": {
+    "rails": {
+      "samples": 320002,
+      "rails": {
+        "v5": {
+          "minAfter14msV": 4.9933657,
+          "maxV": 5.0772466,
+          "endV": 5.0437617,
+          "marginMV": 172.7534000000004,
+          "rise90MS": 11.02005
+        },
+        "v33": {
+          "minAfter14msV": 3.279766,
+          "maxV": 3.32393,
+          "endV": 3.2953334,
+          "marginMV": 141.07000000000002,
+          "rise90MS": 9.5916
+        },
+        "v12": {
+          "minAfter14msV": 11.951602,
+          "maxV": 11.973431,
+          "endV": 11.954312,
+          "marginMV": 551.6020000000008,
+          "rise90MS": 9.287149999999999
+        }
+      },
+      "peakL2A": 0.41390575,
+      "errors": [],
+      "netlistSHA256": "5a11ce93ae6a18c8d91c2662425a3f0c28685e86c329a9364503f53c22f3aedd",
+      "outputSHA256": "b59f8c5bb1ff03596bb9b8373c722e88585b47fbaf2fc1e34e851669547aa1af",
+      "appliedLibraries": {
+        "TPS54202_TRANS.LIB": "2410b7f6f64162ffe6c3ca94565396870aa55e4cafbeccd2382bc2471d933d3d",
+        "slim251a.lib": "fb6404979d4cf521ccf9e3d7e28bc0930122672a7acda43fcf5d2931abba98fd",
+        "sbvm831.lib": "7b5284cb16d57afb7eb7a0c08b9c7ae1d44bc8fa557bbe4f3a7276a902915e0c",
+        "slvmcb4a.lib": "9bbffbec6aa8eaee64c65e916912327891d6af5b205aa8019e894e7ee9a5643d"
+      },
+      "circuitSHA256": "2d54c781f8f476b32a9f2b558a8aacf1d44aa61b0059ba28ab416d5de2a415b7"
+    },
+    "supply": {
+      "samples": 320002,
+      "peakL1A": 1.3758861,
+      "inputPeakA": 1.0890615,
+      "enPeakV": 2.0265725,
+      "enCrossingMS": 5.745100000000001,
+      "vinAtEnableV": 11.999997,
+      "errors": [],
+      "netlistSHA256": "cfd8f777a07af980790a1e8f940bf0f043a8577b3f715a481144928cb6a018fb",
+      "outputSHA256": "96f6a57d0b7789499961bf12ba0c5f9bdcd05185e1e25d98fff6ac37ad3a0864",
+      "appliedLibraries": {
+        "sbvm831.lib": "7b5284cb16d57afb7eb7a0c08b9c7ae1d44bc8fa557bbe4f3a7276a902915e0c",
+        "slim251a.lib": "fb6404979d4cf521ccf9e3d7e28bc0930122672a7acda43fcf5d2931abba98fd",
+        "slvmcb4a.lib": "9bbffbec6aa8eaee64c65e916912327891d6af5b205aa8019e894e7ee9a5643d",
+        "TPS54202_TRANS.LIB": "2410b7f6f64162ffe6c3ca94565396870aa55e4cafbeccd2382bc2471d933d3d"
+      },
+      "circuitSHA256": "2d54c781f8f476b32a9f2b558a8aacf1d44aa61b0059ba28ab416d5de2a415b7"
+    }
+  },
+  "engine": "pspice.exe",
+  "retry": {
+    "profile": "supply",
+    "initialFailure": "PSPICE_EXIT",
+    "mode": "isolated PSpice CLI, identical circuit"
+  },
+  "errors": [],
+  "rails": {
+    "v5": {
+      "minAfter14msV": 4.9933657,
+      "maxV": 5.0772466,
+      "endV": 5.0437617,
+      "marginMV": 172.7534000000004,
+      "rise90MS": 11.02005
+    },
+    "v33": {
+      "minAfter14msV": 3.279766,
+      "maxV": 3.32393,
+      "endV": 3.2953334,
+      "marginMV": 141.07000000000002,
+      "rise90MS": 9.5916
+    },
+    "v12": {
+      "minAfter14msV": 11.951602,
+      "maxV": 11.973431,
+      "endV": 11.954312,
+      "marginMV": 551.6020000000008,
+      "rise90MS": 9.287149999999999
+    }
+  },
+  "peakL2A": 0.41390575,
+  "peakL1A": 1.3758861,
+  "inputPeakA": 1.0890615,
+  "enCrossingMS": 5.745100000000001,
+  "fields": {
+    "minV": "9",
+    "maxV": "16",
+    "directMA": "800",
+    "ldoMA": "60",
+    "boostMA": "15"
+  }
+}
