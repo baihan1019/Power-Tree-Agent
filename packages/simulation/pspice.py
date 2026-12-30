@@ -203,10 +203,10 @@ def render(bench):
     return deck
 
 
-def execute(args, root, startup):
+def execute(args, root, startup, *, timeout_s=3600):
     # TI may leave a modal error dialog open. Observe only this run's output.
     output = root / "startup.out"
-    deadline = time.monotonic() + 3600
+    deadline = time.monotonic() + timeout_s
     with subprocess.Popen(
         args, cwd=root, startupinfo=startup, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
     ) as proc:

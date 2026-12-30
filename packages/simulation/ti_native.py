@@ -43,7 +43,8 @@ def solve(exe, topology, pf, profile):
             if Path(exe).name.lower() == "pspice.exe"
             else [exe, "-r", str(cir)]
         )
-        pspice.execute(args, root, startup)
+        # Four simultaneous TI device models can exceed an hour on a busy desktop.
+        pspice.execute(args, root, startup, timeout_s=10800)
         if cir.read_text("ascii") != source or any(
             sha((root / name).read_bytes()) != hashes[name] for name in paths
         ):

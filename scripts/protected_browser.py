@@ -71,7 +71,7 @@ def smoke(create, cascade, reduced=False, ti=False, tree=False, margin55=False):
                 if ti:
                     endpoint = "ti-tree" if tree else "ti"
                     with page.expect_response(
-                        "**/api/v1/tree/" + endpoint, timeout=22200000 if tree else 11100000
+                        "**/api/v1/tree/" + endpoint, timeout=66000000 if tree else 11100000
                     ) as response:
                         if tree:
                             tree_button.click()

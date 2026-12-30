@@ -181,7 +181,7 @@ function TreeMetrics({data}:{data:TreeReadout}){
 function Elapsed(){
  const [start]=useState(Date.now),[seconds,setSeconds]=useState(0);
  useEffect(()=>{const id=setInterval(()=>setSeconds(Math.floor((Date.now()-start)/1000)),1000);return()=>clearInterval(id)},[start]);
- return <p role="status">已等待 {Math.floor(seconds/60)} 分 {seconds%60} 秒。每组依次测量三轨电压与供电，单轮上限 60 分钟，最多三组。请保持页面和服务开启。</p>
+ return <p role="status">已等待 {Math.floor(seconds/60)} 分 {seconds%60} 秒。每组依次测量三轨电压与供电，单轮上限 180 分钟，最多三组。请保持页面和服务开启。</p>
 }
 type TiTrial={eachPF:number;minPM:number;requiredPM?:number;code:string;result:Partial<TreeReadout>&{failedProfile?:string;simulation:string;reason?:string;passed:boolean;minAfter14msV:number;maxV:number;peakA:number;marginMV:number;endV:number}};
 export function TreeLab(){
