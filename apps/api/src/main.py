@@ -319,7 +319,7 @@ def run_ti_study(obj, tree):
         return {
             "trials": trials,
             "productionReady": False,
-            "draft": draft_response(obj, sheet) if sheet else None,
+            "draft": draft_response(obj, sheet, trials if tree else None) if sheet else None,
         }
     except ValueError as exc:
         return error(str(exc))
@@ -329,14 +329,24 @@ def run_ti_study(obj, tree):
         simulation_lock.release()
 
 
-def draft_response(obj, sheet):
+def draft_response(obj, sheet, trials=None):
     from packages.circuit_ir.protected import bom_csv
 
     try:
         key = "draft-" + secrets.token_hex(24)
         if len(joint_results) >= 32:
             joint_results.pop(next(iter(joint_results)))
-        joint_results[key] = (obj.revision, obj.candidate, sheet["request"]["joint_group"], digest(sheet))
+        proof = (obj.revision, obj.candidate, sheet["request"]["joint_group"], digest(sheet))
+        if trials:
+            evidence = {
+                "topology": obj.candidate,
+                "revision": obj.revision,
+                "sheetDigest": proof[3],
+                "trials": trials,
+                "productionReady": False,
+            }
+            proof = (*proof, evidence, digest(evidence))
+        joint_results[key] = proof
         return {
             "ticket": key,
             "candidate": sheet["calculation"]["candidates"][0],
@@ -371,8 +381,12 @@ def native_tree(obj: NativeRequest, req: Request):
             if proof[2] == "protected" or proof[2].startswith("ti_"):
                 from packages.circuit_ir.rails import tree
 
-                if len(proof) != 4 or proof[3] != digest(tree(f, obj.candidate, proof[2])):
+                if len(proof) not in (4, 6) or proof[3] != digest(tree(f, obj.candidate, proof[2])):
                     return error("STALE_PROTECTED_BOM", 409)
+                if len(proof) == 6:
+                    if proof[5] != digest(proof[4]) or proof[4]["sheetDigest"] != proof[3]:
+                        return error("STALE_TI_RESULT", 409)
+                    extra["ti_review"] = proof[4]
             extra["joint_group"] = proof[2]
         return export_native(
             req,

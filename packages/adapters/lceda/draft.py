@@ -215,7 +215,7 @@ return {net,drc,svg:await svg.text()};
 """
 
 
-def _deliver(project, work, result, geometry):
+def _deliver(project, work, result, geometry, ti_review=None):
     print(str(result["drc"])[:380])
     sheet = plan(**json.loads((work / "plan.json").read_bytes())["request"])
     report = audit(result, sheet)
@@ -275,6 +275,14 @@ def _deliver(project, work, result, geometry):
         from packages.circuit_ir.protected import bom_csv
 
         files["BOM.csv"] = bom_csv(sheet).encode("utf-8-sig")
+        if ti_review is not None:
+            import hashlib
+
+            from packages.circuit_ir.protected import digest
+
+            require(ti_review["sheetDigest"] == digest(sheet), "TI_SHEET")
+            evidence = ti_review | {"bomSHA256": hashlib.sha256(files["BOM.csv"]).hexdigest()}
+            files["ti-review.json"] = json.dumps(evidence, indent=2, allow_nan=False).encode()
         files["review.json"] = json.dumps(
             {
                 "audit": report,
@@ -296,8 +304,45 @@ def _deliver(project, work, result, geometry):
     return bundle
 
 
-def generate(**request):
+def verify_tree_evidence(sheet, evidence):
+    from packages.circuit_ir.protected import digest
+    from packages.simulation.ti_native import LIBRARIES, combine, deck, sha
+
+    require(evidence["sheetDigest"] == digest(sheet) and not evidence["productionReady"], "TI_SHEET")
+    final = evidence["trials"][-1]
+    r = final["result"]
+    topology = sheet["request"]["topology"]
+    p = sheet["protection"]["proposal"]
+    require(
+        topology == r["topology"] == evidence["topology"]
+        and r["model"] == "TI_TREE"
+        and r["libraries"] == LIBRARIES,
+        "TI_MODEL",
+    )
+    require(
+        r["eachPF"] == final["eachPF"] == p["eachPF"]
+        and final["code"] == p["eachCode"]
+        and final["requiredPM"] in (50, 55)
+        and p["minPM"] == final["minPM"] >= final["requiredPM"],
+        "TI_PAIR",
+    )
+    passes = r["passes"]
+    for key in ("rails", "supply"):
+        source = deck(topology, p["eachPF"], key)
+        require(
+            passes[key]["netlistSHA256"] == sha(source.encode("ascii"))
+            and passes[key]["circuitSHA256"] == sha(source.split(".PRINT")[0].encode("ascii"))
+            and passes[key]["samples"] >= 320001,
+            "TI_PROFILE",
+        )
+    summary = combine(passes["rails"], passes["supply"])
+    require(summary["passed"] and summary.items() <= r.items() and not r["productionReady"], "TI_VERDICT")
+
+
+def generate(*, ti_review=None, **request):
     sheet = plan(**request)
+    if ti_review is not None:
+        verify_tree_evidence(sheet, ti_review)
     name = ("PowerTree-Rails-" if sheet["kind"] == "TREE_DRAFT" else "PowerTree-TB2-") + uuid.uuid4().hex[
         :10
     ]
@@ -338,10 +383,10 @@ def generate(**request):
             "WIRE",
         )
     finalize(project, work, dest["page"])
-    return _reopen(project, work, dest, geometry)
+    return _reopen(project, work, dest, geometry, ti_review)
 
 
-def _reopen(project, work, dest, geometry):
+def _reopen(project, work, dest, geometry, ti_review=None):
     manifest = project / (project.name + ".eprj3")
     require(
         manifest.is_file()
@@ -355,7 +400,7 @@ def _reopen(project, work, dest, geometry):
         (work / "readback.json").write_text(
             json.dumps(result, ensure_ascii=False, indent=2), encoding="utf8"
         )
-    return _deliver(project, work, result, geometry)
+    return _deliver(project, work, result, geometry, ti_review)
 
 
 if __name__ == "__main__":

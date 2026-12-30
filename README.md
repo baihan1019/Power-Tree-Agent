@@ -112,6 +112,10 @@ python -m packages.healing.ti --tree
 python -m packages.healing.ti --tree --cascade
 ```
 
+如需更严格的补偿筛查，在三轨按钮旁勾选「严格筛查」，或运行 `python -m packages.healing.ti --tree --cascade --margin55`。线性化 PWM 模型先筛选最低相位裕量，要求从默认 50° 提高到 55°。被筛掉的组合标记为 NOT_RUN。后续每个合格组合仍需通过两轮 PSpice 瞬态验证。相位裕量不是 PSpice 实测结果。
+
+工作台导出通过的三轨审查稿时，在 ZIP 内随工程附上 `ti-review.json`，记录筛查过程、选中参数、双轮波形指标和 BOM 摘要。验证整条链路可运行 `python -m scripts.protected_browser --cascade --ti-tree --margin55 --create`。此命令会在本地新建嘉立创 EDA 工程并重新打开检查。
+
 两个示例均取标称 12 V 输入，5 V 直连 800 mA。并联示例中 3.3 V 与 12 V 分别为 120、20 mA，级联示例分别为 60、15 mA。每轮都包含四颗芯片。为遵守本机 PSpice for TI 的四通道限制，每组先记录三轨电压和 L2，再用同一电路记录 L1、输入电流、受保护电压和使能。每轮最多 60 分钟，每组两轮，最多三组。不要并行运行。缺少模型、求解失败、波形不完整、两轮电路不一致时停止，不降级为替代模型。
 
 [并联示例双轮实跑记录](docs/milestones/M5/ti-tree-parallel.json)　每轮 320,002 点。三轨距 ±5% 边界的最小余量依次为 170.36、143.28、552.64 mV。L1 峰值 1.470 A，L2 峰值 422.44 mA，输入峰值 1.174 A。原配 C4/C6 各 3300 pF 通过，未换料。
