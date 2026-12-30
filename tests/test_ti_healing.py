@@ -59,3 +59,20 @@ def test_ti_fail_closed(monkeypatch):
     with pytest.raises(ValueError, match="TI_COMPENSATION"):
         auto_circuit("1500p\n.END")
     assert auto_circuit(1500).count("out fb 1500p") == 2
+
+
+def test_cli_exit_codes(monkeypatch, capsys):
+    import json
+
+    original = ti.tune
+    for sim, code in [("COMPLETED", 1), ("FAILED", 2)]:
+        monkeypatch.setattr(
+            ti, "tune", lambda fields, topology, status=sim: (None, [{"result": {"simulation": status}}])
+        )
+        assert ti.main(["--cascade"]) == code
+        result = json.loads(capsys.readouterr().out)
+        assert result["topology"] == "cascade" and "bomCsv" not in result
+    monkeypatch.setattr(ti, "run", lambda **kw: {"simulation": "COMPLETED", "passed": True})
+    monkeypatch.setattr(ti, "tune", original)
+    assert ti.main([]) == 0
+    assert "C190576" in json.loads(capsys.readouterr().out)["bomCsv"]

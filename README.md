@@ -88,7 +88,7 @@ pnpm e2e
 1. 安装并激活 PSpice for TI，关闭其他 PSpice 仿真窗口。将 [TI 官方原包](https://www.ti.com/lit/zip/slvmbj5c) 保存在项目根目录下的 `work/ti/slvmbj5c.zip`。程序会检查模型哈希和引脚顺序。TI 原包不入库。
 2. 重新启动项目，打开「多轨实验台」，保留默认值，点「计算多轨预算」→「限流与补偿选料」→「TPS54202 官方仿真与修正」。保持工作台和后端开启，完成后可下载每次试算记录。
 3. 基准通过就保留 C4、C6。若完整波形越限且使能和开关活动正常，依次复算每颗 2200、1500 pF，跳过不满足选料和相位裕量限制的组合。首个通过的组合写回 BOM 和 .eprj3 审查稿。仿真器出错、超时或缺失时停止，不签发修正稿。
-4. 命令行单独验证基准可执行 `python -m packages.simulation.step_bench --auto-en`。构建前端后运行 `python -m scripts.protected_browser --ti` 可通过浏览器执行完整链路，每组最多等待 60 分钟。请勿并行启动多个实例。
+4. 命令行单独验证基准可执行 `python -m packages.simulation.step_bench --auto-en`。无需浏览器的完整修正命令是 `python -m packages.healing.ti`，级联示例加 `--cascade`。标准输出为 JSON，通过时附带 BOM CSV。退出码 0 表示单轨通过，1 表示完成求解但未通过，2 表示无法完成求解。构建前端后运行 `python -m scripts.protected_browser --ti` 可通过浏览器执行完整链路，每组最多等待 60 分钟。请勿并行启动多个实例。
 
 仅适用于输入覆盖 12 V、5 V 直连负载 800 mA、6 × 47 µF 的审查稿。16 ms 台架使用规定的输入斜坡和等效负载，不覆盖 eFuse 芯片内部动作、三轨耦合、全温或实板。
 

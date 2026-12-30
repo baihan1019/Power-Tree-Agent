@@ -31,3 +31,45 @@ def tune(fields, topology):
         ):
             break
     return None, trials
+
+
+def main(argv=None):
+    import argparse
+    import json
+    from zipfile import BadZipFile
+
+    from packages.circuit_ir.protected import bom_csv
+    from packages.simulation.protected import CASCADE, DEFAULT
+
+    parser = argparse.ArgumentParser(
+        description="Run TPS54202 PSpice qualification and bounded C4/C6 tuning"
+    )
+    parser.add_argument(
+        "--cascade",
+        action="store_true",
+        help="select the cascade example BOM (same standalone Buck bench)",
+    )
+    args = parser.parse_args(argv)
+    topology = "cascade" if args.cascade else "parallel"
+    report = {"topology": topology, "productionReady": False, "scope": "12V to 5V standalone Buck"}
+    try:
+        sheet, trials = tune(CASCADE if args.cascade else DEFAULT, topology)
+    except (BadZipFile, OSError, KeyError, RuntimeError, ValueError) as exc:
+        print(
+            json.dumps(
+                report | {"error": str(exc) if isinstance(exc, ValueError) else type(exc).__name__}
+            )
+        )
+        return 2
+    report["trials"] = trials
+    if sheet:
+        report["selection"] = sheet["protection"]["proposal"]
+        report["bomCsv"] = bom_csv(sheet)
+    print(json.dumps(report, indent=2, allow_nan=False))
+    if sheet:
+        return 0
+    return 1 if trials and trials[-1]["result"]["simulation"] == "COMPLETED" else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
