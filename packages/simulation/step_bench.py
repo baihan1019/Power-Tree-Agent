@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 from packages.simulation.compensate import optimize
 from packages.simulation.official import library, verify
-from packages.simulation.pspice import BENCH, print_nodes, read_trace, run
+from packages.simulation.pspice import BENCH, print_nodes, read_trace, render, run
 
 
 def circuit():
@@ -49,10 +49,17 @@ def protected_circuit():
     return deck
 
 
-def auto_circuit():
+def auto_circuit(each_pf=3300):
     from packages.simulation.enable import RC
 
+    if type(each_pf) is not int or each_pf not in (3300, 2200, 1500):
+        raise ValueError("TI_COMPENSATION")
     deck = protected_circuit()
+    for ref in ("C4", "C6"):
+        key = f"{ref} out fb 3300p"
+        if deck.count(key) != 1:
+            raise ValueError("TI_BENCH_DRIFT")
+        deck = deck.replace(key, f"{ref} out fb {each_pf}p")
     for a, b in [
         ("delayed EN", "onboard RC EN"),
         ("Ven en 0 PWL(0 0 2m 0 2.001m 3.3)", RC),
@@ -74,7 +81,7 @@ def choose(protected, auto_en):
 
 def export(protected=False, auto_en=False):
     data = library()
-    deck = print_nodes(choose(protected, auto_en)).encode("ascii")
+    deck = render(choose(protected, auto_en)).encode("ascii")
     path = Path(
         "outputs/TPS54202-auto-en.zip"
         if auto_en
@@ -95,7 +102,7 @@ def export(protected=False, auto_en=False):
 def inspect(folder, protected=False, auto_en=False):
     verify((folder / "TPS54202_TRANS.LIB").read_bytes())
     deck = choose(protected, auto_en)
-    if (folder / "startup.cir").read_text("ascii") not in (deck, print_nodes(deck)):
+    if (folder / "startup.cir").read_text("ascii") not in (deck, print_nodes(deck), render(deck)):
         raise ValueError("STEP_BENCH_DRIFT")
     return {
         "origin": "EXTERNAL_UNVERIFIED",

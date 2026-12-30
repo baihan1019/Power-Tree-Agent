@@ -109,7 +109,7 @@ work/同名目录保留空白备份、几何、回读、预览和审计。失败
 
 ## TPS54202 官方模型
 
-将 https://www.ti.com/lit/zip/slvmbj5c 原包放在 work/ti/slvmbj5c.zip，执行 python -m packages.simulation.official。核验 SHA256 和端口顺序后生成独立 PSpice 台架。保留原始库字节，拒绝覆盖已有输出。解压后在 PSpice 环境加载 startup.cir。未在 PSpice 实跑，不能视为官方模型已通过，ngspice 联合分析始终明确使用替代模型。
+将 https://www.ti.com/lit/zip/slvmbj5c 原包放在 work/ti/slvmbj5c.zip，执行 python -m packages.simulation.official。核验 SHA256 和端口顺序后生成独立 PSpice 台架。保留原始库字节，拒绝覆盖已有输出。解压后在 PSpice 环境加载 startup.cir。加载成功不能视为官方模型已通过，ngspice 联合分析始终使用替代模型。
 
 ### 三轨冷启动
 python -m packages.simulation.startup 复算 docs/milestones/M5/cold2200.json 的 metrics。默认并联树，12 V 在 100 µs 内上升，去掉预充初值，Buck 行为模型按 5 ms 软启动，C4/C6 各 2200 pF，C8 4.7 µF。三轨为额定功率点等效电阻。rise 为首次达到目标 90% 的秒数，min 为 6–6.99 ms 最低值，max 覆盖全程。初始偏差上限 50 mV，过冲及后段欠压限 5%，终值限 3%。不代表恒流、短路或真实芯片启动保证。
@@ -135,7 +135,7 @@ python -m packages.simulation.startup 复算 docs/milestones/M5/cold2200.json �
 5. 仅适用仿真草稿。网表模型不覆盖直流偏压退容、实际布线寄生、温升、独立偏差全组合及全部开机工况。TPS54202 仍使用 PWM 替代模型，扩大输出电容需另查环路稳定性和浪涌。历史设置在 RELTOL 0.001 曾出现不收敛或超时。新的复核规则见下文。
 
 ### PSpice 原生比较台架
-在项目根目录执行 python -m packages.simulation.pspice。需预先放置官方原包 work/ti/slvmbj5c.zip，并由本机授权的 Cadence 安装提供 PATH 中的 psp_cmd.exe。只在临时目录运行固定的 12 V、800 mA 电阻负载单路台架，188 µF、103.74 kΩ / 14 kΩ、6.6 nF，冷启动 8 ms。使用 psp_cmd.exe -r 和 .PRINT TRAN，检查时间连续性、启动、6 ms 后最低电压、开关活动和电感峰值。缺少运行时报告 NOT_RUN，退出失败、输出格式不符或缺样均不放行。官方模型不参与三轨 PWM 数值判定。本机仅验证了模型校验、缺失运行时分支和合成输出解析，尚未用真实 Cadence 输出确认兼容性。
+在项目根目录执行 python -m packages.simulation.pspice。需预先放置官方原包 work/ti/slvmbj5c.zip，并由本机授权的 Cadence 安装提供 PSpice for TI 或 PATH 中的 psp_cmd.exe。只在临时目录运行固定的 12 V、800 mA 电阻负载单路台架，188 µF、103.74 kΩ / 14 kΩ、6.6 nF，冷启动 8 ms。使用 pspice.exe /r /e 或 psp_cmd.exe -r 和 .PRINT TRAN，检查时间连续性、启动、6 ms 后最低电压、开关活动和电感峰值。缺少运行时报告 NOT_RUN，退出失败、输出格式不符或缺样均不放行。官方模型不参与三轨 PWM 数值判定。本机仅验证了模型校验、缺失运行时分支和合成输出解析，尚未用真实 Cadence 输出确认兼容性。
 命令来源见 [Cadence 社区](https://community.cadence.com/cadence_technology_forums/pcb-design/f/pspice/59392/monte-carlo-simulation-automatically-modifies-component-tolerances)，[本机探测记录](docs/milestones/M5/pspice-status.json)。
 
 ### 5 V 极限余量与收敛判定

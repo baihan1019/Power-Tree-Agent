@@ -36,16 +36,16 @@ CAPS = {
 }
 
 
-def protected(fields, topology):
+def protected(fields, topology, each_pf=None):
     from .rails import tree
 
-    design = select_design(fields, topology)
+    design = select_design(fields, topology, each_pf)
     p = design["proposal"]
     bank = p["bank"]
     if bank["count"] not in (4, 5, 6) or p["eachPF"] not in CAPS or p["shuntCode"] != PARTS["R10"][2]:
         raise ValueError("UNBOUND_RECIPE")
     sheet = tree(fields, topology, "wide")
-    sheet["request"]["joint_group"] = "protected"
+    sheet["request"]["joint_group"] = "protected" if each_pf is None else f"ti_{each_pf}"
     c = sheet["calculation"]["candidates"][0]
     c["dampedRecheck"] = design["checked"]
     c["buckRecheck"]["staticEnvelope"] = design["checked"]["staticEnvelope"]

@@ -168,11 +168,23 @@ function JointPanel({report}:{report:JointReport}){
  {report.selected?"标称阶跃及所列寄生工况通过。导出使用选中组。下方接线图与物料表保留原始候选。":"没有候选通过全部筛选，已阻止修正稿导出。"}
  </div>
 }
+type TiTrial={eachPF:number;code:string;result:{simulation:string;reason?:string;passed:boolean;minAfter14msV:number;maxV:number;peakA:number;marginMV:number;endV:number}};
 export function TreeLab(){
+ const [ti,setTi]=useState<TiTrial[]>(),[runningTi,runTi]=useState(false);
+ async function tuneTi(){
+   if(!result||busy)return;
+   wait(true);runTi(true);warn("");complete("");setTi([]);
+   try{
+     const data=await post("ti",{fields:result.fields,lock:result.lock,revision:result.revision,candidate:result.candidates[idx].id});
+     if(data.draft)showProtected(data.draft);
+     setTi(data.trials);
+   }catch(e){warn(String(e)+" · 请检查 PSpice for TI 和本机 SLVMBJ5C 模型包。未签发修正稿。")}
+   finally{wait(false);runTi(false)}
+ }
  const [protectedDraft,showProtected]=useState<Protection>();
  async function protect(){
    if(!result||busy)return;
-   wait(true);warn("");complete("");recordJoint(undefined);showProtected(undefined);
+   wait(true);warn("");complete("");recordJoint(undefined);showProtected(undefined);setTi(undefined);
    try{showProtected(await post("protected",{fields:result.fields,lock:result.lock,revision:result.revision,candidate:result.candidates[idx].id}))}
    catch(e){warn(String(e)+" · 无满足当前输入、容差和电流余量的限流组合。")}
    finally{wait(false)}
@@ -238,13 +250,22 @@ export function TreeLab(){
  <p>{names[protectedDraft.candidate.id]}　·　J1 仅接输入与地。R11、R12 和 C21 在受保护母线上自动延迟使能，冷启动估算 {protectedDraft.autoEnable.earliestMS.toFixed(2)}–{protectedDraft.autoEnable.latestMS.toFixed(2)} ms。</p>
  <p>延时受输入斜率和电容有效值影响。快速断电重启未验证。R3 与 R10 并联微调。</p>
  <p>{protectedDraft.selection.bank.count} × 47 µF　低容角 {protectedDraft.selection.bank.lowUF.toFixed(2)} µF　·　C4 / C6 各 {protectedDraft.selection.eachPF} pF　·　模型最小相位裕量 {protectedDraft.selection.minPM.toFixed(2)}°</p>
- <p>本次仅执行选料与小信号筛查。未运行官方模型，禁止量产。下方物料与网络对应限流稿。</p>
+ <p>{!ti&&"已选料并完成小信号筛查，尚未运行官方模型。"}下方物料与网络对应限流审查稿，禁止量产。</p>
+ <p>TI 官方模型仅审查 12 V → 5 V 单轨，预设输入斜坡、板载 RC 使能，31.25 Ω 负载叠加 640 mA 阶跃。未联算其余两轨或限流芯片。</p>
+ {protectedDraft.selection.bank.count===6&&Number(result.fields.directMA)===800&&Number(result.fields.minV)<=12&&Number(result.fields.maxV)>=12?
+ <button disabled={busy||!!pending} onClick={tuneTi}>{runningTi?"正在运行 PSpice，单次最多 60 分钟，最多三组…":"TPS54202 官方仿真与修正"}</button>:<p>官方测试需输入范围包含 12 V、5 V 负载为 800 mA 且使用六颗输出电容。</p>}
+ {ti&&!runningTi&&<div role="status">
+ {ti.map(({eachPF,code,result:r})=><p key={eachPF}>{eachPF} pF × 2 · {code}　{r.simulation==="COMPLETED"?
+ <>14 ms 后最低 {fmt(r.minAfter14msV)} V · 全程最高 {fmt(r.maxV)} V · 电感峰值 {fmt(r.peakA)} A · 余量 {r.marginMV.toFixed(2)} mV · {r.passed?"通过":"未通过"}</>:r.reason+" · 求解未完成"}</p>)}
+ <p>{ti.some(t=>t.result.passed)?ti.length===1?"基准通过，保留原值。":"复算通过，已同步 C4、C6 至物料表和落图稿。":"未获得通过的波形，已阻止工程导出。可重新选料返回未仿真草稿。"}</p>
+ {!!ti.length&&<a download="TPS54202-trials.json" href={"data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify({revision:result.revision,fields:result.fields,topology:result.candidates[idx].id,trials:ti},null,2))}>下载官方仿真记录</a>}
+ </div>}
  <a download="PowerTree-BOM.csv" href={"data:text/csv;charset=utf-8,%EF%BB%BF"+encodeURIComponent(protectedDraft.bomCsv)}>下载 BOM.csv</a>
  <button disabled={busy} onClick={()=>{showProtected(undefined);complete("")}}>恢复原始候选</button>
  </section>}
  {joint&&<JointPanel report={joint}/>}
  <div className="nativeExport">
- <button className="primary" disabled={busy||(!!joint&&!joint.selected)||!!pending||!!result.candidates[idx].errors.length||!!result.candidates[idx].warnings.length||Number(fields.minV)<9||Number(fields.maxV)>16} onClick={create}>{exporting?"正在落图并重开校验…":protectedDraft?"生成限流稿 .eprj3 + BOM":joint?"导出联合仿真稿":"生成 .eprj3 工程"}</button>
+ <button className="primary" disabled={busy||(!!protectedDraft&&!!ti&&!ti.some(t=>t.result.passed))||(!!joint&&!joint.selected)||!!pending||!!result.candidates[idx].errors.length||!!result.candidates[idx].warnings.length||Number(fields.minV)<9||Number(fields.maxV)>16} onClick={create}>{exporting?"正在落图并重开校验…":protectedDraft?"生成限流稿 .eprj3 + BOM":joint?"导出联合仿真稿":"生成 .eprj3 工程"}</button>
  <span role="status">{file?file+" 已生成，完整解压后打开同名工程。":exporting?"请保持页面打开，完成后自动下载 ZIP。":"仅限 9–16 V 模板。新建本地草稿并下载完整工程包，不覆盖旧图。"}</span>
  </div>
  <Circuit key={protectedDraft?.ticket??result.candidates[idx].id} c={protectedDraft?.candidate??result.candidates[idx]}/>

@@ -39,10 +39,10 @@ ALIASES = {
 
 
 def tree(fields, topology, joint_group=None):
-    if joint_group == "protected":
+    if joint_group in ("protected", "ti_3300", "ti_2200", "ti_1500"):
         from .protected import protected
 
-        return protected(fields, topology)
+        return protected(fields, topology, None if joint_group == "protected" else int(joint_group[3:]))
     data = solve(fields, topology)
     candidate = data["candidates"][0]
     if candidate["errors"] or candidate["warnings"]:

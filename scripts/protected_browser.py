@@ -12,7 +12,9 @@ from zipfile import ZipFile
 from playwright.sync_api import sync_playwright
 
 
-def smoke(create, cascade, reduced=False):
+def smoke(create, cascade, reduced=False, ti=False):
+    if ti and reduced:
+        raise ValueError("TI_BENCH_RANGE")
     with tempfile.TemporaryDirectory() as t:
         server = subprocess.Popen(
             [
@@ -54,6 +56,13 @@ def smoke(create, cascade, reduced=False):
                 page.get_by_text("限流与补偿选料").click()
                 page.get_by_text("40 个器件" if reduced else "41 个器件", exact=False).wait_for()
                 page.get_by_text("C1849463", exact=True).wait_for()
+                if ti:
+                    with page.expect_response("**/api/v1/tree/ti", timeout=11100000) as response:
+                        page.get_by_text("TPS54202 官方仿真与修正", exact=True).click()
+                    record = response.value.json()
+                    print(record.get("trials", record.get("code")), flush=True)
+                    assert record.get("draft") and record["trials"][-1]["result"]["passed"]
+                    page.get_by_text("下载官方仿真记录", exact=True).wait_for()
                 with page.expect_download() as csv:
                     page.get_by_text("下载 BOM.csv").click()
                 data = csv.value.path().read_bytes()
@@ -61,7 +70,10 @@ def smoke(create, cascade, reduced=False):
                 assert b"C73142" in data and b"KF301-5.0-2P" in data
                 assert (b"4=V33" in data) == cascade
                 assert data.count(b",C2932477,") == (5 if reduced else 6)
-                assert data.count(b",C2991172,") == (2 if reduced else 0)
+                if ti:
+                    assert data == b"\xef\xbb\xbf" + record["draft"]["bomCsv"].encode()
+                else:
+                    assert data.count(b",C2991172,") == (2 if reduced else 0)
                 if create:
                     with page.expect_download(timeout=420000) as package:
                         page.get_by_text("生成限流稿 .eprj3 + BOM").click()
@@ -83,5 +95,6 @@ if __name__ == "__main__":
     parser.add_argument("--create", action="store_true")
     parser.add_argument("--cascade", action="store_true")
     parser.add_argument("--reduced", action="store_true")
+    parser.add_argument("--ti", action="store_true")
     args = parser.parse_args()
-    smoke(args.create, args.cascade, args.reduced)
+    smoke(args.create, args.cascade, args.reduced, args.ti)

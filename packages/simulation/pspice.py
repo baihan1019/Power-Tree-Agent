@@ -193,10 +193,20 @@ def print_nodes(bench):
     return re.sub(r"V\((out|sw|en)\)", r"V([\1])", bench)
 
 
+TI_OPTIONS = "NUMDGT=8 RELTOL=.003 ABSTOL=10n VNTOL=10u ITL4=200 METHOD=GEAR"
+
+
+def render(bench):
+    deck = print_nodes(bench)
+    if "onboard RC EN" in bench:
+        deck = deck.replace("NUMDGT=8", TI_OPTIONS)
+    return deck
+
+
 def execute(args, root, startup):
     # TI may leave a modal error dialog open. Observe only this run's output.
     output = root / "startup.out"
-    deadline = time.monotonic() + 1200
+    deadline = time.monotonic() + 3600
     with subprocess.Popen(
         args, cwd=root, startupinfo=startup, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
     ) as proc:
@@ -227,7 +237,7 @@ def execute(args, root, startup):
             raise ValueError("PSPICE_INCOMPLETE")
 
 
-def run(*, step=False, protected=False, auto_en=False):
+def run(*, step=False, protected=False, auto_en=False, each_pf=3300):
     data = library()
     report = verify(data) | {"bench": "12V 800mA 188uF standalone", "passed": False}
     bench = BENCH
@@ -235,7 +245,7 @@ def run(*, step=False, protected=False, auto_en=False):
         from packages.simulation.step_bench import auto_circuit, protected_circuit
 
         step = True
-        bench = auto_circuit() if auto_en else protected_circuit()
+        bench = auto_circuit(each_pf) if auto_en else protected_circuit()
         report["bench"] = "12V delayed EN, shunted trim, 160-800-160mA standalone"
     elif step:
         from packages.simulation.step_bench import circuit
@@ -254,7 +264,10 @@ def run(*, step=False, protected=False, auto_en=False):
         deck = root / "startup.cir"
         ti = Path(exe).name.lower() == "pspice.exe"
         report["engine"] = "PSpice for TI" if ti else "psp_cmd"
-        deck.write_text(print_nodes(bench), encoding="ascii")
+        rendered = render(bench)
+        deck.write_text(rendered, encoding="ascii")
+        report["netlistSHA256"] = hashlib.sha256(rendered.encode("ascii")).hexdigest()
+        report["options"] = next(line for line in rendered.splitlines() if line.startswith(".OPTIONS"))
         args = [exe, "/r", "/e", deck.name] if ti else [exe, "-r", str(deck)]
         startup = None
         if os.name == "nt":

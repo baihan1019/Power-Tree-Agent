@@ -10,7 +10,7 @@ from packages.simulation.recipes import recheck
 CASCADE = DEFAULT | {"ldoMA": "60", "boostMA": "15"}
 
 
-def select_design(fields=DEFAULT, topology="parallel"):
+def select_design(fields=DEFAULT, topology="parallel", each_pf=None):
     if topology not in ("parallel", "cascade"):
         raise ValueError("PROTECTED_TOPOLOGY")
     series = topology == "cascade"
@@ -38,6 +38,18 @@ def select_design(fields=DEFAULT, topology="parallel"):
     if not options:
         raise ValueError("NO_PROTECTED_BANK")
     row = min(options, key=lambda r: (r["bank"]["count"], -r["eachPF"], -r["minPM"]))
+    if each_pf is not None:
+        if (
+            each_pf not in (3300, 2200, 1500)
+            or row["bank"]["count"] != 6
+            or row["eachPF"] != 3300
+            or D(f["directMA"]) != 800
+            or not D(f["minV"]) <= 12 <= D(f["maxV"])
+        ):
+            raise ValueError("TI_BENCH_RANGE")
+        row = next((r for r in options if r["bank"] == row["bank"] and r["eachPF"] == each_pf), None)
+        if row is None:
+            raise ValueError("TI_LOOP_BLOCKED")
     delays = [timing(float(v), s) for v in sorted({D(f["minV"]), D(f["maxV"])}) for s in (-1, 0, 1)]
     if not all(d["passed"] for d in delays):
         raise ValueError("EN_WINDOW")

@@ -272,7 +272,7 @@ def joint_run(obj: NativeRequest):
 
 @app.post(prefix + "/tree/protected")
 def protected_preview(obj: NativeRequest):
-    from packages.circuit_ir.protected import bom_csv, protected
+    from packages.circuit_ir.protected import protected
     from packages.planner.tree import solve
 
     try:
@@ -282,10 +282,48 @@ def protected_preview(obj: NativeRequest):
         ]:
             return error("STALE_STUDY", 409)
         sheet = protected(study["fields"], obj.candidate)
+        return draft_response(obj, sheet)
+    except ValueError as exc:
+        return error(str(exc))
+
+
+@app.post(prefix + "/tree/ti")
+def ti_run(obj: NativeRequest):
+    from zipfile import BadZipFile
+
+    from packages.healing.ti import tune
+    from packages.planner.tree import solve
+
+    if not simulation_lock.acquire(blocking=False):
+        return error("SIMULATION_BUSY", 409)
+    try:
+        study = solve(obj.fields, obj.lock)
+        if study["revision"] != obj.revision or obj.candidate not in [
+            c["id"] for c in study["candidates"]
+        ]:
+            return error("STALE_STUDY", 409)
+        sheet, trials = tune(study["fields"], obj.candidate)
+        return {
+            "trials": trials,
+            "productionReady": False,
+            "draft": draft_response(obj, sheet) if sheet else None,
+        }
+    except ValueError as exc:
+        return error(str(exc))
+    except (BadZipFile, OSError, KeyError, RuntimeError) as exc:
+        return error("TI_UNAVAILABLE", 503, type(exc).__name__)
+    finally:
+        simulation_lock.release()
+
+
+def draft_response(obj, sheet):
+    from packages.circuit_ir.protected import bom_csv
+
+    try:
         key = "draft-" + secrets.token_hex(24)
         if len(joint_results) >= 32:
             joint_results.pop(next(iter(joint_results)))
-        joint_results[key] = (obj.revision, obj.candidate, "protected", digest(sheet))
+        joint_results[key] = (obj.revision, obj.candidate, sheet["request"]["joint_group"], digest(sheet))
         return {
             "ticket": key,
             "candidate": sheet["calculation"]["candidates"][0],
@@ -317,10 +355,10 @@ def native_tree(obj: NativeRequest, req: Request):
             proof = joint_results.get(obj.ticket)
             if not proof or proof[:2] != (obj.revision, obj.candidate):
                 return error("JOINT_NOT_VERIFIED", 409)
-            if proof[2] == "protected":
-                from packages.circuit_ir.protected import protected
+            if proof[2] == "protected" or proof[2].startswith("ti_"):
+                from packages.circuit_ir.rails import tree
 
-                if len(proof) != 4 or proof[3] != digest(protected(f, obj.candidate)):
+                if len(proof) != 4 or proof[3] != digest(tree(f, obj.candidate, proof[2])):
                     return error("STALE_PROTECTED_BOM", 409)
             extra["joint_group"] = proof[2]
         return export_native(
