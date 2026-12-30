@@ -292,8 +292,12 @@ def ti_run(obj: NativeRequest):
     return run_ti_study(obj, False)
 
 
+class TiTreeRequest(NativeRequest):
+    margin55: bool = False
+
+
 @app.post(prefix + "/tree/ti-tree")
-def ti_tree_run(obj: NativeRequest):
+def ti_tree_run(obj: TiTreeRequest):
     return run_ti_study(obj, True)
 
 
@@ -311,7 +315,7 @@ def run_ti_study(obj, tree):
             c["id"] for c in study["candidates"]
         ]:
             return error("STALE_STUDY", 409)
-        sheet, trials = tune(study["fields"], obj.candidate, tree=tree)
+        sheet, trials = tune(study["fields"], obj.candidate, tree=tree, margin55=tree and obj.margin55)
         return {
             "trials": trials,
             "productionReady": False,

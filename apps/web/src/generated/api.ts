@@ -991,6 +991,26 @@ export interface components {
             recovery: components["schemas"]["Q"];
             rise: components["schemas"]["Q"];
         };
+        /** TiTreeRequest */
+        TiTreeRequest: {
+            /** Candidate */
+            candidate: string;
+            /** Fields */
+            fields: {
+                [key: string]: string;
+            };
+            /** Lock */
+            lock: string;
+            /**
+             * Margin55
+             * @default false
+             */
+            margin55: boolean;
+            /** Revision */
+            revision: string;
+            /** Ticket */
+            ticket?: string | null;
+        };
         /** Trace */
         Trace: {
             /** Confirmed */
@@ -1828,7 +1848,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["NativeRequest"];
+                "application/json": components["schemas"]["TiTreeRequest"];
             };
         };
         responses: {

@@ -33,6 +33,15 @@ def test_tree_repair(monkeypatch):
     assert not r["productionReady"] and r["draft"]["bomCsv"].count(",C2991172,") == 2
     monkeypatch.setattr(main, "export_native", lambda req, opts: main.JSONResponse(opts))
     assert post("native", ticket=r["draft"]["ticket"]).json()["joint_group"] == "ti_2200"
+    calls.clear()
+    strict = post("ti-tree", margin55=True).json()
+    assert calls == [("parallel", 2200)]
+    skipped, confirmed = strict["trials"]
+    assert skipped["minPM"] < 55 <= confirmed["minPM"]
+    assert skipped["result"]["reason"] == "PHASE_MARGIN"
+    assert skipped["result"]["simulation"] == "NOT_RUN"
+    assert strict["draft"]["selection"]["eachPF"] == 2200
+    assert post("native", ticket=strict["draft"]["ticket"]).json()["joint_group"] == "ti_2200"
 
 
 def test_tree_blocks_invalid_review(monkeypatch):

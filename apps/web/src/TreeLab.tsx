@@ -183,15 +183,15 @@ function Elapsed(){
  useEffect(()=>{const id=setInterval(()=>setSeconds(Math.floor((Date.now()-start)/1000)),1000);return()=>clearInterval(id)},[start]);
  return <p role="status">已等待 {Math.floor(seconds/60)} 分 {seconds%60} 秒。每组依次测量三轨电压与供电，单轮上限 60 分钟，最多三组。请保持页面和服务开启。</p>
 }
-type TiTrial={eachPF:number;code:string;result:Partial<TreeReadout>&{failedProfile?:string;simulation:string;reason?:string;passed:boolean;minAfter14msV:number;maxV:number;peakA:number;marginMV:number;endV:number}};
+type TiTrial={eachPF:number;minPM:number;requiredPM?:number;code:string;result:Partial<TreeReadout>&{failedProfile?:string;simulation:string;reason?:string;passed:boolean;minAfter14msV:number;maxV:number;peakA:number;marginMV:number;endV:number}};
 export function TreeLab(){
  const [ti,setTi]=useState<TiTrial[]>(),[runningTi,runTi]=useState(false);
- const [fullTi,setFullTi]=useState(false);
+ const [fullTi,setFullTi]=useState(false),[margin55,select55]=useState(false);
  async function tuneTi(full=false){
    if(!result||busy)return;
    wait(true);setFullTi(full);runTi(true);warn("");complete("");setTi([]);
    try{
-     const data=await post(full?"ti-tree":"ti",{fields:result.fields,lock:result.lock,revision:result.revision,candidate:result.candidates[idx].id});
+     const data=await post(full?"ti-tree":"ti",{...(full?{margin55}:{}),fields:result.fields,lock:result.lock,revision:result.revision,candidate:result.candidates[idx].id});
      if(data.draft)showProtected(data.draft);
      setTi(data.trials);
    }catch(e){warn(String(e)+" · 请检查 PSpice for TI 和本机所需的 TI 模型包。未签发修正稿。")}
@@ -272,11 +272,12 @@ export function TreeLab(){
  <button disabled={busy||!!pending} onClick={()=>tuneTi()}>{runningTi&&!fullTi?"正在运行 PSpice，单次最多 60 分钟，最多三组…":"TPS54202 官方仿真与修正"}</button>:<p>官方测试需输入范围包含 12 V、5 V 负载为 800 mA 且使用六颗输出电容。</p>}
  <p>三轨模式 · 12 V 输入，TPS259570 限流、TPS54202 降压、TLV75533P 稳压、TPS61040 升压同步冷启动和加载。仅复核标称输入及六颗电容的低容角。</p>
  {Number(result.fields.minV)===9&&Number(result.fields.maxV)===16&&Number(result.fields.directMA)===800&&Number(result.fields.ldoMA)===(result.candidates[idx].id==="cascade"?60:120)&&Number(result.fields.boostMA)===(result.candidates[idx].id==="cascade"?15:20)?
- <button disabled={busy||!!pending} onClick={()=>tuneTi(true)}>{runningTi&&fullTi?"PSpice 三轨求解中…":"三轨官方模型仿真与修正"}</button>:<p>请使用默认并联或级联示例运行三轨原厂模型。</p>}
+ <><label><input type="checkbox" checked={margin55} disabled={busy||!!pending} onChange={e=>{select55(e.target.checked);setTi([]);complete("")}}/> 严格筛查 · 小信号相位裕量至少 55°（默认 50°）</label> <button disabled={busy||!!pending} onClick={()=>tuneTi(true)}>{runningTi&&fullTi?"PSpice 三轨求解中…":"三轨官方模型仿真与修正"}</button></>:<p>请使用默认并联或级联示例运行三轨原厂模型。</p>}
  {fullTi&&runningTi&&<Elapsed/>}
- {ti&&!runningTi&&<div role="status">
+ {ti&&!ti.length&&!runningTi&&!err&&<p>筛查条件已更改，请重新运行三轨仿真。</p>}
+ {ti&&!!ti.length&&!runningTi&&<div role="status">
  {!!ti.length&&<h4>{fullTi?"三轨 · 四芯片复核":"单轨 · TPS54202 复核"}</h4>}
- {ti.map(({eachPF,code,result:r})=> <div key={eachPF}>{eachPF} pF × 2 · {code}　{r.simulation==="COMPLETED"?
+ {ti.map(({eachPF,code,minPM,requiredPM,result:r})=> <div key={eachPF}>{eachPF} pF × 2 · {code}　{requiredPM&&<>小信号相位裕量 {minPM.toFixed(2)}° / 要求 ≥ {requiredPM}°　</>}{r.reason==="PHASE_MARGIN"?"低于筛查门槛，跳过本组瞬态仿真":r.simulation==="COMPLETED"?
  fullTi?<TreeMetrics data={r as TreeReadout}/>:<>14 ms 后最低 {fmt(r.minAfter14msV)} V · 全程最高 {fmt(r.maxV)} V · 电感峰值 {fmt(r.peakA)} A · 余量 {r.marginMV.toFixed(2)} mV · {r.passed?"通过":"未通过"}</>:(r.failedProfile==="supply"?"供电复核 · ":"")+(r.reason==="FileNotFoundError"?"缺少 TI 模型包，请查看 README":r.reason)+" · 求解未完成"}</div>)}
  <p>{ti.some(t=>t.result.passed)?ti.length===1?"基准通过，保留原值。":"复算通过，已同步 C4、C6 至物料表和落图稿。":"未获得通过的波形，已阻止工程导出。可重新选料返回未仿真草稿。"}</p>
  {!!ti.length&&<a download={fullTi?"TI-tree-trials.json":"TPS54202-trials.json"} href={"data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify({revision:result.revision,fields:result.fields,topology:result.candidates[idx].id,trials:ti},null,2))}>下载官方仿真记录</a>}

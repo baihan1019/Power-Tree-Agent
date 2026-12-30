@@ -1708,6 +1708,54 @@
         "title": "Step",
         "type": "object"
       },
+      "TiTreeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate": {
+            "title": "Candidate",
+            "type": "string"
+          },
+          "fields": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Fields",
+            "type": "object"
+          },
+          "lock": {
+            "title": "Lock",
+            "type": "string"
+          },
+          "margin55": {
+            "default": false,
+            "title": "Margin55",
+            "type": "boolean"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "string"
+          },
+          "ticket": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ticket"
+          }
+        },
+        "required": [
+          "fields",
+          "lock",
+          "revision",
+          "candidate"
+        ],
+        "title": "TiTreeRequest",
+        "type": "object"
+      },
       "Trace": {
         "additionalProperties": false,
         "properties": {
@@ -2740,7 +2788,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/NativeRequest"
+                "$ref": "#/components/schemas/TiTreeRequest"
               }
             }
           },

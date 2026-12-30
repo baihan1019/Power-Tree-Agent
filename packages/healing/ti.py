@@ -27,7 +27,9 @@ def check_tree(sheet, topology, pf):
         raise ValueError("TI_TREE_BOM_DRIFT")
 
 
-def tune(fields, topology, *, tree=False):
+def tune(fields, topology, *, tree=False, margin55=False):
+    if margin55 and not tree:
+        raise ValueError("TI_TREE_REQUIRED")
     if tree and fields != (CASCADE if topology == "cascade" else DEFAULT):
         raise ValueError("TI_TREE_REFERENCE_ONLY")
     trials = []
@@ -43,10 +45,28 @@ def tune(fields, topology, *, tree=False):
             raise ValueError("TI_BENCH_DRIFT")
         if tree:
             check_tree(sheet, topology, pf)
+            if margin55 and p["minPM"] < 55:
+                trials.append(
+                    {
+                        "eachPF": pf,
+                        "code": p["eachCode"],
+                        "minPM": p["minPM"],
+                        "requiredPM": 55,
+                        "result": {
+                            "simulation": "NOT_RUN",
+                            "reason": "PHASE_MARGIN",
+                            "passed": False,
+                            "productionReady": False,
+                        },
+                    }
+                )
+                continue
             r = run_tree(topology, pf)
         else:
             r = run(auto_en=True, each_pf=pf)
         trials.append({"eachPF": pf, "code": p["eachCode"], "minPM": p["minPM"], "result": r})
+        if tree:
+            trials[-1]["requiredPM"] = 55 if margin55 else 50
         if r["simulation"] != "COMPLETED":
             break
         if r["passed"]:
@@ -84,14 +104,25 @@ def main(argv=None):
     parser.add_argument(
         "--tree", action="store_true", help="run both four-chip three-rail PSpice measurements"
     )
+    parser.add_argument(
+        "--margin55",
+        action="store_true",
+        help="require 55 degrees in the linear PWM screen before PSpice",
+    )
     args = parser.parse_args(argv)
+    if args.margin55 and not args.tree:
+        parser.error("--margin55 requires --tree")
     topology = "cascade" if args.cascade else "parallel"
     report = {"topology": topology, "productionReady": False, "scope": "12V to 5V standalone Buck"}
     if args.tree:
         report["scope"] = "12V protected three-rail TI study"
     try:
         fields = CASCADE if args.cascade else DEFAULT
-        sheet, trials = tune(fields, topology, tree=True) if args.tree else tune(fields, topology)
+        sheet, trials = (
+            tune(fields, topology, tree=True, margin55=args.margin55)
+            if args.tree
+            else tune(fields, topology)
+        )
     except (BadZipFile, OSError, KeyError, RuntimeError, ValueError) as exc:
         print(
             json.dumps(
