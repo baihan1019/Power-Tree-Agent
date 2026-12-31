@@ -5,6 +5,7 @@ import os
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from time import perf_counter
 from zipfile import BadZipFile
 
 from packages.simulation import pspice, ti_trace
@@ -25,6 +26,7 @@ def measure(root, profile, source):
 
 
 def solve(exe, topology, pf, profile):
+    started = perf_counter()
     source = deck(topology, pf, profile)
     with TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         root = Path(folder)
@@ -44,12 +46,20 @@ def solve(exe, topology, pf, profile):
             else [exe, "-r", str(cir)]
         )
         # Four simultaneous TI device models can exceed an hour on a busy desktop.
+        ready = perf_counter()
         pspice.execute(args, root, startup, timeout_s=10800)
+        solved = perf_counter()
         if cir.read_text("ascii") != source or any(
             sha((root / name).read_bytes()) != hashes[name] for name in paths
         ):
             raise ValueError("TI_FILES_CHANGED")
-        return measure(root, profile, source) | {
+        metrics = measure(root, profile, source)
+        return metrics | {
+            "timingSeconds": {
+                "setup": ready - started,
+                "solver": solved - ready,
+                "readback": perf_counter() - solved,
+            },
             "appliedLibraries": hashes,
             "circuitSHA256": sha(source.split(".PRINT")[0].encode("ascii")),
         }

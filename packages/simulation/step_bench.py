@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from functools import lru_cache
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -26,6 +27,8 @@ def circuit():
     return deck
 
 
+# This fixed template is immutable. Variable topology and C4/C6 are applied afterwards.
+@lru_cache(maxsize=1)
 def protected_circuit():
     from packages.simulation.efuse import design
     from packages.simulation.protected import select_design
