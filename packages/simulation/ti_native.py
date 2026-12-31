@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter
 from zipfile import BadZipFile
 
-from packages.simulation import pspice, ti_trace
+from packages.simulation import pspice, ti_cache, ti_trace
 from packages.simulation.ti_tree import LIBRARIES, PARTS, deck, prepare
 
 
@@ -81,7 +81,8 @@ def combine(first, second):
     )
 
 
-def run_tree(topology, pf):
+def run_tree(topology, pf, *, force=False):
+    started = perf_counter()
     exe = pspice.find_cli()
     result = {
         "backend": "PSpice",
@@ -99,10 +100,24 @@ def run_tree(topology, pf):
         return result | {"reason": "PSPICE_NOT_FOUND"}
     result["engine"] = Path(exe).name
     passes = result["passes"]
+    profile = "prepare"
     try:
-        for profile in ("rails", "supply"):
-            passes[profile] = solve(exe, topology, pf, profile)
-        return result | combine(passes["rails"], passes["supply"])
+        with ti_cache.exclusive():
+            cache = ti_cache.Cache(exe, topology, pf, force)
+            result.update(cacheKey=cache.identity, cacheState=cache.status)
+            for profile in ("rails", "supply"):
+                passes[profile] = cache.stage(
+                    profile, lambda name=profile: solve(exe, topology, pf, name)
+                )
+            if ti_cache.environment(exe) != cache.env:
+                cache.entries.clear()
+                cache.save()
+                raise ValueError("TI_ENGINE_CHANGED")
+            hits = sum(p["origin"] == "CACHE" for p in passes.values())
+            result.update(
+                origin=("LIVE", "RESUMED", "CACHE")[hits], elapsedSeconds=perf_counter() - started
+            )
+            return result | combine(passes["rails"], passes["supply"])
     except (ValueError, RuntimeError, KeyError, BadZipFile, OSError, subprocess.TimeoutExpired) as exc:
         reason = (
             str(exc)

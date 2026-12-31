@@ -43,7 +43,17 @@ def test_voltage_and_peak_limits(monkeypatch):
     assert not t.supply(None)["errors"]
 
 
-def test_both_required(monkeypatch):
+def test_both_required(monkeypatch, tmp_path):
+    monkeypatch.setenv("PT_HOME", str(tmp_path))
+
+    class Passthrough:
+        identity = "test"
+        status = "MISS"
+
+        def stage(self, profile, execute):
+            return execute()
+
+    monkeypatch.setattr(native.ti_cache, "Cache", lambda *args: Passthrough())
     monkeypatch.setattr(native.pspice, "find_cli", lambda: "pspice.exe")
 
     def solver(exe, topology, pf, profile):
