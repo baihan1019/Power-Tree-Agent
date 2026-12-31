@@ -18,6 +18,7 @@ def rig(monkeypatch, tmp_path):
     calls = []
 
     def solve(path, t, pf, profile):
+        assert native.progress()["phase"] == profile
         calls.append((pf, profile))
         source = native.deck(t, pf, profile)
         payload = (
@@ -42,7 +43,7 @@ def rig(monkeypatch, tmp_path):
 def test_repeat_force_and_drift(rig):
     exe, calls, _ = rig
     first = native.run_tree("parallel", 3300)
-    assert first["origin"] == "LIVE"
+    assert first["origin"] == "LIVE" and native.progress() is None
     assert native.run_tree("parallel", 3300)["origin"] == "CACHE" and len(calls) == 2
     assert native.run_tree("parallel", 3300, force=True)["origin"] == "LIVE" and len(calls) == 4
     for t, pf in (("cascade", 3300), ("parallel", 2200)):

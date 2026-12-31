@@ -294,6 +294,14 @@ def ti_run(obj: NativeRequest):
 
 class TiTreeRequest(NativeRequest):
     margin55: bool = False
+    force: bool = False
+
+
+@app.get(prefix + "/tree/ti-progress")
+def ti_progress():
+    from packages.simulation.ti_native import progress
+
+    return JSONResponse({"active": progress()}, headers={"Cache-Control": "no-store"})
 
 
 @app.post(prefix + "/tree/ti-tree")
@@ -315,7 +323,13 @@ def run_ti_study(obj, tree):
             c["id"] for c in study["candidates"]
         ]:
             return error("STALE_STUDY", 409)
-        sheet, trials = tune(study["fields"], obj.candidate, tree=tree, margin55=tree and obj.margin55)
+        sheet, trials = tune(
+            study["fields"],
+            obj.candidate,
+            tree=tree,
+            margin55=tree and obj.margin55,
+            force=tree and obj.force,
+        )
         return {
             "trials": trials,
             "productionReady": False,

@@ -59,7 +59,7 @@ def test_both_required(monkeypatch, tmp_path):
     def solver(exe, topology, pf, profile):
         if profile == "supply":
             raise ValueError("PSPICE_CONVERGENCE")
-        return {"errors": []}
+        return {"errors": [], "origin": "LIVE"}
 
     monkeypatch.setattr(native, "solve", solver)
     r = native.run_tree("parallel", 3300)

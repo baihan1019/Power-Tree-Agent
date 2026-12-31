@@ -81,7 +81,16 @@ def combine(first, second):
     )
 
 
+_active = None
+
+
+def progress():
+    return _active
+
+
 def run_tree(topology, pf, *, force=False):
+    global _active
+    owner = False
     started = perf_counter()
     exe = pspice.find_cli()
     result = {
@@ -103,9 +112,17 @@ def run_tree(topology, pf, *, force=False):
     profile = "prepare"
     try:
         with ti_cache.exclusive():
+            owner = True
+            _active = {"topology": topology, "eachPF": pf, "phase": "prepare"}
             cache = ti_cache.Cache(exe, topology, pf, force)
             result.update(cacheKey=cache.identity, cacheState=cache.status)
             for profile in ("rails", "supply"):
+                _active = {
+                    "topology": topology,
+                    "eachPF": pf,
+                    "phase": profile,
+                    "completed": {k: v["origin"] for k, v in passes.items()},
+                }
                 passes[profile] = cache.stage(
                     profile, lambda name=profile: solve(exe, topology, pf, name)
                 )
@@ -125,3 +142,6 @@ def run_tree(topology, pf, *, force=False):
             else type(exc).__name__
         )
         return result | {"simulation": "FAILED", "reason": reason, "failedProfile": profile}
+    finally:
+        if owner:
+            _active = None

@@ -27,8 +27,8 @@ def check_tree(sheet, topology, pf):
         raise ValueError("TI_TREE_BOM_DRIFT")
 
 
-def tune(fields, topology, *, tree=False, margin55=False):
-    if margin55 and not tree:
+def tune(fields, topology, *, tree=False, margin55=False, force=False):
+    if (margin55 or force) and not tree:
         raise ValueError("TI_TREE_REQUIRED")
     if tree and fields != (CASCADE if topology == "cascade" else DEFAULT):
         raise ValueError("TI_TREE_REFERENCE_ONLY")
@@ -61,7 +61,7 @@ def tune(fields, topology, *, tree=False, margin55=False):
                     }
                 )
                 continue
-            r = run_tree(topology, pf)
+            r = run_tree(topology, pf, force=True) if force else run_tree(topology, pf)
         else:
             r = run(auto_en=True, each_pf=pf)
         trials.append({"eachPF": pf, "code": p["eachCode"], "minPM": p["minPM"], "result": r})
@@ -109,7 +109,12 @@ def main(argv=None):
         action="store_true",
         help="require 55 degrees in the linear PWM screen before PSpice",
     )
+    parser.add_argument(
+        "--force", action="store_true", help="ignore saved measurements and start a fresh tree study"
+    )
     args = parser.parse_args(argv)
+    if args.force and not args.tree:
+        parser.error("--force requires --tree")
     if args.margin55 and not args.tree:
         parser.error("--margin55 requires --tree")
     topology = "cascade" if args.cascade else "parallel"
@@ -119,7 +124,7 @@ def main(argv=None):
     try:
         fields = CASCADE if args.cascade else DEFAULT
         sheet, trials = (
-            tune(fields, topology, tree=True, margin55=args.margin55)
+            tune(fields, topology, tree=True, margin55=args.margin55, force=args.force)
             if args.tree
             else tune(fields, topology)
         )

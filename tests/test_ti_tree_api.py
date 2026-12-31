@@ -10,7 +10,11 @@ from packages.simulation.protected import CASCADE, DEFAULT
 def test_tree_repair(monkeypatch):
     calls = []
 
-    def run(topology, pf):
+    forced = []
+
+    def run(topology, pf, *, force=False):
+        if force:
+            forced.append(pf)
         calls.append((topology, pf))
         return {"passed": pf == 2200, "simulation": "COMPLETED", "errors": ["v5"] if pf != 2200 else []}
 
@@ -34,7 +38,9 @@ def test_tree_repair(monkeypatch):
     monkeypatch.setattr(main, "export_native", lambda req, opts: main.JSONResponse(opts))
     assert post("native", ticket=r["draft"]["ticket"]).json()["joint_group"] == "ti_2200"
     calls.clear()
-    strict = post("ti-tree", margin55=True).json()
+    strict = post("ti-tree", margin55=True, force=True).json()
+    assert forced == [2200]
+    assert c.get("/api/v1/tree/ti-progress").json() == {"active": None}
     assert calls == [("parallel", 2200)]
     skipped, confirmed = strict["trials"]
     assert skipped["minPM"] < 55 <= confirmed["minPM"]

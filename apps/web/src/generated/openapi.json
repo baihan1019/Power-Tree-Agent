@@ -1722,6 +1722,11 @@
             "title": "Fields",
             "type": "object"
           },
+          "force": {
+            "default": false,
+            "title": "Force",
+            "type": "boolean"
+          },
           "lock": {
             "title": "Lock",
             "type": "string"
@@ -2779,6 +2784,22 @@
           }
         },
         "summary": "Ti Run"
+      }
+    },
+    "/api/v1/tree/ti-progress": {
+      "get": {
+        "operationId": "ti_progress_api_v1_tree_ti_progress_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Ti Progress"
       }
     },
     "/api/v1/tree/ti-tree": {

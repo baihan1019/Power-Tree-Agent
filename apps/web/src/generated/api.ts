@@ -381,6 +381,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/tree/ti-progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ti Progress */
+        get: operations["ti_progress_api_v1_tree_ti_progress_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/tree/ti-tree": {
         parameters: {
             query?: never;
@@ -999,6 +1016,11 @@ export interface components {
             fields: {
                 [key: string]: string;
             };
+            /**
+             * Force
+             * @default false
+             */
+            force: boolean;
             /** Lock */
             lock: string;
             /**
@@ -1835,6 +1857,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ti_progress_api_v1_tree_ti_progress_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
         };
