@@ -306,17 +306,20 @@ def _deliver(project, work, result, geometry, ti_review=None):
 
 def verify_tree_evidence(sheet, evidence):
     from packages.circuit_ir.protected import digest
-    from packages.simulation.ti_native import LIBRARIES, combine, deck, sha
+    from packages.simulation.ti_native import LIBRARIES, combine, deck, sha, ti_eight
 
     require(evidence["sheetDigest"] == digest(sheet) and not evidence["productionReady"], "TI_SHEET")
     final = evidence["trials"][-1]
     r = final["result"]
     topology = sheet["request"]["topology"]
     p = sheet["protection"]["proposal"]
+    single = r.get("mode") == "EIGHT"
+    if single:
+        require(topology == "parallel" and p["eachPF"] == 3300, "TI_EIGHT_RANGE")
     require(
         topology == r["topology"] == evidence["topology"]
         and r["model"] == "TI_TREE"
-        and r["libraries"] == LIBRARIES,
+        and r["libraries"] == (ti_eight.HASHES if single else LIBRARIES),
         "TI_MODEL",
     )
     require(
@@ -328,7 +331,13 @@ def verify_tree_evidence(sheet, evidence):
     )
     passes = r["passes"]
     for key in ("rails", "supply"):
-        source = deck(topology, p["eachPF"], key)
+        source = ti_eight.source() if single else deck(topology, p["eachPF"], key)
+        if single:
+            require(
+                passes[key]["appliedLibraries"] == ti_eight.HASHES
+                and passes["rails"]["outputSHA256"] == passes["supply"]["outputSHA256"],
+                "TI_EIGHT_BINDING",
+            )
         require(
             passes[key]["netlistSHA256"] == sha(source.encode("ascii"))
             and passes[key]["circuitSHA256"] == sha(source.split(".PRINT")[0].encode("ascii"))

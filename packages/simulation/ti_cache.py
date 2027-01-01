@@ -11,7 +11,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
-from packages.simulation import ti_trace
+from packages.simulation import ti_eight, ti_trace
 from packages.simulation.ti_tree import LIBRARIES, PROBES, deck, prepare
 
 
@@ -87,17 +87,23 @@ class Cache:
         self.key = key(self.path)
         self.exe = exe
         self.env = environment(exe)
-        with TemporaryDirectory() as tmp:
-            folder = Path(tmp)
-            prepare(folder)
-            self.applied = {f.name: file_id(f) for f in folder.iterdir()}
-        self.sources = {p: deck(topology, pf, p) for p in PROBES}
+        self.single = ti_eight.available(exe, topology, pf)
+        if self.single:
+            self.applied = ti_eight.HASHES
+            self.sources = {"eight": ti_eight.source()}
+        else:
+            with TemporaryDirectory() as tmp:
+                folder = Path(tmp)
+                prepare(folder)
+                self.applied = {f.name: file_id(f) for f in folder.iterdir()}
+            self.sources = {p: deck(topology, pf, p) for p in PROBES}
         self.identity = digest(
             encode(
                 {
                     "schema": 1,
                     "engine": self.env,
-                    "libraries": LIBRARIES,
+                    "libraries": self.applied if self.single else LIBRARIES,
+                    "eight": file_id(Path(ti_eight.__file__)) if self.single else None,
                     "applied": self.applied,
                     "netlists": self.sources,
                     "topology": topology,
@@ -141,7 +147,13 @@ class Cache:
             ):
                 raise ValueError("identity")
             self.entries = payload["entries"]
-            self.status = "COMPLETE" if len(self.entries) == 2 else "PARTIAL" if self.entries else "MISS"
+            self.status = (
+                "COMPLETE"
+                if len(self.entries) == len(self.sources)
+                else "PARTIAL"
+                if self.entries
+                else "MISS"
+            )
         except (KeyError, ValueError, TypeError, AttributeError, OSError):
             self.status = "INVALID"
 

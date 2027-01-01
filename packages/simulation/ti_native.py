@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter
 from zipfile import BadZipFile
 
-from packages.simulation import pspice, ti_cache, ti_trace
+from packages.simulation import pspice, ti_cache, ti_eight, ti_trace
 from packages.simulation.ti_tree import LIBRARIES, PARTS, deck, prepare
 
 
@@ -18,7 +18,9 @@ def sha(data):
 
 def measure(root, profile, source):
     output = root / "startup.out"
-    metrics = {"rails": ti_trace.rails, "supply": ti_trace.supply}[profile](output)
+    metrics = {"rails": ti_trace.rails, "supply": ti_trace.supply, "eight": ti_eight.measure}[profile](
+        output
+    )
     return metrics | {
         "netlistSHA256": sha(source.encode("ascii")),
         "outputSHA256": sha(output.read_bytes()),
@@ -27,11 +29,18 @@ def measure(root, profile, source):
 
 def solve(exe, topology, pf, profile):
     started = perf_counter()
-    source = deck(topology, pf, profile)
+    single = profile == "eight"
+    if single and (topology != "parallel" or pf != 3300):
+        raise ValueError("TI_EIGHT_RANGE")
+    source = ti_eight.source() if single else deck(topology, pf, profile)
     with TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         root = Path(folder)
-        prepare(root)
-        paths = ["TPS54202_TRANS.LIB", *(name + ".lib" for name in PARTS)]
+        if single:
+            ti_eight.prepare(root)
+            paths = list(ti_eight.HASHES)
+        else:
+            prepare(root)
+            paths = ["TPS54202_TRANS.LIB", *(name + ".lib" for name in PARTS)]
         hashes = {name: sha((root / name).read_bytes()) for name in paths}
         cir = root / "startup.cir"
         cir.write_text(source, "ascii")
@@ -116,16 +125,25 @@ def run_tree(topology, pf, *, force=False):
             _active = {"topology": topology, "eachPF": pf, "phase": "prepare"}
             cache = ti_cache.Cache(exe, topology, pf, force)
             result.update(cacheKey=cache.identity, cacheState=cache.status)
-            for profile in ("rails", "supply"):
+            if cache.single:
+                result.update(mode="EIGHT", libraries=ti_eight.HASHES)
+            else:
+                result["mode"] = "DUAL"
+            for profile in cache.sources:
                 _active = {
                     "topology": topology,
                     "eachPF": pf,
                     "phase": profile,
                     "completed": {k: v["origin"] for k, v in passes.items()},
                 }
-                passes[profile] = cache.stage(
-                    profile, lambda name=profile: solve(exe, topology, pf, name)
-                )
+                record = cache.stage(profile, lambda name=profile: solve(exe, topology, pf, name))
+                if cache.single:
+                    for kind in ("rails", "supply"):
+                        passes[kind] = {
+                            k: v for k, v in record.items() if k not in ("rails", "supply")
+                        } | record[kind]
+                else:
+                    passes[profile] = record
             if ti_cache.environment(exe) != cache.env:
                 cache.entries.clear()
                 cache.save()

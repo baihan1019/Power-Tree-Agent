@@ -47,6 +47,8 @@ def test_both_required(monkeypatch, tmp_path):
     monkeypatch.setenv("PT_HOME", str(tmp_path))
 
     class Passthrough:
+        single = False
+        sources = ("rails", "supply")
         identity = "test"
         status = "MISS"
 
